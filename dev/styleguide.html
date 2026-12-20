@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Creator's League style guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;800&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="styleguide.css">
+</head>
+<body id="top" class="sg-page">
+  <div class="container sg-stack">
+    <header class="sg-block">
+      <p class="eyebrow">Style guide</p>
+      <h1 class="display sg-display">CREATOR'S LEAGUE</h1>
+      <p class="muted">Global style system preview. This page is not part of the live site.</p>
+    </header>
+
+    <main class="sg-stack">
+      <section class="sg-block">
+        <h2 class="eyebrow">Typography</h2>
+        <p class="eyebrow">Eyebrow label</p>
+        <p class="display sg-display-sm">Display heading</p>
+        <h2 class="section-title">Section title</h2>
+        <h2 class="section-title is-silver">Silver title</h2>
+        <h2 class="section-title is-bronze">Bronze title</h2>
+        <p class="gold-text sg-gold-line">Gold foil text</p>
+        <p class="gold-text is-silver sg-gold-line">Silver foil text</p>
+        <p class="gold-text is-bronze sg-gold-line">Bronze foil text</p>
+        <p class="muted">Muted supporting text on the page background.</p>
+        <p class="display sg-number">30</p>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="eyebrow">Buttons and cards</h2>
+        <div class="sg-row">
+          <button type="button" class="gold-btn">Gold button</button>
+          <a class="btn-outline" href="#top">Outline link</a>
+          <button type="button" class="btn-outline">Outline button</button>
+        </div>
+
+        <div class="card">Standard card using the section background, line border and 16px radius.</div>
+
+        <div class="gold-frame">
+          <div class="card">Gold-framed dark card.</div>
+        </div>
+
+        <div class="gold-frame is-silver">
+          <div class="card">Silver-framed card for Rank 2.</div>
+        </div>
+
+        <div class="gold-frame is-bronze">
+          <div class="card">Bronze-framed card for Rank 3.</div>
+        </div>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="eyebrow">Decorative helpers</h2>
+        <div class="sg-rays-wrap">
+          <div class="rays" aria-hidden="true"></div>
+          <span class="sparkle sg-sparkle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z"></path></svg>
+          </span>
+        </div>
+
+        <div class="sg-row">
+          <span class="card float sg-mini">Float</span>
+          <span class="card glow-pulse sg-mini">Glow pulse</span>
+        </div>
+
+        <div class="reveal card">Reveal: visible by default; animates in only when JavaScript adds <code>is-visible</code>.</div>
+        <div class="reveal is-visible card">Reveal with <code>is-visible</code>.</div>
+
+        <p class="visually-hidden">This sentence is available to screen readers only.</p>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="eyebrow">Ticker</h2>
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track">CREATOR VS CREATOR ◆ ONE LION ◆ ONE REVENGE ◆ PICK YOUR SIDE ◆ CREATOR VS CREATOR ◆ ONE LION ◆ ONE REVENGE ◆ PICK YOUR SIDE ◆&nbsp;</div>
+        </div>
+      </section>
+
+      <section class="sg-block">
+        <h2 class="eyebrow">Focus and input</h2>
+        <p class="sg-row">
+          <a href="#top">Focusable link</a>
+          <button type="button" class="btn-outline">Focusable button</button>
+          <input class="sg-input" type="text" aria-label="Focusable input" placeholder="Focusable input">
+        </p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

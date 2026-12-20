@@ -1,0 +1,93 @@
+/* Style-guide-only layout. Not used by the live site. */
+
+.sg-page {
+  padding: 24px 0 48px;
+}
+
+.sg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.sg-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sg-block > * {
+  margin: 0;
+}
+
+.sg-display {
+  font-size: 52px;
+}
+
+.sg-display-sm {
+  font-size: 32px;
+}
+
+.sg-number {
+  font-size: 40px;
+}
+
+.sg-gold-line {
+  font-family: Anton, sans-serif;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sg-rays-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 50%, #2A2036, var(--page) 75%);
+}
+
+.sg-rays-wrap .rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+}
+
+.sg-sparkle {
+  position: relative;
+  width: 30px;
+  height: 30px;
+}
+
+.sg-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+}
+
+.sg-input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--section);
+  color: var(--text);
+  font: inherit;
+}
+
+.sg-input::placeholder {
+  color: var(--muted);
+}

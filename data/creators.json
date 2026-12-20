@@ -1,0 +1,92 @@
+[
+  {
+    "code": "SAMPLE_A",
+    "no": "01",
+    "name": "Creator A",
+    "handle": "@creator_a",
+    "image": "",
+    "pitch": "One or two line pitch from the joining form goes here.",
+    "youtube": "#",
+    "instagram": "#"
+  },
+  {
+    "code": "SAMPLE_B",
+    "no": "02",
+    "name": "Creator B",
+    "handle": "@creator_b",
+    "image": "",
+    "pitch": "One or two line pitch from the joining form goes here.",
+    "youtube": "#",
+    "instagram": "#"
+  },
+  {
+    "code": "SAMPLE_C",
+    "no": "03",
+    "name": "Creator C",
+    "handle": "@creator_c",
+    "image": "",
+    "pitch": "One or two line pitch from the joining form goes here.",
+    "youtube": "#",
+    "instagram": "#"
+  },
+  {
+    "code": "SAMPLE_D",
+    "no": "04",
+    "name": "Creator D",
+    "handle": "@creator_d",
+    "image": "",
+    "pitch": "One or two line pitch from the joining form goes here.",
+    "youtube": "#",
+    "instagram": "#"
+  },
+  {
+    "code": "SAMPLE_E",
+    "no": "05",
+    "name": "Creator E",
+    "handle": "@creator_e",
+    "image": "",
+    "pitch": "One or two line pitch from the joining form goes here.",
+    "youtube": "#",
+    "instagram": "#"
+  },
+  {
+    "code": "SAMPLE_F",
+    "no": "06",
+    "name": "Creator F",
+    "handle": "@creator_f",
+    "image": "",
+    "pitch": "One or two line pitch from the joining form goes here.",
+    "youtube": "#",
+    "instagram": "#"
+  },
+  {
+    "code": "SAMPLE_G",
+    "no": "07",
+    "name": "Creator G",
+    "handle": "@creator_g",
+    "image": "",
+    "pitch": "One or two line pitch from the joining form goes here.",
+    "youtube": "#",
+    "instagram": "#"
+  },
+  {
+    "code": "SAMPLE_H",
+    "no": "08",
+    "name": "Creator H",
+    "handle": "@creator_h",
+    "image": "",
+    "pitch": "One or two line pitch from the joining form goes here.",
+    "youtube": "#",
+    "instagram": "#"
+  },
+  {
+    "code": "SAMPLE_I",
+    "no": "09",
+    "name": "Creator I of the Long-Named Content Wizards",
+    "handle": "@creator_i_content_wizards",
+    "image": "creator-i.png",
+    "pitch": "First line of a deliberately long pitch that must wrap neatly. Second line keeps the card looking tidy.",
+    "youtube": "https://youtube.com",
+    "instagram": "https://instagram.com"
+  }
+]

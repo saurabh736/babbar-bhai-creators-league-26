@@ -1,0 +1,131 @@
+# Creator's League website: project brief
+
+Read this file before every task. If a task conflicts with this file, follow the task and tell me.
+
+## What this is
+A one-page, mobile-first website for **Babbar Bhai's Revenge**, a 10-day event in the mobile cricket game Hitwicket (22 to 31 December 2026). Players support one creator in the **Creator's League** (always written with the apostrophe on this site). A player's stars (max 30) add to their creator's total. Supporters of the top 3 creators win in-game rewards.
+
+Players arrive from the game on a phone, with a token in the URL. Anyone else is a public visitor.
+
+## Tech rules
+- Plain HTML, CSS and JavaScript (ES modules). No frameworks, no build step, no npm packages. It must run by opening index.html through VS Code Live Server.
+- Mobile first. Design width 390 px; must look right from 360 to 480 px; above 480 px the page is centred at max-width 480 px.
+- All user-facing text lives in js/strings.js. Texts marked `// TODO Growth` are drafts.
+- Never hardcode event dates. They come from GET /event.
+- Never re-sort standings. The server's order is final.
+- Creator cards are shuffled on every page load.
+
+## Token rules (security)
+- Read `?token=` from the URL once, keep it in sessionStorage only, then remove it from the address bar with history.replaceState.
+- Send it only as the `x-auth-token` header, never in a URL or log. Never console.log it.
+- `<meta name="referrer" content="no-referrer">` on the page.
+
+## Three views (decided by GET /player and GET /standings)
+| | public | nocreator | supporter |
+|---|---|---|---|
+| When | from_game false | from_game true, creator_code null | from_game true, creator_code set |
+| Header button | "Get the game" (scrolls to invite) | "Pick your creator" (scrolls to creators) | "Standings" (scrolls to standings) |
+| Hero | full | compact | compact |
+| Your panel | hidden (invite section shown instead) | team, ID, stars bar, missing-out card | team, ID, creator, rank, stats, reward line |
+| Creators | cards without buttons | cards with Support buttons | cards without buttons |
+| Standings | hidden | hidden | podium + list |
+
+## Page sections, top to bottom
+1. Header (sticky): trophy logo, "CREATOR'S LEAGUE", one gold button per view.
+2. Hero: "HITWICKET PRESENTS", "BABBAR BHAI'S" + "REVENGE" (gold foil), "Creator vs Creator · One lion · One revenge", Babbar Bhai art on turning gold rays with sparkles, a 2 line story hook, countdown (Starts in / Ends in / Event over).
+3. Gold ticker: "CREATOR VS CREATOR ◆ ONE LION ◆ ONE REVENGE ◆ PICK YOUR SIDE ◆" scrolling.
+4. Invite (public only): "Your royal invitation", 3 steps to open the page from the game, Google Play and App Store buttons.
+5. Your panel (nocreator or supporter).
+6. Joining bonus: "Reliable Lion of Ranchi + 10,000 training points, for eligible new players who pick a creator." Never say the bonus was granted.
+7. The Contenders: swipeable row of tall gold-framed creator cards (number, crown, photo or initials, name, handle, pitch, YouTube and Instagram links, Support button in nocreator view), with dots.
+8. Standings (supporter only): "The Throne", top-3 podium (2nd, 1st, 3rd), then the rest as a list. Own creator marked "YOU". rank null shows "Not ranked yet" and a dash. Refresh button.
+9. How it works: 4 steps with Roman numerals.
+10. The Treasury: Rank 1 large glowing card (2 Super Chests + Royal Vanguard), Rank 2 silver (1 Super Chest + Tropic Wave), Rank 3 bronze (Santa Suit). "Earn at least 1 star to qualify. Sent by in-game mail after the event."
+11. The Legend: broad story only. Never list the 10 matches.
+12. FAQs: accordion.
+13. Footer: logo, socials, Terms, Privacy, Support.
+
+## Look
+- Colours: --page #0E0A12; --section #1B1424; --card #2A2036; --line #3A2E4A; --gold #FFC21A; --gold-dark #B8860B; --gold-light #FFE7A3; --tan #F3C98B; --text #FFF4DC; --muted #C2B6D3; --silver #E2E6EC; --bronze #E8A36A; --error-bg #3A1820; --error #E5676F.
+- Gold foil text: linear-gradient(100deg, #B8860B, #FFE7A3 28%, #FFC21A 50%, #FFE7A3 72%, #B8860B) clipped to text, background-size 200%, moving slowly.
+- Gold frame: 1.5 to 2 px border made from a gold gradient (#FFE7A3, #B8860B, #FFC21A, #7A5A12) around dark cards.
+- Gold buttons: vertical gradient #FFE7A3 to #FFC21A to #D99A06, dark text, light sweep animation.
+- Fonts (Google Fonts): Anton for headings and numbers, Cinzel 600/800 for small spaced-out labels, Inter for body text.
+- Feel: grand and luxurious, like Babbar Bhai: rich, gold, confident. No emoji. Icons are inline SVG.
+- Design reference: the HTML files in design-reference/ (exported from the mockup). Match their look, spacing and sizes. Their image paths (/_blob/...) must be replaced by files in assets/.
+
+## Motion
+Turning gold rays, floating Babbar Bhai and rewards, twinkling sparkles, light sweep on gold buttons, moving foil on headings, scrolling ticker, pulsing glow on the Rank 1 card, sections rising in when scrolled into view (IntersectionObserver). Everything must stop under `@media (prefers-reduced-motion: reduce)`, and JS motion must check `matchMedia('(prefers-reduced-motion: reduce)')`. Content must be visible even if animations never run.
+
+## Assets (assets/)
+babbar.png (Babbar Bhai), trophy.png (lion trophy logo), chest.png (Super Chest), royal-vanguard.png, tropic-wave.png, santa-suit.png. Creator photos go in assets/creators/.
+
+## API contract
+Base: API_BASE + "/events/babbar". Header `x-auth-token: <token>` on every call except GET /event. A missing or bad token on the GET calls means an anonymous visitor, not an error.
+
+- GET /event → 200 {success, event_start, event_end} (ISO date-times). 404 {success:false, message} if not configured.
+- GET /player → no token: {success:true, from_game:false}. Valid: {success, from_game:true, team_name, short_id, stars_contributed (0 to 30), creator_code (string or null)}.
+- GET /standings → no token: {success, from_game:false, supporting:false, standings:[]}. No creator: {success, from_game:true, supporting:false, standings:[]}. Supporter: {success, from_game:true, supporting:true, standings:[{creator_code, total_stars, supporter_count, rank (number or null)}]}. Match rows to data/creators.json by creator_code.
+- POST /support, body {"code":"..."} → {success, status, creator_code?}. Limit 5 per minute per user.
+
+| Result | Show (strings.js key) | Then |
+|---|---|---|
+| 200 supported | success | refetch player and standings, switch to supporter view |
+| 409 already_supporting | alreadySupporting | refetch, show supporter view for the returned creator |
+| 400 invalid_code / code_not_found | codeNotFound | stay |
+| 400 not_in_league | notInLeague | stay |
+| 400 code_inactive / code_not_started / code_expired | codeNotValidNow | stay |
+| 400 event_not_active | eventNotActive | stay |
+| 401 | reopenFromGame | stay |
+| 429 | tooMany | disable confirm for 60 s |
+| network error or 5xx | networkError | stay, not supporting |
+
+## Copy rules
+- Never name the social media trend or any real person it comes from. Refer to it only as "the trend".
+- Never show internal numbers (targets, budget, costs, payouts, HC values).
+- The character is always "Babbar Bhai".
+- Mostly English with a few Hinglish lines.
+
+## Files
+index.html, css/style.css, js/config.js, js/token.js, js/api.js, js/mock.js, js/strings.js, js/app.js, plus one js file per feature as tasks add them; data/creators.json; assets/; design-reference/; README.md; CHANGELOG.md; TESTING.md; .gitignore; .editorconfig.
+
+## Engineering rules (apply to every task)
+
+**Code style**
+- 2-space indent, single quotes, semicolons, LF line endings, UTF-8 (match .editorconfig; format with Prettier defaults).
+- One feature per JS module; keep files under about 300 lines; no global variables; export only what other files use.
+- Short JSDoc comment on every exported function.
+- Names: camelCase for JS, kebab-case for CSS classes and file names.
+- No dead code, no commented-out code, no console.log left in (console.error only for real errors, never with the token).
+
+**Security**
+- Never use innerHTML with data from the API or creators.json. Build elements with createElement and textContent.
+- No inline scripts, inline event handlers (onclick=) or inline style attributes in HTML. This lets us use a strict Content-Security-Policy.
+- Content-Security-Policy meta tag: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' plus the API host when known.
+- Creator social links: only https URLs; open with target="_blank" rel="noopener noreferrer".
+- Nothing secret ever goes in the frontend or in git. API_BASE is not a secret.
+
+**Accessibility**
+- Semantic HTML (header, main, section with headings, button for actions, a for links).
+- Visible focus style on every interactive element; touch targets at least 44 x 44 px.
+- The confirm sheet is a real dialog: focus moves into it, Tab stays inside, Esc closes it, focus returns to the button that opened it.
+- Status and error messages are announced with aria-live="polite".
+- Text contrast at least 4.5:1. Every image has alt text, or alt="" if decorative.
+
+**Performance**
+- Images: WebP (with PNG fallback only if needed), correct width and height attributes, loading="lazy" below the fold; the hero image is preloaded.
+- Fonts with display=swap. Total page weight under 1.5 MB on first load.
+- Target Lighthouse mobile scores of 90+ for Performance, Accessibility and Best Practices.
+
+**Reliability**
+- Every API state in the contract is handled; nothing on the page breaks if an API call fails.
+- If a standings row has a creator_code not in creators.json, show the code as the name instead of crashing.
+- Release version lives in js/config.js (VERSION). CSS and JS links in index.html carry ?v=VERSION so phones load new files after a release.
+
+**Docs and tests**
+- README.md: what the site is, how to run it locally, how mock mode and the test switcher work, how to switch to real mode, folder structure.
+- CHANGELOG.md: one entry per step, newest first.
+- TESTING.md: a checklist of every mock scenario and POST result with the expected outcome. Update it whenever a step adds behaviour.
+
+**Git**
+- The human runs git; you never need to. At the end of each task, suggest a one-line commit message in the form "type: summary" (types: feat, fix, style, docs, chore, refactor).
