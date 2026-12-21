@@ -39,12 +39,13 @@ function startPlayback(video, media, poster) {
   iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
   iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
 
-  // Lay the iframe out at its final size before YouTube loads, so the player
-  // fills the card instead of falling back to its default 560x315 layout.
-  const box = media.getBoundingClientRect();
-  iframe.width = String(Math.round(box.width));
-  iframe.height = String(Math.round(box.height));
-
+  // The iframe has no width/height attributes: .videos__iframe sizes it
+  // (position absolute, inset 0, width/height 100%), so YouTube fills the
+  // wrapper's rendered box. Reading getBoundingClientRect() here used to pin
+  // the player to a pixel size measured while the section was still animating
+  // in, which left it small in the top-left with black bars on the right and
+  // bottom. The poster tap already happens long after the entrance animation
+  // ends, so the wrapper is at its final size when the player is created.
   poster.hidden = true;
   media.append(iframe);
   void iframe.getBoundingClientRect();

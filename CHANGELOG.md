@@ -1,5 +1,10 @@
 # Changelog
 
+## Video player fills its frame (0.9.12)
+
+- The tapped YouTube player no longer gets fixed pixel `width`/`height` attributes measured with `getBoundingClientRect()` at tap time — those attributes could capture a layout that was still settling and pin the player small in the top-left with black bars on the right and bottom. The iframe now relies only on `.videos__iframe` (`position: absolute; inset: 0; width: 100%; height: 100%; border: 0`) inside the `aspect-ratio: 9/16` wrapper, so it fills the whole frame at every width from 360 to 480 px. The poster, "Tap to play" behaviour, the privacy-friendly `youtube-nocookie` embed, `playsinline=1` and the CSP are unchanged.
+- The component already supports a future 16:9 trailer through the existing `format: 'wide'` option in `VIDEOS` (`js/config.js`): `.videos__item--wide` switches the wrapper to `aspect-ratio: 16/9` and the poster to 960×540. No extra code was needed for that.
+
 ## New share image with brighter gold title (0.9.11)
 
 - `assets/og-image.jpg` is the new share image: 1200×630 px, 109,933 bytes (107.4 KB), with the title in the brighter gold foil from 0.9.10. The markup did not change — `og:image` and `twitter:image` still point at `assets/og-image.jpg`, with `og:image:width` 1200 and `og:image:height` 630.
