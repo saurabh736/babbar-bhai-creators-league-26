@@ -18,6 +18,16 @@
   --error-bg: #3A1820;
   --error: #E5676F;
   --header-h: 64px;
+  /* Gold foil text. The end stops stay bright so the first and last letters of a
+     heading do not read darker than the middle. */
+  --gold-foil: linear-gradient(
+    100deg,
+    #ECB830 0%,
+    #FFEEB0 25%,
+    #FFCD3C 50%,
+    #FFEEB0 75%,
+    #ECB830 100%
+  );
 }
 
 /* Metric-matched serif fallback so the hero tagline wraps the same before Cinzel loads
@@ -102,14 +112,7 @@ section {
   line-height: 1;
   letter-spacing: 0.5px;
   text-align: center;
-  background-image: linear-gradient(
-    100deg,
-    #B8860B 0%,
-    #FFE7A3 28%,
-    #FFC21A 50%,
-    #FFE7A3 72%,
-    #B8860B 100%
-  );
+  background-image: var(--gold-foil);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -126,14 +129,7 @@ section {
    ========================================================================== */
 
 .gold-text {
-  background-image: linear-gradient(
-    100deg,
-    #B8860B 0%,
-    #FFE7A3 28%,
-    #FFC21A 50%,
-    #FFE7A3 72%,
-    #B8860B 100%
-  );
+  background-image: var(--gold-foil);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;

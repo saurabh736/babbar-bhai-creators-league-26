@@ -1,5 +1,10 @@
 # Changelog
 
+## Brighter gold foil heading gradient (0.9.10)
+
+- The gold gradient behind "CREATOR'S LEAGUE", the section titles and every other `.gold-text` label used to run from `#B8860B` (dark gold) at both ends to `#FFC21A` in the middle, so the first and last letters of a heading read almost brown. The gradient is now a single `--gold-foil` variable in `:root` (it was duplicated in the `.section-title` and `.gold-text` rules, which now both point at the variable) with brighter end stops: `#ECB830 0%`, `#FFEEB0 25%`, `#FFCD3C 50%`, `#FFEEB0 75%`, `#ECB830 100%`.
+- Nothing else changed: the `foil` animation (6s linear, 200% background-size), the silver and bronze variants, the text-shadow, the fonts and the sizes are as they were.
+
 ## Remaining creator photos (0.9.9)
 
 - Added the last three creator photos to `assets/creators/` — `hit-kings.webp`, `supremacy-xi.webp` and `hw-shubham.webp`, used exactly as delivered (nothing resized, cropped or re-encoded) — and refreshed `data/creators-source.csv`. `npm run creators:build` now writes 23 creators with a photo and 4 with a gold initials avatar (`veteran-krrish-gaming`, `sarpanch-style`, `hitwicket-dynamic`, `game-cricket-category`); the warnings table no longer has any unused-photo, duplicate, missing-bio or no-social-link rows, and still lists the four long bios (over 160 characters).
