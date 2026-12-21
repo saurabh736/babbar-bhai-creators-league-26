@@ -79,12 +79,12 @@ export function render(state) {
   const rank1Art = document.createElement('div');
   rank1Art.className = 'rewards__rank1-art';
   rank1Art.append(
-    makeImage('chest.png', strings.altSuperChest, 170, 170, 'float rewards__img-chest'),
+    makeImage('chest.webp', strings.altSuperChest, 150, 150, 'float rewards__img-chest'),
     makeImage(
-      'royal-vanguard.png',
+      'royal-vanguard.webp',
       strings.altRoyalVanguard,
-      160,
-      160,
+      150,
+      150,
       'float rewards__img-vanguard',
     ),
   );
@@ -114,8 +114,8 @@ export function render(state) {
   const rank2Art = document.createElement('div');
   rank2Art.className = 'rewards__small-art';
   rank2Art.append(
-    makeImage('chest.png', strings.altSuperChest, 84, 84),
-    makeImage('tropic-wave.png', strings.altTropicWave, 92, 92),
+    makeImage('chest.webp', strings.altSuperChest, 76, 76),
+    makeImage('tropic-wave.webp', strings.altTropicWave, 76, 76),
   );
   const rank2Title = document.createElement('p');
   rank2Title.className = 'rewards__small-title';
@@ -133,7 +133,7 @@ export function render(state) {
   rank3Label.textContent = strings.rank3Label;
   const rank3Art = document.createElement('div');
   rank3Art.className = 'rewards__small-art';
-  rank3Art.append(makeImage('santa-suit.png', strings.altSantaSuit, 100, 100));
+  rank3Art.append(makeImage('santa-suit.webp', strings.altSantaSuit, 92, 92));
   const rank3Title = document.createElement('p');
   rank3Title.className = 'rewards__small-title';
   rank3Title.textContent = strings.reward3Title;

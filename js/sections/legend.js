@@ -19,7 +19,7 @@ export function render(state) {
 
   const image = document.createElement('img');
   image.className = 'legend__img';
-  image.src = 'assets/babbar.png';
+  image.src = 'assets/babbar.webp';
   image.alt = '';
   image.setAttribute('aria-hidden', 'true');
   image.width = 230;

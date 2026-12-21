@@ -20,8 +20,8 @@ import { render as renderRewards } from './sections/rewards.js';
 import { setupMotion } from './motion.js';
 import './sections/confirm.js';
 
-// Captured at load, after token.js has read ?token= and stored it.
-const hadTokenAtLoad = Boolean(getToken());
+// Captured at startup, after token.js read ?token= and mock.js synced its test token.
+let hadTokenAtLoad = false;
 
 const mockScenarios = [
   'public',
@@ -30,6 +30,8 @@ const mockScenarios = [
   'prestart',
   'ended',
   'expired',
+  'noend',
+  'nostart',
   'noevent',
 ];
 
@@ -61,8 +63,8 @@ function viewFromPlayer(playerRes) {
 function eventFromResponse(eventRes) {
   const body = eventRes && eventRes.body;
   if (!eventRes || eventRes.status !== 200 || !body || body.success !== true) return null;
-  if (!body.event_start || !body.event_end) return null;
-  return { start: body.event_start, end: body.event_end };
+  if (!body.event_start) return null;
+  return { start: body.event_start, end: body.event_end || null };
 }
 
 function shuffle(items) {
@@ -183,6 +185,9 @@ function showSkeleton(id, heightClass) {
 }
 
 function renderStatic() {
+  // Players from the game arrive with a token and see the compact hero; render it
+  // straight away so the view does not jump when GET /player answers.
+  state.view = getToken() ? 'nocreator' : 'public';
   for (const renderSection of sectionRenders) {
     if (renderSection === renderPanel) {
       showSkeleton('panel', 'skeleton--panel');
@@ -360,9 +365,78 @@ window.addEventListener('online', () => {
   retryAll();
 });
 
-function init() {
+function setupPortraitGate() {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const main = document.querySelector('main');
+
+  const overlay = document.createElement('dialog');
+  overlay.className = 'portrait-overlay';
+
+  const inner = document.createElement('div');
+  inner.className = 'portrait-overlay__inner';
+
+  const icon = document.createElementNS(SVG_NS, 'svg');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('fill', 'none');
+  icon.setAttribute('stroke', 'currentColor');
+  icon.setAttribute('stroke-width', '1.8');
+  icon.setAttribute('stroke-linecap', 'round');
+  icon.setAttribute('stroke-linejoin', 'round');
+  icon.classList.add('portrait-overlay__icon');
+  icon.setAttribute('aria-hidden', 'true');
+  const phoneRect = document.createElementNS(SVG_NS, 'rect');
+  phoneRect.setAttribute('x', '9.5');
+  phoneRect.setAttribute('y', '3');
+  phoneRect.setAttribute('width', '5');
+  phoneRect.setAttribute('height', '18');
+  phoneRect.setAttribute('rx', '1.5');
+  const home = document.createElementNS(SVG_NS, 'line');
+  home.setAttribute('x1', '11');
+  home.setAttribute('y1', '18.5');
+  home.setAttribute('x2', '13');
+  home.setAttribute('y2', '18.5');
+  const arc = document.createElementNS(SVG_NS, 'path');
+  arc.setAttribute('d', 'M3 12a9 9 0 0 1 15.2-6.6');
+  const arrow = document.createElementNS(SVG_NS, 'polyline');
+  arrow.setAttribute('points', '18.75 2.4 18.75 6.4 14.75 6.4');
+  icon.append(phoneRect, home, arc, arrow);
+  inner.append(icon);
+
+  const title = document.createElement('p');
+  title.className = 'portrait-overlay__title';
+  title.textContent = strings.turnPhone;
+
+  const sub = document.createElement('p');
+  sub.className = 'portrait-overlay__sub';
+  sub.textContent = strings.turnPhoneSub;
+
+  inner.append(title, sub);
+  overlay.append(inner);
+  overlay.addEventListener('cancel', (event) => event.preventDefault());
+  document.body.append(overlay);
+
+  const mq = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
+  const apply = () => {
+    if (mq.matches) {
+      if (main) main.setAttribute('aria-hidden', 'true');
+      if (!overlay.open) overlay.showModal();
+    } else {
+      if (main) main.removeAttribute('aria-hidden');
+      if (overlay.open) overlay.close();
+    }
+  };
+  mq.addEventListener('change', apply);
+  apply();
+}
+
+async function init() {
+  // Mock mode is local-only; load the mock module first so its token sync runs
+  // before the startup token is captured.
+  if (MODE === 'mock') await import('./mock.js');
+  hadTokenAtLoad = Boolean(getToken());
   renderTestSwitcher();
   syncOfflineBanner();
+  setupPortraitGate();
   renderStatic();
   fetchInitial();
 }

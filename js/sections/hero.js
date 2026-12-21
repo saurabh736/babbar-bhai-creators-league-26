@@ -20,7 +20,7 @@ function makeSparkle(modifier) {
 function makeBabbarImage(className, displaySize) {
   const img = document.createElement('img');
   img.className = `${className} float`;
-  img.src = 'assets/babbar.png';
+  img.src = 'assets/babbar.webp';
   img.alt = strings.babbarAlt;
   img.width = displaySize;
   img.height = displaySize;
@@ -28,19 +28,17 @@ function makeBabbarImage(className, displaySize) {
   return img;
 }
 
-function makeTitle() {
+function makeTitle(src, size) {
   const title = document.createElement('h1');
-  title.className = 'hero__title display';
+  title.className = 'hero__title';
 
-  const cream = document.createElement('span');
-  cream.className = 'hero__title-cream';
-  cream.textContent = strings.babbarBhais;
+  const logo = document.createElement('img');
+  logo.src = src;
+  logo.alt = strings.logoAlt;
+  logo.width = size;
+  logo.height = size;
 
-  const gold = document.createElement('span');
-  gold.className = 'hero__title-gold gold-text';
-  gold.textContent = strings.revenge;
-
-  title.append(cream, gold);
+  title.append(logo);
   return title;
 }
 
@@ -85,7 +83,7 @@ function buildFullHero(section) {
   const countdownSlot = document.createElement('div');
   countdownSlot.className = 'countdown-slot';
 
-  section.append(eyebrow, makeTitle(), tagline, art, hook, countdownSlot);
+  section.append(eyebrow, makeTitle('assets/logo-520.webp', 260), tagline, art, hook, countdownSlot);
 }
 
 function buildCompactHero(section) {
@@ -104,7 +102,7 @@ function buildCompactHero(section) {
   const countdownSlot = document.createElement('div');
   countdownSlot.className = 'countdown-slot';
 
-  main.append(countdownSlot, makeTitle());
+  main.append(countdownSlot, makeTitle('assets/logo-160.webp', 140));
 
   row.append(main, makeBabbarImage('hero__img', 220));
 

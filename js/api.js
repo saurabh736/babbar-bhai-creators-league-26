@@ -1,8 +1,16 @@
 import { MODE, API_BASE } from './config.js';
 import { getToken } from './token.js';
-import { mockGetEvent, mockGetPlayer, mockGetStandings, mockPostSupport } from './mock.js';
 
 const timeoutMs = 15000;
+
+// js/mock.js is only loaded in mock mode (local hosts). On any real host the
+// mock code, its ?mock= / ?post= plumbing and its token seeding are never loaded.
+let mockApi = null;
+
+async function loadMock() {
+  if (!mockApi) mockApi = await import('./mock.js');
+  return mockApi;
+}
 
 function endpoint(path) {
   return `${API_BASE}/events/babbar${path}`;
@@ -57,7 +65,10 @@ async function mockCall(fn) {
  * @returns {Promise<{status: number, body: any}>}
  */
 export async function getEvent() {
-  if (MODE === 'mock') return mockCall(() => mockGetEvent());
+  if (MODE === 'mock') {
+    const mock = await loadMock();
+    return mockCall(() => mock.mockGetEvent());
+  }
   return request('GET', '/event', { auth: false });
 }
 
@@ -66,7 +77,10 @@ export async function getEvent() {
  * @returns {Promise<{status: number, body: any}>}
  */
 export async function getPlayer() {
-  if (MODE === 'mock') return mockCall(() => mockGetPlayer());
+  if (MODE === 'mock') {
+    const mock = await loadMock();
+    return mockCall(() => mock.mockGetPlayer());
+  }
   return request('GET', '/player', { auth: true });
 }
 
@@ -75,7 +89,10 @@ export async function getPlayer() {
  * @returns {Promise<{status: number, body: any}>}
  */
 export async function getStandings() {
-  if (MODE === 'mock') return mockCall(() => mockGetStandings());
+  if (MODE === 'mock') {
+    const mock = await loadMock();
+    return mockCall(() => mock.mockGetStandings());
+  }
   return request('GET', '/standings', { auth: true });
 }
 
@@ -85,6 +102,9 @@ export async function getStandings() {
  * @returns {Promise<{status: number, body: any}>}
  */
 export async function postSupport(code) {
-  if (MODE === 'mock') return mockCall(() => mockPostSupport(code));
+  if (MODE === 'mock') {
+    const mock = await loadMock();
+    return mockCall(() => mock.mockPostSupport(code));
+  }
   return request('POST', '/support', { auth: true, body: { code } });
 }

@@ -5,13 +5,12 @@ const strings = {
 
   // Hero
   hitwicketPresents: 'Hitwicket presents',
-  babbarBhais: "Babbar Bhai's",
-  revenge: 'Revenge',
   tagline: 'Creator vs Creator · One lion · One revenge',
   storyHook:
     'The richest manager in Hitwicket has bought everything. Now he wants to win on the field. Pick your creator and lead their army.',
   storyHinglish: 'Bhai ka badla, tumhari army!',
   babbarAlt: 'Babbar Bhai holding a bat and flexing',
+  logoAlt: "Babbar Bhai's Revenge",
 
   // Header buttons
   getTheGame: 'Get the game',
@@ -27,14 +26,16 @@ const strings = {
   creatorsTitleNocreator: 'Pick your creator',
   creatorsSubPublic: 'Every creator is building an army. Whose side are you on?',
   creatorsSubNocreator: 'Choose wisely. Your pick is locked for the whole event.',
-  creatorsSwipeHint: 'Swipe to see them all.',
   creatorsAnnouncedSoon: 'Creators will be announced soon.',
   creatorsListLabel: 'Creators',
+  findYourCreator: 'Find your creator',
+  showingCount: 'Showing {shown} of {total} creators',
+  noCreatorFound: 'No creator found. Check the spelling or clear the search.',
+  clearSearch: 'Clear',
+  yourCreatorTag: 'Your creator',
   opensOn: 'Opens on',
   onYouTube: 'on YouTube',
   onInstagram: 'on Instagram',
-  showCreator: 'Show creator',
-  creatorsOf: 'of',
 
   // Confirm pick
   confirmTitle: "You're pledging your stars to",
@@ -225,6 +226,10 @@ const strings = {
     "Your game link has expired. Reopen this page from the Creator's League button in the game.",
   pickingOpensOn: 'Picking opens on {date}. Get your stars ready!',
   eventOverSeeYou: 'The event is over. See you at the next one!',
+
+  // Portrait gate
+  turnPhone: 'Please turn your phone upright',
+  turnPhoneSub: "Creator's League works best in portrait.",
 };
 
 export default strings;

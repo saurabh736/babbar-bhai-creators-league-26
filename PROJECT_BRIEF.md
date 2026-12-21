@@ -58,7 +58,7 @@ Players arrive from the game on a phone, with a token in the URL. Anyone else is
 Turning gold rays, floating Babbar Bhai and rewards, twinkling sparkles, light sweep on gold buttons, moving foil on headings, scrolling ticker, pulsing glow on the Rank 1 card, sections rising in when scrolled into view (IntersectionObserver). Everything must stop under `@media (prefers-reduced-motion: reduce)`, and JS motion must check `matchMedia('(prefers-reduced-motion: reduce)')`. Content must be visible even if animations never run.
 
 ## Assets (assets/)
-babbar.png (Babbar Bhai), trophy.png (lion trophy logo), chest.png (Super Chest), royal-vanguard.png, tropic-wave.png, santa-suit.png. Creator photos go in assets/creators/.
+logo (event logo: lion crest with "Babbar Bhai's Revenge"; used in the hero title, header, footer, favicon and share image), babbar.png (Babbar Bhai), trophy.png (lion trophy, used as decoration in the standings heading), chest.png (Super Chest), royal-vanguard.png, tropic-wave.png, santa-suit.png. Creator photos go in assets/creators/.
 
 ## API contract
 Base: API_BASE + "/events/babbar". Header `x-auth-token: <token>` on every call except GET /event. A missing or bad token on the GET calls means an anonymous visitor, not an error.
@@ -66,7 +66,14 @@ Base: API_BASE + "/events/babbar". Header `x-auth-token: <token>` on every call 
 - GET /event → 200 {success, event_start, event_end} (ISO date-times). 404 {success:false, message} if not configured.
 - GET /player → no token: {success:true, from_game:false}. Valid: {success, from_game:true, team_name, short_id, stars_contributed (0 to 30), creator_code (string or null)}.
 - GET /standings → no token: {success, from_game:false, supporting:false, standings:[]}. No creator: {success, from_game:true, supporting:false, standings:[]}. Supporter: {success, from_game:true, supporting:true, standings:[{creator_code, total_stars, supporter_count, rank (number or null)}]}. Match rows to data/creators.json by creator_code.
-- POST /support, body {"code":"..."} → {success, status, creator_code?}. Limit 5 per minute per user.
+- POST /support, body {"code":"..."} → {success, status, creator_code?}. Limit 5 per minute per user. The server checks in this order and the first failure wins: 401 (no, expired or tampered token) → 429 (6th call within a minute) → 400 event_not_active → 400 invalid_code (empty or malformed) → 409 already_supporting → 400 code_not_found (well-formed but unknown) → 400 code_inactive / code_not_started / code_expired → 400 not_in_league → 200 supported. The response never says whether the joining bonus was granted.
+- Tokens last 2 days. An expired or tampered token on the GET calls returns 200 with from_game false (never 401).
+- Ranking (done by the server): total stars, then supporter count, then who reached that total first, then creator code name. A creator with 0 stars has rank null.
+
+### Staging
+- Base: https://staging.hitwicketsuperstars.com + /events/babbar (prefix to be confirmed on the first call). Event key babbar_bhai_revenge, event version 13.
+- Admin test tools (staging only): Babbar Event Test page at admin.staging.hitwicketsuperstars.com/babbarTest: load an account by user id, generate valid/expired/tampered tokens, set stars per difficulty, link a creator code outside the event, set account age, seed standings, reset support and link.
+- Test codes: LEAGUEA, LEAGUEB, LEAGUEC (league), PLAINONE (valid, not in league), one inactive, one not started, one expired, NOSUCH99 (does not exist).
 
 | Result | Show (strings.js key) | Then |
 |---|---|---|

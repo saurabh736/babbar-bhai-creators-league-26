@@ -55,10 +55,10 @@ export function render(state) {
 
   const logo = document.createElement('img');
   logo.className = 'footer__logo';
-  logo.src = 'assets/trophy.png';
-  logo.alt = '';
-  logo.width = 56;
-  logo.height = 56;
+  logo.src = 'assets/logo-160.webp';
+  logo.alt = strings.logoAlt;
+  logo.width = 64;
+  logo.height = 64;
 
   const copyright = document.createElement('div');
   copyright.textContent = strings.footerCopyright;

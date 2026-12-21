@@ -9,6 +9,8 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] `index.html?mock=supporter` — compact hero with a one-line "Ends in" countdown; header button says "Standings"; 8 shuffled creator names are listed.
 - [ ] `index.html?mock=prestart` — full public hero with a countdown card labelled "The battle begins in" counting down.
 - [ ] `index.html?mock=ended` — full public hero whose countdown shows "The event is over" and no digit boxes.
+- [ ] `index.html?mock=noend` — public hero renders with no countdown and no broken text (`event_end` is null; no "Ends in", no NaN, no "Invalid Date").
+- [ ] `index.html?mock=nostart` — public hero renders with no countdown and no broken text (`event_start` is null, dates treated as unknown).
 - [ ] `index.html?mock=noevent` — hero renders without a countdown (countdown hidden, nothing broken).
 
 ## POST results (`?post=`)
@@ -52,15 +54,16 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 
 ## Creators
 
-- [ ] `?mock=public` — "Meet the creators" row with gold-framed cards, initials fallback, dots, no Support buttons.
-- [ ] `?mock=nocreator` — "Pick your creator" row with enabled Support buttons on every card.
-- [ ] `?mock=supporter` — "Meet the creators" row with no Support buttons.
+- [ ] `?mock=public` — "Meet the creators" vertical list of gold-framed rows (64px medallion + crown, name, handle, 2-line pitch, social icons), no Support buttons.
+- [ ] `?mock=nocreator` — "Pick your creator" list with an enabled full-width Support button on every row.
+- [ ] `?mock=supporter` — "Meet the creators" list with no Support buttons and a gold "Your creator" tag on the player's creator row.
 - [ ] Before the event starts, Support buttons show the disabled "Opens on <date>" label (requires a mock/real event where `from_game` is true and the event is upcoming).
-- [ ] Dots stay in sync while swiping; tapping a dot scrolls to that card.
-- [ ] Reloading twice reshuffles the order between loads but keeps it stable within one load.
+- [ ] Typing in "Find your creator" filters live (name or handle, case/accent-insensitive, `@` ignored); the live count reads "Showing X of 9 creators"; no match shows "No creator found…" with a Clear button.
+- [ ] Reloading reshuffles the order between loads; searching (and clearing) never changes the order.
 - [ ] Clicking Support dispatches `creator:pick` with the correct `code` and `name`.
-- [ ] The missing-image card falls back to gold-framed initials; long names and pitches wrap neatly.
-- [ ] With `prefers-reduced-motion` on, rays stop and dot taps jump instantly; the page itself has no horizontal scroll (only the row scrolls).
+- [ ] The missing-image card falls back to gold-framed initials (temporarily set a `creator.image` in `data/creators.json` to a file that does not exist); long names and pitches wrap neatly (pitch clamped to 2 lines).
+- [ ] Rows rise in as they scroll into view; nothing moves under `prefers-reduced-motion`.
+- [ ] At 360px there is no horizontal scroll and the list rows, header button, hero tagline and countdown labels do not wrap badly.
 
 ## Player panel
 
@@ -130,3 +133,70 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] Going offline (DevTools) shows the red "You're offline" banner; the standings Refresh and the confirm-sheet Lock in are disabled until back online.
 - [ ] Clicking a Retry button re-runs the failing request and updates the page (no console errors).
 - [ ] No horizontal scroll at 360px; no console or CSP errors; no inline styles.
+
+## Launch readiness
+
+### Images and weight
+
+- [ ] Every `img` on the page loads a `.webp` file from `assets/`; the Network tab shows no `.png` requests (the masters in `assets/src/` are never requested).
+- [ ] `babbar.webp` is 600×600, `trophy.webp` 96×96, the four reward images 300×300; every `img` has `width` and `height` attributes matching its box, and below-the-fold images have `loading="lazy"`.
+- [ ] Total first load (HTML + CSS + JS + fonts + images) is under 1.5 MB (about 350 KB on the mock).
+- [ ] Creative images keep their aspect ratio (the hero image is square at 360, 390 and 430 px; no stretching).
+
+### Head tags and previews
+
+- [ ] The tab shows the gold trophy favicon; iOS "Add to Home Screen" uses the 180×180 apple-touch-icon.
+- [ ] `<meta name="description">`, `theme-color` `#0E0A12`, `og:title`, `og:description`, `og:image` (`assets/og-image.jpg`, 1200×630), `og:type` and the Twitter card tags are present.
+- [ ] Pasting the URL in a link preview shows the title "Babbar Bhai's Revenge: Creator's League" and the description; no internal numbers and no trend name appear anywhere.
+
+### Fonts
+
+- [ ] Google Fonts loads with `display=swap` and both `preconnect` hints; the request loads Teko 500/600/700, Poppins 400/500/600/700 and Cinzel 600 + 800, and no other weights.
+
+### Lighthouse (mobile) and axe
+
+- [ ] Lighthouse mobile on `?mock=public`, `?mock=nocreator` and `?mock=supporter`: Performance, Accessibility and Best Practices are all 90 or more.
+- [ ] axe-core on the three views and with the confirm sheet open reports no serious or critical violations.
+
+### Security
+
+- [ ] The Network tab shows requests only to our own files and to `fonts.googleapis.com` / `fonts.gstatic.com`.
+- [ ] `?token=abc123` — the token is removed from the address bar, kept in `sessionStorage` only, never appears in a request URL, console output, `localStorage` or cookies, and is sent only as the `x-auth-token` header on `GET /player`, `GET /standings` and `POST /support` (not `GET /event`).
+- [ ] No `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval` or `new Function` anywhere in `js/`.
+
+### Phones
+
+- [ ] At 360, 390, 430 px and in landscape (844×390) there is no horizontal scroll; text and images are not cut off; the header, hero, panel, cards, standings, rewards and footer all fit.
+- [ ] Every link, button and FAQ row is at least 44 px tall and wide. Known exception: the carousel dots are 24×24 (nine dots cannot be 44 px wide on a 360 px screen); they meet the 24 px WCAG 2.2 AA minimum.
+- [ ] The confirm sheet opens as a native dialog, fits the viewport in portrait and landscape, scrolls internally if needed, closes with Esc / backdrop / Go back, and is blocked while a request is in flight.
+- [ ] On iOS Safari 15.4 or newer the confirm sheet opens and closes normally (native `<dialog>`); older iOS does not support it.
+- [ ] No console or CSP errors on load in any view.
+
+## Portrait gate
+
+- [ ] On a phone size rotated to landscape (height ≤ 500px), a full-screen overlay with a rotating phone icon and "Please turn your phone upright" appears above everything, including an open confirm sheet; `main` is `aria-hidden`.
+- [ ] Rotating back to portrait closes the overlay, restores `main`, and leaves the page (and any open confirm sheet) exactly where it was.
+- [ ] A desktop window in landscape (height > 500px) shows no overlay.
+- [ ] `manifest.webmanifest` is linked and declares portrait orientation.
+
+## Real API
+
+### Modes and safety
+
+- [ ] `localhost`, `127.0.0.1` and `192.168.x.x` / `10.x.x.x` hosts default to mock mode and show the test switcher; `?mode=real` switches to the real API.
+- [ ] Any other host runs real mode: `?mode=` and `?mock=` are ignored, `js/mock.js` is never requested (Network tab), the test switcher is not shown, and no mock token is seeded.
+- [ ] `js/config.js` exports `API_BASE = ''` on local hosts and `STAGING_API_BASE` on staging hosts; `PROD_API_BASE` is a `// TODO Tech` placeholder.
+- [ ] `index.html` keeps `connect-src 'self'` and has a comment naming the staging API host and where to add the production host.
+
+### Proxy
+
+- [ ] `node dev/proxy.mjs` serves the site on `http://localhost:8080` and forwards `/events/babbar/*` to `API_TARGET` (from `local/.env`).
+- [ ] The proxy forwards method, JSON body, `Content-Type` and `x-auth-token`, returns the upstream status and body, and logs only `method path -> status (ms)` — never the token or body.
+
+### Test runner
+
+- [ ] With no `local/.env`, `node tools/api-test.mjs` prints which token and code variables are missing by name, still runs the no-token checks (E1, P1, S1), and writes the results file.
+- [ ] With `local/.env` filled and `ALLOW_WRITES` unset/false, only the read-only tests (E1, P1–P4, S1, S2) run; the write tests are skipped with a note.
+- [ ] With `ALLOW_WRITES=true`, W1–W14 and the standings checks run in order; the race (W13) and rate-limit (W14) tests use fresh accounts, and rerunning needs the Reset support/link button.
+- [ ] The results table is written to `local/api-results-<date-time>.md`; FAIL rows include status and a token-masked body; no token value is ever printed.
+

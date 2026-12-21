@@ -34,10 +34,10 @@ export function render(state) {
 
   const logo = document.createElement('img');
   logo.className = 'header__logo';
-  logo.src = 'assets/trophy.png';
+  logo.src = 'assets/logo-160.webp';
   logo.alt = '';
-  logo.width = 36;
-  logo.height = 36;
+  logo.width = 40;
+  logo.height = 40;
 
   const title = document.createElement('div');
   title.className = 'header__title';

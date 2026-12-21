@@ -32,14 +32,32 @@ function currentScenario() {
   return getParam('mock', 'public');
 }
 
-// ?mock=expired simulates a stale game link: a token is stored, but the API ignores it.
-if (MODE === 'mock' && currentScenario() === 'expired') {
+// Mock-only token plumbing: mirror the real API, where players from the game arrive with a token.
+function syncMockToken() {
+  const scenario = currentScenario();
+  const compact =
+    scenario === 'nocreator' ||
+    scenario === 'prestart' ||
+    scenario === 'supporter' ||
+    (scenario === 'ended' && getParam('creator', null) !== null);
+
+  let stored = null;
   try {
-    sessionStorage.setItem(tokenKey, 'mock-expired');
+    stored = sessionStorage.getItem(tokenKey);
+    if (scenario === 'expired') {
+      sessionStorage.setItem(tokenKey, 'mock-expired');
+    } else if (compact) {
+      sessionStorage.setItem(tokenKey, 'mock-player');
+    } else if (stored && stored.startsWith('mock-')) {
+      // Anonymous scenarios drop a token left over from another mock scenario.
+      sessionStorage.removeItem(tokenKey);
+    }
   } catch {
     // ignore storage errors in the mock
   }
 }
+
+if (MODE === 'mock') syncMockToken();
 
 function currentPostResult() {
   return getParam('post', 'ok');
@@ -67,6 +85,15 @@ function eventDatesForScenario(scenario) {
       start: new Date(now - 12 * dayMs).toISOString(),
       end: new Date(now - 1 * dayMs).toISOString(),
     };
+  }
+  if (scenario === 'noend') {
+    return {
+      start: new Date(now - 1 * dayMs).toISOString(),
+      end: null,
+    };
+  }
+  if (scenario === 'nostart') {
+    return { start: null, end: null };
   }
   return {
     start: new Date(now - 1 * dayMs).toISOString(),

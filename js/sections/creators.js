@@ -3,7 +3,6 @@ import strings from '../strings.js';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 let lastSupportButton = null;
-let activeObserver = null;
 
 function initialsOf(name) {
   return name
@@ -35,23 +34,20 @@ function formatStartDate(event) {
   }).format(new Date(event.start));
 }
 
-function makeInitials(creator) {
-  const frame = document.createElement('div');
-  frame.className = 'gold-frame creator-card__initials';
-
-  const inner = document.createElement('div');
-  inner.className = 'creator-card__initials-inner';
-  inner.textContent = initialsOf(creator.name);
-
-  frame.append(inner);
-  return frame;
+function normalize(query) {
+  return query
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/@/g, '')
+    .trim();
 }
 
-function makeCrown() {
+function makeCrown(className) {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
-  svg.classList.add('creator-card__crown');
+  svg.classList.add(className);
 
   const path = document.createElementNS(SVG_NS, 'path');
   path.setAttribute('d', 'M3 18h18l-1.6-10-4.4 4-3-7-3 7-4.4-4z');
@@ -102,7 +98,7 @@ function makeSocialLink(creator, platform) {
   if (typeof url !== 'string' || !url.startsWith('https://')) return null;
 
   const link = document.createElement('a');
-  link.className = 'creator-card__social';
+  link.className = 'creator-row__social';
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
@@ -114,45 +110,38 @@ function makeSocialLink(creator, platform) {
   return link;
 }
 
-function makeMedia(creator, index) {
-  const media = document.createElement('div');
-  media.className = 'creator-card__media';
+function makeMedallion(creator, index) {
+  const medal = document.createElement('div');
+  medal.className = 'gold-frame creator-row__medal';
 
-  const rays = document.createElement('div');
-  rays.className = 'rays';
-  rays.setAttribute('aria-hidden', 'true');
-  media.append(rays);
+  const inner = document.createElement('div');
+  inner.className = 'creator-row__medal-inner';
 
   if (creator.image) {
     const img = document.createElement('img');
-    img.className = 'creator-card__img';
+    img.className = 'creator-row__medal-img';
     img.src = `assets/creators/${creator.image}`;
-    img.alt = creator.name;
-    img.width = 230;
-    img.height = 230;
+    img.alt = '';
+    img.width = 64;
+    img.height = 64;
     img.loading = index >= 2 ? 'lazy' : 'eager';
     img.addEventListener('error', () => {
-      img.replaceWith(makeInitials(creator));
+      img.remove();
+      inner.textContent = initialsOf(creator.name);
     });
-    media.append(img);
+    inner.append(img);
   } else {
-    media.append(makeInitials(creator));
+    inner.textContent = initialsOf(creator.name);
   }
 
-  media.append(makeCrown());
-
-  const no = document.createElement('div');
-  no.className = 'creator-card__no';
-  no.textContent = `No. ${creator.no}`;
-  media.append(no);
-
-  return media;
+  medal.append(inner, makeCrown('creator-row__crown'));
+  return medal;
 }
 
 function makeSupportButton(creator, status, event) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'gold-btn creator-card__support';
+  button.className = 'gold-btn creator-row__support';
 
   if (status === 'before') {
     button.disabled = true;
@@ -170,39 +159,51 @@ function makeSupportButton(creator, status, event) {
   return button;
 }
 
-function makeCard(creator, state, index) {
+function makeRow(creator, state, index) {
   const item = document.createElement('li');
-  item.className = 'creator-card__item';
-  item.dataset.index = String(index);
+  item.className = 'creator-row reveal';
 
   const frame = document.createElement('div');
-  frame.className = 'gold-frame creator-card';
+  frame.className = 'gold-frame creator-row';
 
   const inner = document.createElement('div');
-  inner.className = 'creator-card__inner';
+  inner.className = 'creator-row__inner';
 
-  inner.append(makeMedia(creator, index));
+  inner.append(makeMedallion(creator, index));
+
+  const body = document.createElement('div');
+  body.className = 'creator-row__body';
 
   const name = document.createElement('div');
-  name.className = 'gold-text creator-card__name';
+  name.className = 'gold-text creator-row__name';
   name.textContent = creator.name;
 
   const handle = document.createElement('div');
-  handle.className = 'creator-card__handle';
+  handle.className = 'creator-row__handle';
   handle.textContent = creator.handle;
 
   const pitch = document.createElement('p');
-  pitch.className = 'creator-card__pitch';
+  pitch.className = 'creator-row__pitch';
   pitch.textContent = creator.pitch;
 
+  body.append(name, handle, pitch);
+
+  if (state.view === 'supporter' && state.player?.creator_code === creator.code) {
+    const tag = document.createElement('span');
+    tag.className = 'creator-row__tag';
+    tag.textContent = strings.yourCreatorTag;
+    body.append(tag);
+  }
+
+  inner.append(body);
+
   const socials = document.createElement('div');
-  socials.className = 'creator-card__socials';
+  socials.className = 'creator-row__socials';
   const youtube = makeSocialLink(creator, 'youtube');
   const instagram = makeSocialLink(creator, 'instagram');
   if (youtube) socials.append(youtube);
   if (instagram) socials.append(instagram);
-
-  inner.append(name, handle, pitch, socials);
+  inner.append(socials);
 
   if (state.view === 'nocreator') {
     const status = eventStatus(state.event);
@@ -225,17 +226,13 @@ export function getLastSupportButton() {
 }
 
 /**
- * Renders the swipeable creator cards.
+ * Renders the searchable vertical creator list.
  * @param {object} state Shared app state.
  */
 export function render(state) {
   const section = document.getElementById('creators');
   if (!section) return;
 
-  if (activeObserver) {
-    activeObserver.disconnect();
-    activeObserver = null;
-  }
   section.textContent = '';
 
   const creators = state.creators || [];
@@ -262,89 +259,79 @@ export function render(state) {
   title.textContent =
     state.view === 'nocreator' ? strings.creatorsTitleNocreator : strings.creatorsTitlePublic;
 
-  const subline =
-    state.view === 'nocreator' ? strings.creatorsSubNocreator : strings.creatorsSubPublic;
   const sub = document.createElement('p');
   sub.className = 'creators__sub';
-  sub.textContent = `${subline} ${strings.creatorsSwipeHint}`;
+  sub.textContent =
+    state.view === 'nocreator' ? strings.creatorsSubNocreator : strings.creatorsSubPublic;
 
   head.append(eyebrow, title, sub);
 
-  const row = document.createElement('ul');
-  row.className = 'creators__row';
-  row.setAttribute('aria-label', strings.creatorsListLabel);
+  const search = document.createElement('div');
+  search.className = 'creators__search';
 
-  const cards = creators.map((creator, index) => {
-    const card = makeCard(creator, state, index);
-    row.append(card);
-    return card;
+  const label = document.createElement('label');
+  label.className = 'creators__search-label';
+  label.htmlFor = 'creators-search';
+  label.textContent = strings.findYourCreator;
+
+  const input = document.createElement('input');
+  input.className = 'creators__search-input';
+  input.id = 'creators-search';
+  input.type = 'search';
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.setAttribute('aria-controls', 'creators-list');
+
+  search.append(label, input);
+
+  const count = document.createElement('p');
+  count.className = 'creators__count';
+  count.setAttribute('aria-live', 'polite');
+
+  const list = document.createElement('ol');
+  list.className = 'creators__list';
+  list.id = 'creators-list';
+  list.setAttribute('aria-label', strings.creatorsListLabel);
+
+  const rows = creators.map((creator, index) => makeRow(creator, state, index));
+  for (const row of rows) list.append(row);
+
+  const needles = creators.map((creator) => normalize(`${creator.name} ${creator.handle}`));
+
+  const none = document.createElement('div');
+  none.className = 'creators__none';
+  none.hidden = true;
+  const noneText = document.createElement('p');
+  noneText.textContent = strings.noCreatorFound;
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'btn-outline';
+  clear.textContent = strings.clearSearch;
+  clear.addEventListener('click', () => {
+    input.value = '';
+    applyFilter();
+    input.focus();
   });
+  none.append(noneText, clear);
 
-  const indicator = document.createElement('div');
-  indicator.className = 'creators__indicator';
-
-  const dots = [];
-  let counter = null;
-
-  if (creators.length <= 10) {
-    creators.forEach((_, index) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'creators__dot';
-      dot.setAttribute(
-        'aria-label',
-        `${strings.showCreator} ${index + 1} ${strings.creatorsOf} ${creators.length}`,
-      );
-      indicator.append(dot);
-      dots.push(dot);
+  function applyFilter() {
+    const query = normalize(input.value);
+    let shown = 0;
+    rows.forEach((row, index) => {
+      const match = !query || needles[index].includes(query);
+      row.hidden = !match;
+      if (match) shown += 1;
     });
-  } else {
-    counter = document.createElement('div');
-    counter.className = 'creators__counter';
-    counter.textContent = `1 / ${creators.length}`;
-    indicator.append(counter);
+    count.textContent = strings.showingCount
+      .replace('{shown}', String(shown))
+      .replace('{total}', String(creators.length));
+    const noMatches = shown === 0;
+    none.hidden = !noMatches;
+    list.hidden = noMatches;
   }
 
-  function setActive(index) {
-    dots.forEach((dot, dotIndex) => dot.classList.toggle('is-active', dotIndex === index));
-    if (counter) counter.textContent = `${index + 1} / ${creators.length}`;
-  }
+  input.addEventListener('input', applyFilter);
 
-  function scrollToCard(card, index) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    card.scrollIntoView({
-      behavior: reduceMotion ? 'auto' : 'smooth',
-      inline: 'center',
-      block: 'nearest',
-    });
-    setActive(index);
-  }
-
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => scrollToCard(cards[index], index));
-  });
-
-  row.addEventListener('focusin', (event) => {
-    const card = event.target.closest('.creator-card__item');
-    if (!card) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    card.scrollIntoView({
-      behavior: reduceMotion ? 'auto' : 'smooth',
-      inline: 'center',
-      block: 'nearest',
-    });
-  });
-
-  activeObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActive(Number(entry.target.dataset.index));
-      }
-    },
-    { root: row, rootMargin: '-50% 0px -50% 0px', threshold: 0 },
-  );
-  cards.forEach((card) => activeObserver.observe(card));
-
-  setActive(0);
-  section.append(head, row, indicator);
+  section.append(head, search, count, list, none);
+  applyFilter();
 }

@@ -11,15 +11,26 @@ let refs = null;
 let intervalId = null;
 let lastAriaMinute = -1;
 
+function parseDate(value) {
+  if (!value) return null;
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? time : null;
+}
+
+function hasValidDates(event) {
+  return Boolean(event) && parseDate(event.start) !== null && parseDate(event.end) !== null;
+}
+
 function computeState(event) {
-  if (!event || !event.start || !event.end) return 'unknown';
-  const start = Date.parse(event.start);
-  const end = Date.parse(event.end);
-  if (!Number.isFinite(start) || !Number.isFinite(end)) return 'unknown';
+  if (!event) return 'unknown';
+  const start = parseDate(event.start);
+  if (start === null) return 'unknown';
+  const end = parseDate(event.end);
 
   const now = Date.now();
   if (now < start) return 'before';
-  if (now > end) return 'after';
+  if (end !== null && now > end) return 'after';
+  if (end === null) return 'noend';
   return 'during';
 }
 
@@ -99,7 +110,11 @@ function createFullDom(slot, event) {
 
   const date = document.createElement('p');
   date.className = 'countdown__date';
-  date.textContent = buildDateLine(event);
+  if (hasValidDates(event)) {
+    date.textContent = buildDateLine(event);
+  } else {
+    date.hidden = true;
+  }
 
   const sr = document.createElement('p');
   sr.className = 'countdown__sr visually-hidden';
@@ -223,7 +238,7 @@ export function render(state) {
   if (!slot) return;
 
   const countdownState = computeState(state.event);
-  if (countdownState === 'unknown' || !state.event) {
+  if (countdownState === 'unknown' || countdownState === 'noend' || !state.event) {
     stop();
     slot.remove();
     return;

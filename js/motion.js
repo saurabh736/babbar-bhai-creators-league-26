@@ -32,6 +32,11 @@ function setupReveal() {
       if (!block.classList.contains('is-visible')) revealObserver.observe(block);
     }
   }
+
+  // Also observe nested reveal blocks (e.g. individual creator rows).
+  for (const block of document.querySelectorAll('.reveal:not(.is-visible)')) {
+    revealObserver.observe(block);
+  }
 }
 
 function setupBattery() {

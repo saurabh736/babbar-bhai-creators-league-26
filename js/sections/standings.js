@@ -473,6 +473,13 @@ export function render(state) {
   const head = document.createElement('div');
   head.className = 'standings__head';
 
+  const trophy = document.createElement('img');
+  trophy.className = 'standings__trophy';
+  trophy.src = 'assets/trophy.webp';
+  trophy.alt = '';
+  trophy.width = 48;
+  trophy.height = 48;
+
   const eyebrow = document.createElement('p');
   eyebrow.className = 'eyebrow standings__eyebrow';
   eyebrow.textContent = ended ? strings.finalEyebrow : strings.standingsEyebrow;
@@ -485,7 +492,7 @@ export function render(state) {
   sub.className = 'standings__sub';
   sub.textContent = strings.standingsSub;
 
-  head.append(eyebrow, title, sub);
+  head.append(trophy, eyebrow, title, sub);
   section.append(head);
 
   const rows = state.standings || [];

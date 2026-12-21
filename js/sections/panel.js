@@ -251,13 +251,13 @@ function makeReward(rank, stars, phase) {
   }
 
   if (rank === 1) {
-    reward.append(makeRewardImage('chest.png'), makeRewardImage('royal-vanguard.png'));
+    reward.append(makeRewardImage('chest.webp'), makeRewardImage('royal-vanguard.webp'));
     text.textContent = strings.rewardRank1;
   } else if (rank === 2) {
-    reward.append(makeRewardImage('chest.png'), makeRewardImage('tropic-wave.png'));
+    reward.append(makeRewardImage('chest.webp'), makeRewardImage('tropic-wave.webp'));
     text.textContent = strings.rewardRank2;
   } else if (rank === 3) {
-    reward.append(makeRewardImage('santa-suit.png'));
+    reward.append(makeRewardImage('santa-suit.webp'));
     text.textContent = strings.rewardRank3;
   } else if (rank != null) {
     text.textContent = strings.rewardLower;
