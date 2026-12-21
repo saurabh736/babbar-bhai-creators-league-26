@@ -1,5 +1,10 @@
 # Changelog
 
+## New share image with brighter gold title (0.9.11)
+
+- `assets/og-image.jpg` is the new share image: 1200×630 px, 109,933 bytes (107.4 KB), with the title in the brighter gold foil from 0.9.10. The markup did not change — `og:image` and `twitter:image` still point at `assets/og-image.jpg`, with `og:image:width` 1200 and `og:image:height` 630.
+- `PROJECT_BRIEF.md`: the "Look" gold foil line now documents the `--gold-foil` stops (`#ECB830 0%`, `#FFEEB0 25%`, `#FFCD3C 50%`, `#FFEEB0 75%`, `#ECB830 100%`). Nothing else in the brief changed.
+
 ## Brighter gold foil heading gradient (0.9.10)
 
 - The gold gradient behind "CREATOR'S LEAGUE", the section titles and every other `.gold-text` label used to run from `#B8860B` (dark gold) at both ends to `#FFC21A` in the middle, so the first and last letters of a heading read almost brown. The gradient is now a single `--gold-foil` variable in `:root` (it was duplicated in the `.section-title` and `.gold-text` rules, which now both point at the variable) with brighter end stops: `#ECB830 0%`, `#FFEEB0 25%`, `#FFCD3C 50%`, `#FFEEB0 75%`, `#ECB830 100%`.

@@ -47,7 +47,7 @@ Players arrive from the game on a phone, with a token in the URL. Anyone else is
 
 ## Look
 - Colours: --page #0E0A12; --section #1B1424; --card #2A2036; --line #3A2E4A; --gold #FFC21A; --gold-dark #B8860B; --gold-light #FFE7A3; --tan #F3C98B; --text #FFF4DC; --muted #C2B6D3; --silver #E2E6EC; --bronze #E8A36A; --error-bg #3A1820; --error #E5676F.
-- Gold foil text: linear-gradient(100deg, #B8860B, #FFE7A3 28%, #FFC21A 50%, #FFE7A3 72%, #B8860B) clipped to text, background-size 200%, moving slowly.
+- Gold foil text: linear-gradient(100deg, #ECB830 0%, #FFEEB0 25%, #FFCD3C 50%, #FFEEB0 75%, #ECB830 100%) clipped to text, background-size 200%, moving slowly (the `--gold-foil` variable in css/style.css).
 - Gold frame: 1.5 to 2 px border made from a gold gradient (#FFE7A3, #B8860B, #FFC21A, #7A5A12) around dark cards.
 - Gold buttons: vertical gradient #FFE7A3 to #FFC21A to #D99A06, dark text, light sweep animation.
 - Fonts (Google Fonts): Anton for headings and numbers, Cinzel 600/800 for small spaced-out labels, Inter for body text.
