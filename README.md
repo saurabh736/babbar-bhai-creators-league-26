@@ -107,8 +107,30 @@ The race test (W13) and rate-limit test (W14) need fresh, untouched accounts bec
 - `assets/src/` keeps the original PNG masters (including `event-logo.png`). The page never loads them.
 - The event logo is used in the hero title (`logo-520.webp` 520×520, shown at 260 px in the public hero; `logo-160.webp` at up to 140 px in the compact hero), the header (40 px) and the footer (64 px). `babbar.webp` (600×600) is Babbar Bhai, `trophy.webp` (96×96) is the lion trophy in the standings heading, and `chest.webp` / `royal-vanguard.webp` / `tropic-wave.webp` / `santa-suit.webp` (300×300) are the rewards. Creator photos go in `assets/creators/` at 400 px wide (there are no creator photos in the repo yet).
 - Icons: `assets/favicon-32.png` and `assets/apple-touch-icon.png` (180×180) are generated from the event logo (centred on `#0E0A12`).
-- Link previews: `assets/og-image.jpg` (1200×630) is a placeholder: the logo on the left, Babbar Bhai on the right, faint gold rays on `#0E0A12`. **// TODO Growth:** replace it with final art and switch `og:image` / `twitter:image` to absolute URLs once the production domain is live.
+- Share image: `assets/og-image.jpg` (1200×630, JPEG quality 82, about 83 KB) is generated from `assets/src/og-image-1200x630.jpg`; `og:image`, `og:image:width/height` and `twitter:image` point to it. **// TODO Growth:** switch `og:image` / `twitter:image` to absolute URLs once the production domain is live.
+- Store badges: `assets/badge-google-play.png` (the official "Get it on Google Play" PNG, 646×250 with Google's built-in padding) and `assets/badge-app-store.svg` (the official "Download on the App Store" SVG from Apple's marketing tools) are used unmodified as image links in the invite card and the footer. The Google image is rendered 250/168 taller so both badge shapes have the same visible height.
+- Video posters: `assets/video-<id>.webp` is the poster for each entry in `VIDEOS` (540×960 for a short, 960×540 for a wide video). The teaser `kCQ6VknWVZo` uses the event poster `assets/src/poster-1080x1920.jpg`; another video can use a YouTube thumbnail. The page never loads images from YouTube.
+- Joining bonus: `lion-of-ranchi.webp` (360×464, trimmed to the card) and `training-points.webp` (160×118, trimmed) are generated from `assets/src/lion-of-ranchi.png` and `assets/src/training-points.png`.
 - The exported mockup in `design-reference/` still shows the old text hero title; the live site uses the event logo instead.
+
+## Adding a video
+
+The site plays event videos as tap-to-play embeds: the page shows a local poster and only loads the YouTube player after the poster is tapped. In the public view the videos sit in a section right after the ticker; `nocreator` and `supporter` show the same videos inside the Legend card.
+
+1. Add an entry to `VIDEOS` in `js/config.js`: `{ id, title, format }`, where `format` is `'short'` (9:16) or `'wide'` (16:9). Put the trailer first in the list when it is ready (`format: 'wide'`). An empty `VIDEOS` hides the video section entirely.
+2. Run the poster step for the new id:
+   - Download the YouTube thumbnail: `https://i.ytimg.com/vi/<id>/oardefault.jpg` for a short, `https://i.ytimg.com/vi/<id>/maxresdefault.jpg` for a wide video, falling back to `hqdefault.jpg`.
+   - Crop it to the video's aspect ratio (`540×960` for a short, `960×540` for wide; on shorts the vertical video sits centred in the 16:9 `maxresdefault.jpg`, so a centre crop gives the clean 9:16 frame) and save it as `assets/video-<id>.webp`.
+   - Keep the original download in `assets/src/` (not used by the page).
+3. Run `node tools/build.mjs`.
+
+## Links (store, social, website)
+
+All external links live in `js/config.js`, must be `https` and open in a new tab with `rel="noopener noreferrer"`.
+
+- `STORE_LINKS.googlePlay` / `STORE_LINKS.appStore` — the links behind the official Google Play and App Store badges (invite card and footer). **// TODO Growth:** the Adjust tracking links for the event go here — CSL (Android) and CPP (iOS). The current `#` values are placeholders.
+- `SOCIAL_LINKS.instagram` and `SOCIAL_LINKS.youtube` — Hitwicket's Instagram and YouTube, used by the footer icon links and the "Daily drops" strip above the footer.
+- `WEBSITE_URL` — Hitwicket's website, used by the `hitwicket.com` link in the footer.
 
 ## Browser support
 
@@ -117,22 +139,26 @@ Built for current iOS Safari and Android Chrome. The confirm sheet uses the nati
 ## Folder structure
 
 ```
-index.html          WebP images, favicon, apple-touch-icon, og-image.jpg (used by the page)
-assets/src/         Original PNG masters (not used by the page)hell (header, hero, ticker, invite, panel, bonus, creators, standings, how, rewards, legend, faqs, footer)
+index.html          Page shell (header, hero, ticker, videos, invite, panel, bonus, creators, standings, how, rewards, legend, faqs, drops, footer)
 css/style.css       Colour variables, base styles, test switcher
-js/config.js        MODE, API_BASE, VERSION
+js/config.js        MODE, API_BASE, VERSION, STORE_LINKS, SOCIAL_LINKS, WEBSITE_URL, VIDEOS
 js/token.js         Token read/store/clear
 js/api.js           API calls (real and mock dispatch)
 js/mock.js          Mock API scenarios and POST results
 js/strings.js       All user-facing text
 js/app.js           App startup, view and countdown state, creators list, test switcher
+js/sections/videos.js Tap-to-play video embeds (public after the ticker, or inside the Legend)
+js/sections/drops.js  "Daily drops" strip above the footer (all views)
+js/badges.js        Official Google Play and App Store badge links (invite and footer)
+js/icons.js         Inline SVG Instagram and YouTube icons
 dev/proxy.mjs       Local server + staging proxy (Node built-ins, port 8080)
 tools/api-test.mjs  Real-API contract test runner (Node built-ins)
 local/.env.example  Template for local/.env (git-ignored tokens and codes)
 dev/styleguide.html Global style guide preview (not part of the live site)
 dev/styleguide.css  Layout styles used only by the style guide
 data/creators.json  Sample creator data
-assets/             Images
+assets/             WebP images, favicon, apple-touch-icon, og-image.jpg (used by the page)
+assets/src/         Original PNG masters (not used by the page)
 design-reference/   Exported mockup HTML (reference only)
 PROJECT_BRIEF.md    Project brief
 README.md           This file

@@ -20,6 +20,14 @@
   --header-h: 64px;
 }
 
+/* Metric-matched serif fallback so the hero tagline wraps the same before Cinzel loads
+   (avoids a layout shift when the web font swaps in). */
+@font-face {
+  font-family: 'Cinzel Fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Noto Serif'), local('DejaVu Serif');
+  size-adjust: 136%;
+}
+
 /* ==========================================================================
    Base
    ========================================================================== */
@@ -340,7 +348,7 @@ section {
 
 .hero__tagline {
   margin: 10px 0 0;
-  font-family: Cinzel, serif;
+  font-family: Cinzel, 'Cinzel Fallback', serif;
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 1px;
@@ -618,15 +626,39 @@ section {
   display: none;
 }
 
-.invite__actions {
+.store-badges {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 }
 
-.invite__btn {
-  flex: 1;
-  min-height: 50px;
-  border-radius: 14px;
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.store-badge img {
+  display: block;
+  width: auto;
+  height: auto;
+}
+
+.store-badge--store img {
+  height: var(--badge-h, 40px);
+}
+
+/* Google's badge PNG has built-in padding (646x250 for a 564x168 shape), so it is
+   rendered taller by 250/168 to give both badges the same visible height. */
+.store-badge--play img {
+  height: calc(var(--badge-h, 40px) * 1.4881);
+}
+
+.invite__badges {
+  --badge-h: 40px;
 }
 
 /* Bonus */
@@ -635,16 +667,21 @@ section {
   padding: 20px 20px 8px;
 }
 
+.bonus__frame {
+  border-radius: 22px;
+}
+
 .bonus__card {
   position: relative;
   overflow: hidden;
   display: flex;
-  gap: 14px;
-  align-items: center;
+  flex-direction: column;
+  gap: 6px;
   padding: 20px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, #FFE7A3, #FFC21A 45%, #D99A06);
-  color: var(--section);
+  border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 0%, #2A2036 0%, #150F20 70%);
+  color: var(--text);
+  text-align: center;
 }
 
 .bonus__card::after {
@@ -654,36 +691,144 @@ section {
   bottom: 0;
   left: -70%;
   width: 40%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  background: linear-gradient(100deg, transparent, rgba(255, 231, 163, 0.22), transparent);
   transform: skewX(-20deg);
   animation: sweep 3.4s ease-in-out infinite;
   pointer-events: none;
 }
 
-.bonus__icon {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  color: var(--section);
-}
-
 .bonus__eyebrow {
+  margin: 0;
   font-size: 11px;
   letter-spacing: 2px;
+}
+
+.bonus__heading {
+  margin: 0;
+  font-family: Teko, sans-serif;
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.bonus__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0 8px;
+}
+
+.bonus__lion-wrap {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(120px, calc(100vw - 240px), 150px);
+  padding: 8px 0;
+}
+
+.bonus__glow {
+  position: absolute;
+  inset: -4% -16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(190, 255, 120, 0.5),
+    rgba(255, 194, 26, 0.3) 55%,
+    transparent 76%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+  animation: bonus-glow 4.2s ease-in-out infinite;
+}
+
+.bonus__lion-tilt {
+  position: relative;
+  transform: rotate(-6deg);
+}
+
+.bonus__lion {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 16px rgba(14, 10, 18, 0.6));
+}
+
+.bonus__points {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.bonus__points-art {
+  position: relative;
+  display: inline-flex;
+}
+
+.bonus__points-icon {
+  display: block;
+  width: 72px;
+  height: auto;
+}
+
+.bonus__sparkle {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  width: 16px;
+  height: 16px;
+  color: var(--gold-light);
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.bonus__sparkle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.bonus__value {
+  font-family: Teko, sans-serif;
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.bonus__points-label {
+  font-family: Cinzel, serif;
+  font-weight: 800;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--tan);
 }
 
 .bonus__title {
   margin: 0;
   font-family: Teko, sans-serif;
+  font-weight: 500;
   font-size: 22px;
-  line-height: 1.1;
+  line-height: 1.15;
   text-transform: uppercase;
+  color: var(--gold-light);
 }
 
 .bonus__body {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
+  color: var(--muted);
 }
 
 /* How it works */
@@ -800,6 +945,159 @@ section {
   font-weight: 600;
 }
 
+/* Videos */
+
+.videos {
+  padding: 36px 20px 8px;
+}
+
+.videos__eyebrow {
+  margin: 0;
+  text-align: center;
+}
+
+.videos__title {
+  margin: 6px 0 18px;
+}
+
+.videos__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.videos__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.videos__item--short {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.videos__frame {
+  border-radius: 18px;
+}
+
+.videos__media {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: inherit;
+  background: #000;
+}
+
+.videos__item--wide .videos__media {
+  aspect-ratio: 16 / 9;
+}
+
+.videos__poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.videos__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.videos__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFE7A3, #FFC21A 45%, #D99A06);
+  color: var(--section);
+  box-shadow: 0 8px 24px rgba(14, 10, 18, 0.55);
+  pointer-events: none;
+  animation: play-pulse 2.6s ease-in-out infinite;
+}
+
+.videos__play::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-20deg);
+  animation: sweep 3.4s ease-in-out infinite;
+}
+
+.videos__play-icon {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  margin-left: 3px;
+}
+
+.videos__iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.videos__name {
+  margin: 4px 0 0;
+  font-family: Teko, sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+.videos__hint {
+  margin: 0;
+  font-family: Cinzel, serif;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--tan);
+  text-align: center;
+}
+
+/* Videos inside the Legend card */
+
+.legend .videos__block {
+  margin-top: 20px;
+}
+
+.legend .videos__eyebrow {
+  text-align: left;
+}
+
+.legend .videos__title {
+  margin: 4px 0 14px;
+  font-size: 38px;
+  text-align: left;
+}
+
 /* FAQs */
 
 .faqs {
@@ -863,6 +1161,40 @@ section {
 
 /* Footer */
 
+.drops {
+  padding: 32px 20px 8px;
+  text-align: center;
+}
+
+.drops__eyebrow {
+  margin: 0;
+}
+
+.drops__line {
+  margin: 8px auto 16px;
+  max-width: 330px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.drops__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.drops__btn {
+  min-height: 44px;
+  padding: 0 18px;
+}
+
+.drops__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
 .footer {
   margin-top: 40px;
   padding: 28px 20px 44px;
@@ -879,6 +1211,48 @@ section {
   width: 64px;
   height: 64px;
   margin: 0 auto;
+}
+
+.footer__social {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--gold);
+}
+
+.footer__social-link:hover {
+  color: var(--gold-light);
+}
+
+.footer__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.footer__badges {
+  --badge-h: 32px;
+}
+
+.footer__site {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.footer__site:hover {
+  color: var(--gold-light);
 }
 
 .footer__links {
@@ -2504,6 +2878,25 @@ summary:focus-visible {
   }
 }
 
+@keyframes play-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 8px 24px rgba(14, 10, 18, 0.55), 0 0 0 0 rgba(255, 194, 26, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(14, 10, 18, 0.55), 0 0 0 14px rgba(255, 194, 26, 0);
+  }
+}
+
+@keyframes bonus-glow {
+  50% {
+    opacity: 0.62;
+    transform: scale(0.96);
+  }
+}
+
 /* ==========================================================================
    Reduced motion
    ========================================================================== */
@@ -2529,10 +2922,12 @@ summary:focus-visible {
   bottom: 0;
   z-index: 9999;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px 10px;
   padding: 8px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
   background: var(--card);
   color: var(--text);
   border-top: 1px solid var(--line);
@@ -2540,8 +2935,13 @@ summary:focus-visible {
   font-size: 12px;
 }
 
+.test-switcher::-webkit-scrollbar {
+  display: none;
+}
+
 .test-switcher-link {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-height: 44px;
   padding: 0 6px;
@@ -2554,6 +2954,7 @@ summary:focus-visible {
 }
 
 .test-switcher-select {
+  flex: none;
   min-height: 44px;
   font: inherit;
 }

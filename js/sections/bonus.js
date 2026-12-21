@@ -1,31 +1,40 @@
 import strings from '../strings.js';
 
+const SPARKLE_PATH = 'M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10Z';
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const LION_SIZE = { width: 360, height: 464 };
+const POINTS_SIZE = { width: 160, height: 118 };
 
-function makeGiftIcon() {
+function makeSparkle() {
+  const span = document.createElement('span');
+  span.className = 'bonus__sparkle';
+  span.setAttribute('aria-hidden', 'true');
+
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '1.8');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.classList.add('bonus__icon');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', SPARKLE_PATH);
+  svg.append(path);
+  span.append(svg);
+  return span;
+}
 
-  const box = document.createElementNS(SVG_NS, 'rect');
-  box.setAttribute('x', '3');
-  box.setAttribute('y', '9');
-  box.setAttribute('width', '18');
-  box.setAttribute('height', '12');
-  box.setAttribute('rx', '1.5');
+function makeImage(src, alt, size, className) {
+  const img = document.createElement('img');
+  img.className = className;
+  img.src = src;
+  img.alt = alt;
+  img.width = size.width;
+  img.height = size.height;
+  img.loading = 'lazy';
+  return img;
+}
 
-  const ribbon = document.createElementNS(SVG_NS, 'path');
-  ribbon.setAttribute(
-    'd',
-    'M3 13h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1',
-  );
-
-  svg.append(box, ribbon);
-  return svg;
+function makeLabel(text, className) {
+  const label = document.createElement('p');
+  label.className = className;
+  label.textContent = text;
+  return label;
 }
 
 /**
@@ -45,26 +54,65 @@ export function render(state) {
   section.hidden = false;
   section.className = 'bonus';
 
+  const frame = document.createElement('div');
+  frame.className = 'gold-frame bonus__frame glow-pulse';
+
   const card = document.createElement('div');
-  card.className = 'bonus__card glow-pulse';
-  card.append(makeGiftIcon());
+  card.className = 'bonus__card';
 
-  const text = document.createElement('div');
-  text.className = 'bonus__text';
+  const eyebrow = makeLabel(strings.bonusEyebrow, 'eyebrow bonus__eyebrow');
 
-  const eyebrow = document.createElement('p');
-  eyebrow.className = 'eyebrow bonus__eyebrow';
-  eyebrow.textContent = strings.bonusEyebrow;
+  const heading = document.createElement('h2');
+  heading.className = 'gold-text bonus__heading';
+  heading.textContent = strings.bonusHeading;
 
-  const title = document.createElement('p');
-  title.className = 'bonus__title';
-  title.textContent = strings.bonusTitle;
+  const row = document.createElement('div');
+  row.className = 'bonus__row';
 
-  const body = document.createElement('p');
-  body.className = 'bonus__body';
-  body.textContent = strings.bonusBody;
+  const lionWrap = document.createElement('div');
+  lionWrap.className = 'bonus__lion-wrap';
 
-  text.append(eyebrow, title, body);
-  card.append(text);
-  section.append(card);
+  const glow = document.createElement('span');
+  glow.className = 'bonus__glow';
+  glow.setAttribute('aria-hidden', 'true');
+
+  const tilt = document.createElement('div');
+  tilt.className = 'bonus__lion-tilt';
+  tilt.append(
+    makeImage('assets/lion-of-ranchi.webp', strings.bonusAltLion, LION_SIZE, 'bonus__lion float'),
+  );
+  lionWrap.append(glow, tilt);
+
+  const points = document.createElement('div');
+  points.className = 'bonus__points';
+
+  const art = document.createElement('span');
+  art.className = 'bonus__points-art';
+  art.append(
+    makeImage(
+      'assets/training-points.webp',
+      strings.bonusPointsLabel,
+      POINTS_SIZE,
+      'bonus__points-icon',
+    ),
+    makeSparkle(),
+  );
+
+  const value = document.createElement('span');
+  value.className = 'gold-text bonus__value';
+  value.textContent = strings.bonusPointsValue;
+
+  const pointsLabel = document.createElement('span');
+  pointsLabel.className = 'bonus__points-label';
+  pointsLabel.textContent = strings.bonusPointsLabel;
+
+  points.append(art, value, pointsLabel);
+  row.append(lionWrap, points);
+
+  const title = makeLabel(strings.bonusTitle, 'bonus__title');
+  const body = makeLabel(strings.bonusBody, 'bonus__body');
+
+  card.append(eyebrow, heading, row, title, body);
+  frame.append(card);
+  section.append(frame);
 }

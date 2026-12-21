@@ -11,7 +11,9 @@ import { render as renderInvite } from './sections/invite.js';
 import { render as renderBonus } from './sections/bonus.js';
 import { render as renderHow } from './sections/how.js';
 import { render as renderLegend } from './sections/legend.js';
+import { render as renderVideos } from './sections/videos.js';
 import { render as renderFaqs } from './sections/faqs.js';
+import { render as renderDrops } from './sections/drops.js';
 import { render as renderFooter } from './sections/footer.js';
 import { render as renderCreators } from './sections/creators.js';
 import { render as renderPanel } from './sections/panel.js';
@@ -149,7 +151,9 @@ const sectionRenders = [
   renderStandings,
   renderHow,
   renderLegend,
+  renderVideos,
   renderFaqs,
+  renderDrops,
   renderFooter,
   renderCreators,
   renderRewards,

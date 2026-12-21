@@ -58,7 +58,7 @@ Players arrive from the game on a phone, with a token in the URL. Anyone else is
 Turning gold rays, floating Babbar Bhai and rewards, twinkling sparkles, light sweep on gold buttons, moving foil on headings, scrolling ticker, pulsing glow on the Rank 1 card, sections rising in when scrolled into view (IntersectionObserver). Everything must stop under `@media (prefers-reduced-motion: reduce)`, and JS motion must check `matchMedia('(prefers-reduced-motion: reduce)')`. Content must be visible even if animations never run.
 
 ## Assets (assets/)
-logo (event logo: lion crest with "Babbar Bhai's Revenge"; used in the hero title, header, footer, favicon and share image), babbar.png (Babbar Bhai), trophy.png (lion trophy, used as decoration in the standings heading), chest.png (Super Chest), royal-vanguard.png, tropic-wave.png, santa-suit.png. Creator photos go in assets/creators/.
+logo (event logo: lion crest with "Babbar Bhai's Revenge"; used in the hero title, header, footer, favicon and share image), babbar.png (Babbar Bhai), trophy.png (lion trophy, used as decoration in the standings heading), lion-of-ranchi.png (Reliable Lion of Ranchi player card, joining bonus), training-points.png (training points icon, joining bonus), chest.png (Super Chest), royal-vanguard.png, tropic-wave.png, santa-suit.png. Creator photos go in assets/creators/.
 
 ## API contract
 Base: API_BASE + "/events/babbar". Header `x-auth-token: <token>` on every call except GET /event. A missing or bad token on the GET calls means an anonymous visitor, not an error.

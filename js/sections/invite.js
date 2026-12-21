@@ -1,15 +1,5 @@
 import strings from '../strings.js';
-import { STORE_LINKS } from '../config.js';
-
-function makeExternalLink(url, className, text) {
-  const link = document.createElement('a');
-  link.className = className;
-  link.href = url;
-  link.textContent = text;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  return link;
-}
+import { makeStoreBadges } from '../badges.js';
 
 /**
  * Renders the royal invitation card (public view only).
@@ -64,12 +54,7 @@ export function render(state) {
     steps.append(item);
   }
 
-  const actions = document.createElement('div');
-  actions.className = 'invite__actions';
-  actions.append(
-    makeExternalLink(STORE_LINKS.googlePlay, 'gold-btn invite__btn', strings.googlePlay),
-    makeExternalLink(STORE_LINKS.appStore, 'btn-outline invite__btn', strings.appStore),
-  );
+  const actions = makeStoreBadges('store-badges invite__badges');
 
   inner.append(eyebrow, title, intro, steps, actions);
   frame.append(inner);

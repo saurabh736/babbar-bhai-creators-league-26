@@ -1,5 +1,31 @@
 # Changelog
 
+## Store badges, social links and new key art (0.9.6)
+
+- Added the official store badges, unmodified: `assets/badge-google-play.png` ("Get it on Google Play", 646×250 with Google's built-in padding) and `assets/badge-app-store.svg` ("Download on the App Store", black, English, from Apple's marketing tools). The invite card's Google Play / App Store text buttons are now badge image links, side by side with a 12px gap, the Google image scaled by 250/168 so both badge shapes have the same visible height (they wrap to two lines only at 360px). A smaller badge row was added to the footer.
+- `STORE_LINKS` stays as `#` placeholders with the Adjust note: the event CSL (Android) and CPP (iOS) tracking links go there.
+- New key art: `assets/og-image.jpg` (1200×630, 82.6 KB) from `assets/src/og-image-1200x630.jpg`, and the teaser poster `assets/video-kCQ6VknWVZo.webp` (540×960) from `assets/src/poster-1080x1920.jpg`.
+- Hitwicket social links in config: `SOCIAL_LINKS` now has Instagram (`https://www.instagram.com/hitwicketsuperstars/`) and YouTube (`https://www.youtube.com/@HitwicketGame`) only (Discord and X removed), plus `WEBSITE_URL = 'https://hitwicket.com/'`.
+- Footer: Instagram and YouTube icon links (inline SVG, aria-labelled by "Hitwicket on Instagram" / "Hitwicket on YouTube") and a `hitwicket.com` text link. New slim "Daily drops" strip just above the footer in all views (eyebrow, follow line, Instagram and YouTube outline buttons with icons). All external links are `https` and open with `target="_blank"` `rel="noopener noreferrer"`.
+- CSP unchanged — every image is local.
+
+## Joining bonus card (0.9.5)
+
+- Rebuilt the joining bonus card inside the gold frame (glow pulse and light sweep) on a dark card background: Cinzel label "A royal welcome gift", gold-foil heading "Joining bonus", then a reward row — the Lion of Ranchi card on the left (tilted −6°, floating gently, soft green-gold glow behind; ~150 px wide at 390 px, shrinking to ~120 px at 360 px) and the training points icon (~72 px) on the right with "+10,000" and "Training points". The existing two lines sit under the row. Visibility is unchanged (public and nocreator only).
+- Added `assets/lion-of-ranchi.webp` (360×464, 22.4 KB) and `assets/training-points.webp` (160×118, 5.7 KB), both trimmed to their edges, from the masters in `assets/src/`. Both images are lazy-loaded with width, height and alt text.
+- Removed the old gift icon and the solid gold card; the lion card floats, the training icon sparkles, and both stop under reduce-motion.
+- Housekeeping: fixed the garbled folder-structure line in `README.md` and removed the redundant `allowfullscreen` attribute from the video iframe (`allow` already includes fullscreen, and the browser warned about having both).
+- Layout stability for the Lighthouse gate: matched the `Cinzel Fallback` width to Cinzel (`size-adjust: 136%`) so the hero tagline wraps identically before and after the font loads, and made the mock-only test switcher a single non-wrapping row so its height no longer changes when web fonts load.
+- Video player fix: the tapped video iframe is now attached to the card and given its final width and height before YouTube starts loading (and is no longer `loading="lazy"`), and it is absolutely positioned to fill the media box — so the player opens at the full size of the designated 9:16 (or 16:9) area instead of falling back to YouTube's default small layout.
+
+## Event videos (0.9.4)
+
+- Added tap-to-play event videos: a new `#videos` section directly after the ticker in the public view, and the same videos inside the Legend card in the nocreator and supporter views (never both). `VIDEOS` in `js/config.js` is the ordered list (the trailer goes first when ready, `format: 'wide'`); an empty list hides the video section entirely.
+- Each card is a gold-framed local poster (`assets/video-<id>.webp`, 540×960 for shorts, 960×540 for wide) with a round gold play button that pulses gently (stopped under reduce-motion) and a "Tap to play" label. Tapping swaps the poster for a `youtube-nocookie.com` iframe (autoplay, `playsinline`, focus moved to the iframe); starting one video turns any other playing video back into its poster.
+- Added `frame-src https://www.youtube-nocookie.com` to the CSP meta tag and the `DEPLOY.md` headers — nothing else from YouTube or Google is allowed, and the page never contacts YouTube until a poster is tapped.
+- Added the first poster (`kCQ6VknWVZo`, centre-cropped from `maxresdefault.jpg` because `oardefault.jpg` returns 404 for this video), kept the original in `assets/src/`, and documented the poster step in `README.md`.
+- Added a metric-matched `Cinzel Fallback` (`size-adjust: 128%`) for the hero tagline so it wraps the same before and after the web font loads; this removes the hero layout shift that pushed Lighthouse mobile Performance below 90.
+
 ## Compact hero logo floor
 
 - The compact hero (nocreator and supporter) no longer lets the event logo drop below 110 px: the logo now has a 110 px floor and Babbar Bhai shrinks instead on narrow screens (220 px tall at 430 px down to 160 px at 360 px, aspect ratio preserved via `clamp()`).

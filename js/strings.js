@@ -136,11 +136,15 @@ const strings = {
   inviteStep1: 'Install Hitwicket and play until the event unlocks.',
   inviteStep2: "Open Babbar Bhai's Revenge and tap Creator's League.",
   inviteStep3: 'Pick your creator here. Done, boss.',
-  googlePlay: 'Google Play',
-  appStore: 'App Store',
+  googlePlayBadgeAlt: 'Get it on Google Play',
+  appStoreBadgeAlt: 'Download on the App Store',
 
   // Joining bonus
   bonusEyebrow: 'A royal welcome gift',
+  bonusHeading: 'Joining bonus',
+  bonusAltLion: 'Reliable Lion of Ranchi player card',
+  bonusPointsValue: '+10,000',
+  bonusPointsLabel: 'Training points',
   bonusTitle: 'Reliable Lion of Ranchi + 10,000 training points',
   bonusBody: 'For eligible new players who pick a creator.',
 
@@ -156,6 +160,13 @@ const strings = {
   howStep3Body: 'Up to 30 stars per player, across all modes. Stars earned before you pick count too.',
   howStep4Title: "Top 3 creators' supporters win",
   howStep4Body: 'Rewards arrive by in-game mail after the event ends.',
+
+  // Videos
+  videosEyebrow: '◆ Watch the revenge ◆',
+  videosTitleSingle: 'The teaser',
+  videosTitleMany: 'Watch the revenge',
+  tapToPlay: 'Tap to play',
+  playVideo: 'Play {title}',
 
   // Legend
   legendEyebrow: '◆ The legend',
@@ -188,11 +199,24 @@ const strings = {
   ],
 
   // Footer
-  footerSocialLabels: ['Instagram', 'YouTube', 'Discord', 'X'],
+  footerInstagram: 'Hitwicket on Instagram',
+  footerYouTube: 'Hitwicket on YouTube',
+  footerWebsite: 'hitwicket.com',
   footerTerms: 'Terms',
   footerPrivacy: 'Privacy',
   footerSupport: 'Support',
   footerCopyright: '© 2026 Hitwicket',
+
+  // Daily drops
+  // TODO Growth
+  dropsEyebrow: '◆ Daily drops ◆',
+  // TODO Growth
+  dropsLine:
+    "New Babbar Bhai drops every day of the event. Follow Hitwicket so you don't miss one.",
+  // TODO Growth
+  dropsInstagram: 'Instagram',
+  // TODO Growth
+  dropsYouTube: 'YouTube',
 
   // POST /support results
   // TODO Growth

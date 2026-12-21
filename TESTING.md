@@ -52,6 +52,28 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] Tabbing through the page shows a visible focus ring on every link, button and FAQ summary.
 - [ ] No horizontal scroll at 360px.
 
+## Store badges, social links and daily drops
+
+- [ ] `?mock=public` — the invite card ends with the official Google Play and App Store badges (no text buttons): `assets/badge-google-play.png` (alt "Get it on Google Play") and `assets/badge-app-store.svg` (alt "Download on the App Store"), both links from `STORE_LINKS` with `target="_blank"` and `rel="noopener noreferrer"`.
+- [ ] Both badges have the same visible height (Google's PNG has built-in padding, so its image is taller), neither is stretched, they sit side by side with a 12px gap at 390 and 430px and wrap to two lines at 360px.
+- [ ] The footer (all views) has a smaller badge row, the Instagram and YouTube icon links (aria-label "Hitwicket on Instagram" / "Hitwicket on YouTube") and a `hitwicket.com` link.
+- [ ] The "Daily drops" strip sits just above the footer in all views: eyebrow "◆ Daily drops ◆", the follow line and two outline buttons with icons, "Instagram" and "YouTube".
+- [ ] Every external link is `https`, opens in a new tab (`target="_blank"`) with `rel="noopener noreferrer"`: Instagram → https://www.instagram.com/hitwicketsuperstars/, YouTube → https://www.youtube.com/@HitwicketGame, website → https://hitwicket.com/.
+- [ ] Discord and X are gone from the config and the page.
+- [ ] The share image `assets/og-image.jpg` is 1200×630 and under 150 KB, and `og:image`, `og:image:width/height` and `twitter:image` point to it.
+- [ ] The teaser poster `assets/video-kCQ6VknWVZo.webp` (540×960) shows the new event poster art.
+- [ ] At 360, 390 and 430px there is no horizontal scroll; no console or CSP errors.
+
+## Joining bonus
+
+- [ ] `?mock=public` and `?mock=nocreator` — the bonus card sits in the gold frame with the glow pulse and light sweep, on a dark card: "A ROYAL WELCOME GIFT" (Cinzel), "JOINING BONUS" (Teko, gold foil), the Lion of Ranchi card on the left (tilted −6deg, floating, soft green-gold glow behind) and the training points icon (~72px) on the right with "+10,000" and "Training points".
+- [ ] Under the row: "Reliable Lion of Ranchi + 10,000 training points" and "For eligible new players who pick a creator.". Nothing says the bonus was granted.
+- [ ] `?mock=supporter` — the bonus section is hidden.
+- [ ] At 360, 390 and 430px the reward row fits on one line (lion card ~120px at 360px, ~150px at 390px and above), "+10,000" stays on one line, and the section has no horizontal scroll.
+- [ ] Both images are `assets/lion-of-ranchi.webp` and `assets/training-points.webp` with `width`, `height`, `loading="lazy"` and the alt text "Reliable Lion of Ranchi player card" and "Training points".
+- [ ] The lion card floats and the training icon sparkles; both stop under `prefers-reduced-motion`, and the section still rises in with the existing reveal.
+- [ ] No console or CSP errors; no inline styles.
+
 ## Creators
 
 - [ ] `?mock=public` — "Meet the creators" vertical list of gold-framed rows (64px medallion + crown, name, handle, 2-line pitch, social icons), no Support buttons.
@@ -64,6 +86,19 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] The missing-image card falls back to gold-framed initials (temporarily set a `creator.image` in `data/creators.json` to a file that does not exist); long names and pitches wrap neatly (pitch clamped to 2 lines).
 - [ ] Rows rise in as they scroll into view; nothing moves under `prefers-reduced-motion`.
 - [ ] At 360px there is no horizontal scroll and the list rows, header button, hero tagline and countdown labels do not wrap badly.
+
+## Videos
+
+- [ ] `?mock=public` — a video section appears directly after the gold ticker: eyebrow "◆ Watch the revenge ◆", title "The teaser" for one video, and one gold-framed 9:16 card at most 320px wide, centred, with the poster, a round gold play button, the title "Babbar Bhai's Revenge: Teaser" and "Tap to play".
+- [ ] `?mock=nocreator` and `?mock=supporter` — the same videos render inside the Legend card, below its text, with the faded Babbar Bhai image behind; there is no separate video section after the ticker.
+- [ ] The videos never appear in both places at once (switch between `?mock=public` and an in-game mock).
+- [ ] On first load, DevTools Network shows no request to `youtube.com`, `youtube-nocookie.com` or `ytimg.com`; the poster loads from `assets/video-<id>.webp`.
+- [ ] Tapping the poster replaces it with the `youtube-nocookie.com/embed/<id>` iframe, focus moves to the iframe, and the video plays (if autoplay is blocked, the player still loads with no configuration error).
+- [ ] The iframe fills the media box and carries `title`, `allow="autoplay; encrypted-media; picture-in-picture; fullscreen"` and `referrerpolicy="strict-origin-when-cross-origin"` (no separate `allowfullscreen`, which the browser warns about; no `loading="lazy"`, so the player lays out at the card size).
+- [ ] With a second video temporarily added (`format: 'wide'`): the title becomes "Watch the revenge", the wide card is full width at 16:9, and starting one video turns the other back into its poster.
+- [ ] With `VIDEOS` empty: no video heading, no cards and no empty section after the ticker, and nothing extra inside the Legend.
+- [ ] Under `prefers-reduced-motion` the play button does not pulse and the light sweep stops.
+- [ ] No horizontal scroll at 360px; no console or CSP errors; no inline styles.
 
 ## Player panel
 

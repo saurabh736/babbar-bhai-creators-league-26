@@ -1,7 +1,7 @@
 const params = new URLSearchParams(window.location.search);
 
 // Bump VERSION and the ?v= query params on css/style.css and js/app.js in index.html together.
-export const VERSION = '0.9.3';
+export const VERSION = '0.9.6';
 
 // tools/build.mjs flips this to true in dist/js/config.js, so a built site always
 // runs in real mode even on localhost (js/mock.js is not shipped in dist/).
@@ -44,22 +44,30 @@ export const MODE = IS_BUILD ? 'real' : local && params.get('mode') !== 'real' ?
 // staging. Deployed hosts call the API origin directly.
 export const API_BASE = local ? '' : isStagingHost(hostname) ? STAGING_API_BASE : PROD_API_BASE;
 
-// TODO Growth: replace with real store URLs.
+// TODO Growth: Adjust tracking links for the event CSL (Android) and CPP (iOS) go here.
 export const STORE_LINKS = {
   googlePlay: '#',
   appStore: '#',
 };
 
-// TODO Growth: replace with real social and legal URLs.
+// Hitwicket social links.
 export const SOCIAL_LINKS = {
-  instagram: '#',
-  youtube: '#',
-  discord: '#',
-  x: '#',
+  instagram: 'https://www.instagram.com/hitwicketsuperstars/',
+  youtube: 'https://www.youtube.com/@HitwicketGame',
 };
+
+export const WEBSITE_URL = 'https://hitwicket.com/';
 
 export const FOOTER_LINKS = {
   terms: '#',
   privacy: '#',
   support: '#',
 };
+
+// Ordered list of event videos. Put the trailer first in the list when it is
+// ready (format 'wide'). Shorts use format 'short' (9:16), wide videos 'wide'
+// (16:9). An empty list hides the video section entirely. Nothing loads from
+// YouTube until a poster is tapped.
+export const VIDEOS = [
+  { id: 'kCQ6VknWVZo', title: "Babbar Bhai's Revenge: Teaser", format: 'short' },
+];

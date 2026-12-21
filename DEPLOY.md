@@ -15,7 +15,8 @@ A static site: no server-side code and no build step other than `node tools/buil
 Set these on every response served from `dist/`:
 
 - `Content-Security-Policy` — same as the `<meta>` tag in `index.html`, plus the production API origin in `connect-src`, e.g.
-  `default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.example.com; object-src 'none'; base-uri 'self'; form-action 'self'`
+  `default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.example.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'`
+  `frame-src https://www.youtube-nocookie.com` covers the tap-to-play video embeds and nothing else from YouTube or Google.
 - `Referrer-Policy: no-referrer`
 - `X-Content-Type-Options: nosniff`
 - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
