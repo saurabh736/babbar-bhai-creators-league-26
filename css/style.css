@@ -1423,23 +1423,13 @@ section {
   overflow-wrap: anywhere;
 }
 
-.creator-row__handle {
-  margin-top: 2px;
-  font-family: Cinzel, serif;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--tan);
-  overflow-wrap: anywhere;
-}
-
 .creator-row__pitch {
   margin: 6px 0 0;
   font-size: 14px;
   line-height: 1.4;
   color: #E9DFF2;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -2219,6 +2209,16 @@ section {
   line-height: 1;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.confirm__bio {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #E9DFF2;
   overflow-wrap: anywhere;
 }
 

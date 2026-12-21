@@ -1,0 +1,9 @@
+{
+  "name": "babbar-bhai-creators-league",
+  "version": "0.9.8",
+  "private": true,
+  "description": "One-page static site for Babbar Bhai's Revenge — Creator's League.",
+  "scripts": {
+    "creators:build": "node tools/build-creators.mjs"
+  }
+}

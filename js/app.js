@@ -78,12 +78,23 @@ function shuffle(items) {
   return arr;
 }
 
+// Real mode (and the built dist) lists only creators with a code, because a pick needs one.
+// Mock mode gives the rest a placeholder code so the full list and the pick flow can be tested.
+function applyCreatorCodes(creators) {
+  if (MODE === 'mock') {
+    return creators.map((creator) =>
+      creator.code ? creator : { ...creator, code: `MOCK-${creator.slug}` },
+    );
+  }
+  return creators.filter((creator) => Boolean(creator.code));
+}
+
 async function loadCreators() {
   try {
     const response = await fetch('data/creators.json');
     if (!response.ok) return [];
     const data = await response.json();
-    return Array.isArray(data) ? data : [];
+    return Array.isArray(data) ? applyCreatorCodes(data) : [];
   } catch {
     return [];
   }

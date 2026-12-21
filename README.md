@@ -31,7 +31,7 @@ Every mock call waits 600 ms.
 |---|---|
 | `public` (default) | Public visitor: `GET /player` returns `{success:true, from_game:false}`, standings are empty, event is live (`during`). Clears any mock token left over from another scenario. |
 | `nocreator` | Player from the game with no creator: stores a mock token in `sessionStorage`, `from_game:true`, `stars_contributed:12`, `creator_code:null`; standings empty; event live (`during`). |
-| `supporter` | Supporter of `?creator=` (default `SAMPLE_B`): stores a mock token in `sessionStorage`, `from_game:true`, `stars_contributed:18`, `creator_code` from `?creator`; standings in server order — ranks 1–6, then three unranked rows (two sample creators plus an unknown `SAMPLE_X`); ranks 4 and 5 tie on `total_stars` with different `supporter_count`; event live (`during`). |
+| `supporter` | Supporter of `?creator=` (default `MOCK-murli-plays`): stores a mock token in `sessionStorage`, `from_game:true`, `stars_contributed:18`, `creator_code` from `?creator`; standings in server order — ranks 1–6, then three unranked rows (two more creators plus an unknown `UNKNOWN-CODE` row that must be skipped quietly); ranks 4 and 5 tie on `total_stars` with different `supporter_count`; event live (`during`). |
 | `prestart` | Player from the game with no creator (mock token stored); event starts in 2 days (`before`): Support buttons are disabled "Opens on `<date>`" and the panel shows "Picking opens on `<date>`.". |
 | `ended` | Event ended yesterday (`after`). Without `?creator=` the page shows the public view; with `?creator=` it shows the supporter view with "Final standings". |
 | `expired` | Stale game link: a token is stored in `sessionStorage`, and `GET /player` returns the contract body `{success:true, from_game:false}` (same as no token) while `GET /standings` returns `{success:true, from_game:false, supporting:false, standings:[]}`. The page shows the public view with the "Your game link has expired…" notice and clears the token. |
@@ -41,7 +41,7 @@ Every mock call waits 600 ms.
 
 ### Other mock parameters
 
-- `?creator=SAMPLE_X` — which creator the `supporter` scenario supports (default `SAMPLE_B`). Use any code from `data/creators.json`, or an unknown code such as `SAMPLE_X` to test the unknown-creator fallback.
+- `?creator=MOCK-murli-plays` — which creator the `supporter` scenario supports (default `MOCK-murli-plays`). Use any code from `data/creators.json` (in mock mode creators without a code get `MOCK-<slug>`), or an unknown code such as `UNKNOWN-CODE` to test the unknown-creator fallback.
 - `?get=network` — makes every mock `GET` call fail like a network error.
 - `?get=event_fail` / `?get=player_fail` / `?get=standings_fail` — makes only that one `GET` call fail.
 - `?get=slow` — makes every mock call wait 4 seconds instead of 600 ms (to see the loading skeletons).
@@ -63,7 +63,7 @@ Used by `POST /support` (default `ok`).
 | Value | Response |
 |---|---|
 | `ok` | 200 `{success:true, status:"supported", creator_code}` |
-| `already` | 409 `{success:false, status:"already_supporting", creator_code:"SAMPLE_D"}` |
+| `already` | 409 `{success:false, status:"already_supporting", creator_code:"MOCK-hitblasters"}` |
 | `invalid_code` | 400 `{success:false, status:"invalid_code"}` |
 | `code_not_found` | 400 `{success:false, status:"code_not_found"}` |
 | `not_in_league` | 400 `{success:false, status:"not_in_league"}` |
@@ -105,7 +105,7 @@ The race test (W13) and rate-limit test (W14) need fresh, untouched accounts bec
 ## Images, icons and link previews
 
 - `assets/src/` keeps the original PNG masters (including `event-logo.png`). The page never loads them.
-- The event logo is used in the hero title (`logo-520.webp` 520×520, shown at 260 px in the public hero; `logo-160.webp` at up to 140 px in the compact hero), the header (40 px) and the footer (64 px). `babbar.webp` (600×600) is Babbar Bhai, `trophy.webp` (96×96) is the lion trophy in the standings heading, and `chest.webp` / `royal-vanguard.webp` / `tropic-wave.webp` / `santa-suit.webp` (300×300) are the rewards. Creator photos go in `assets/creators/` at 400 px wide (there are no creator photos in the repo yet).
+- The event logo is used in the hero title (`logo-520.webp` 520×520, shown at 260 px in the public hero; `logo-160.webp` at up to 140 px in the compact hero), the header (40 px) and the footer (64 px). `babbar.webp` (600×600) is Babbar Bhai, `trophy.webp` (96×96) is the lion trophy in the standings heading, and `chest.webp` / `royal-vanguard.webp` / `tropic-wave.webp` / `santa-suit.webp` (300×300) are the rewards. Creator photos are prepared outside the repo (320×320 WebP, named `<slug>.webp`) and placed in `assets/creators/`; see [Creators](#creators).
 - Icons: `assets/favicon-32.png` and `assets/apple-touch-icon.png` (180×180) are generated from the event logo (centred on `#0E0A12`).
 - Share image: `assets/og-image.jpg` (1200×630, JPEG quality 82, about 83 KB) is generated from `assets/src/og-image-1200x630.jpg`; `og:image`, `og:image:width/height` and `twitter:image` point to it. **// TODO Growth:** switch `og:image` / `twitter:image` to absolute URLs once the production domain is live.
 - Store badges: `assets/badge-google-play.png` (the official "Get it on Google Play" PNG, 646×250 with Google's built-in padding) and `assets/badge-app-store.svg` (the official "Download on the App Store" SVG from Apple's marketing tools) are used unmodified as image links in the invite card and the footer. The Google image is rendered 250/168 taller so both badge shapes have the same visible height.
@@ -124,6 +124,26 @@ The site plays event videos as tap-to-play embeds: the page shows a local poster
    - Keep the original download in `assets/src/` (not used by the page).
 3. Run `node tools/build.mjs`.
 
+## Creators
+
+`data/creators-source.csv` is the editing source for the creator list. `npm run creators:build` (i.e. `node tools/build-creators.mjs`) turns it into `data/creators.json`, which is what the page loads. Node built-ins only, no npm install; `package.json` has no dependencies.
+
+CSV columns: `slug`, `display_name`, `bio`, `youtube`, `instagram`, `photo`, `code`, `notes`. `notes` is for comments and is ignored. The CSV is parsed properly, so quotes, commas, emojis and line breaks inside a quoted cell are fine.
+
+`data/creators.json` gets one object per row with `slug`, `name` (from `display_name`), `bio`, `youtube`, `instagram`, `photo` (`assets/creators/<file>`, or `null` when the photo column is empty or the file is missing) and `code` (string or `null`). Names and bios are only trimmed, never reworded.
+
+1. Edit `data/creators-source.csv`.
+2. Add any new photo to `assets/creators/` as `<slug>.webp` (320×320 WebP) and put that file name in the `photo` column, or leave the column empty — the site then shows a gold initials avatar.
+3. Run `npm run creators:build` and read its warnings table: missing photo, missing bio, bio over 160 characters, no social link, missing code, duplicate slug, duplicate code, and photo files in `assets/creators/` that no row uses.
+
+Rules:
+
+- Photos are prepared outside the repo at 320×320 WebP and named `<slug>.webp`. The build script and the site never resize, crop, convert or re-encode them, and nothing is downloaded.
+- On the real site (and in the built `dist/`) only creators with a code are listed, because a pick needs a code. The build prints how many rows were left out. Local mock mode gives the rest a placeholder `MOCK-<slug>` code so the full list and the pick flow can still be tested.
+- Never put emails, phone numbers or real names in the CSV — only the public creator name, bio, links and code.
+- The list is vertical, shuffled on every reload and searchable by creator name. Long bios clamp to three lines in the list card and show in full in the confirm sheet.
+- A `creator_code` in `GET /standings` that is not in `data/creators.json` is skipped quietly.
+
 ## Links (store, social, website)
 
 All external links live in `js/config.js`, must be `https` and open in a new tab with `rel="noopener noreferrer"`.
@@ -140,6 +160,7 @@ Built for current iOS Safari and Android Chrome. The confirm sheet uses the nati
 
 ```
 index.html          Page shell (header, hero, ticker, videos, invite, panel, bonus, creators, standings, how, rewards, legend, faqs, drops, footer)
+package.json        npm script `creators:build` (no dependencies)
 css/style.css       Colour variables, base styles, test switcher
 js/config.js        MODE, API_BASE, VERSION, STORE_LINKS, SOCIAL_LINKS, WEBSITE_URL, VIDEOS
 js/token.js         Token read/store/clear
@@ -153,10 +174,13 @@ js/badges.js        Official Google Play and App Store badge links (invite and f
 js/icons.js         Inline SVG Instagram and YouTube icons
 dev/proxy.mjs       Local server + staging proxy (Node built-ins, port 8080)
 tools/api-test.mjs  Real-API contract test runner (Node built-ins)
+tools/build-creators.mjs  Builds data/creators.json from data/creators-source.csv
 local/.env.example  Template for local/.env (git-ignored tokens and codes)
 dev/styleguide.html Global style guide preview (not part of the live site)
 dev/styleguide.css  Layout styles used only by the style guide
-data/creators.json  Sample creator data
+data/creators-source.csv  Creator list to edit (not shipped in dist/)
+data/creators.json  Built creator list loaded by the page
+assets/creators/    Creator photos, 320×320 WebP named <slug>.webp
 assets/             WebP images, favicon, apple-touch-icon, og-image.jpg (used by the page)
 assets/src/         Original PNG masters (not used by the page)
 design-reference/   Exported mockup HTML (reference only)

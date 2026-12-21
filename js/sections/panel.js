@@ -181,13 +181,13 @@ function makeMedal(creator, code) {
 
   const initials = creator ? initialsOf(creator.name) : initialsOfCode(code);
 
-  if (creator && creator.image) {
+  if (creator && creator.photo) {
     const img = document.createElement('img');
     img.className = 'panel__medal-img';
-    img.src = `assets/creators/${creator.image}`;
-    img.alt = '';
-    img.width = 76;
-    img.height = 76;
+    img.src = creator.photo;
+    img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
+    img.width = 320;
+    img.height = 320;
     img.loading = 'lazy';
     img.addEventListener('error', () => {
       img.remove();

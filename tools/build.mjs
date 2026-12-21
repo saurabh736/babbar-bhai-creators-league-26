@@ -36,7 +36,10 @@ copyFile(path.join(ROOT, 'index.html'), path.join(DIST, 'index.html'));
 copyFile(path.join(ROOT, 'manifest.webmanifest'), path.join(DIST, 'manifest.webmanifest'));
 copyDir(path.join(ROOT, 'css'), path.join(DIST, 'css'));
 copyDir(path.join(ROOT, 'js'), path.join(DIST, 'js'), { skip: (name) => name === 'mock.js' });
-copyDir(path.join(ROOT, 'data'), path.join(DIST, 'data'));
+// The CSV is the editing source for creators.json; it is not part of the public site.
+copyDir(path.join(ROOT, 'data'), path.join(DIST, 'data'), {
+  skip: (name) => name === 'creators-source.csv',
+});
 copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { skip: (name) => name === 'src' });
 
 // A built site always runs in real mode (js/mock.js is not shipped), even on localhost.

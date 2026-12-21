@@ -64,7 +64,7 @@ function currentPostResult() {
 }
 
 function currentCreator() {
-  return getParam('creator', 'SAMPLE_B');
+  return getParam('creator', 'MOCK-murli-plays');
 }
 
 function isSupporterScenario(scenario) {
@@ -101,16 +101,18 @@ function eventDatesForScenario(scenario) {
   };
 }
 
+// Mock standings use the real creator slugs with the same MOCK-<slug> placeholder codes that
+// mock mode gives the list. The last row is deliberately unknown: the page must skip it quietly.
 const supporterStandings = [
-  { creator_code: 'SAMPLE_D', total_stars: 1410, supporter_count: 112, rank: 1 },
-  { creator_code: 'SAMPLE_B', total_stars: 1240, supporter_count: 96, rank: 2 },
-  { creator_code: 'SAMPLE_A', total_stars: 1195, supporter_count: 88, rank: 3 },
-  { creator_code: 'SAMPLE_C', total_stars: 1110, supporter_count: 90, rank: 4 },
-  { creator_code: 'SAMPLE_E', total_stars: 1110, supporter_count: 84, rank: 5 },
-  { creator_code: 'SAMPLE_F', total_stars: 980, supporter_count: 70, rank: 6 },
-  { creator_code: 'SAMPLE_G', total_stars: 0, supporter_count: 0, rank: null },
-  { creator_code: 'SAMPLE_H', total_stars: 0, supporter_count: 0, rank: null },
-  { creator_code: 'SAMPLE_X', total_stars: 0, supporter_count: 0, rank: null },
+  { creator_code: 'MOCK-desi-ai-multiverse', total_stars: 1410, supporter_count: 112, rank: 1 },
+  { creator_code: 'MOCK-murli-plays', total_stars: 1240, supporter_count: 96, rank: 2 },
+  { creator_code: 'MOCK-hitblasters', total_stars: 1195, supporter_count: 88, rank: 3 },
+  { creator_code: 'MOCK-mass-of-matches', total_stars: 1110, supporter_count: 90, rank: 4 },
+  { creator_code: 'MOCK-hitwicket-csk', total_stars: 1110, supporter_count: 84, rank: 5 },
+  { creator_code: 'MOCK-tarang-times', total_stars: 980, supporter_count: 70, rank: 6 },
+  { creator_code: 'MOCK-imeaurbabai', total_stars: 0, supporter_count: 0, rank: null },
+  { creator_code: 'MOCK-wicketcraft', total_stars: 0, supporter_count: 0, rank: null },
+  { creator_code: 'UNKNOWN-CODE', total_stars: 0, supporter_count: 0, rank: null },
 ];
 
 function playerBodyForScenario(scenario) {
@@ -222,14 +224,14 @@ export async function mockPostSupport(code) {
   postCount += 1;
   const result = currentPostResult();
 
-  if (result === 'ok') supportedCreatorCode = code || 'SAMPLE_B';
-  if (result === 'already') supportedCreatorCode = 'SAMPLE_D';
+  if (result === 'ok') supportedCreatorCode = code || 'MOCK-murli-plays';
+  if (result === 'already') supportedCreatorCode = 'MOCK-hitblasters';
 
   switch (result) {
     case 'already':
       return {
         status: 409,
-        body: { success: false, status: 'already_supporting', creator_code: 'SAMPLE_D' },
+        body: { success: false, status: 'already_supporting', creator_code: 'MOCK-hitblasters' },
       };
     case 'invalid_code':
       return { status: 400, body: { success: false, status: 'invalid_code' } };
@@ -257,7 +259,7 @@ export async function mockPostSupport(code) {
     default:
       return {
         status: 200,
-        body: { success: true, status: 'supported', creator_code: code || 'SAMPLE_B' },
+        body: { success: true, status: 'supported', creator_code: code || 'MOCK-murli-plays' },
       };
   }
 }

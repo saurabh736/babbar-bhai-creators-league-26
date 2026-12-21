@@ -1,5 +1,19 @@
 # Changelog
 
+## Remaining creator photos (0.9.9)
+
+- Added the last three creator photos to `assets/creators/` — `hit-kings.webp`, `supremacy-xi.webp` and `hw-shubham.webp`, used exactly as delivered (nothing resized, cropped or re-encoded) — and refreshed `data/creators-source.csv`. `npm run creators:build` now writes 23 creators with a photo and 4 with a gold initials avatar (`veteran-krrish-gaming`, `sarpanch-style`, `hitwicket-dynamic`, `game-cricket-category`); the warnings table no longer has any unused-photo, duplicate, missing-bio or no-social-link rows, and still lists the four long bios (over 160 characters).
+- No code changes: `data/creators.json` regenerated and `dist/` rebuilt. `assets/creators/` is 23 files, 394.8 KB.
+
+## Real creators from the CSV (0.9.8)
+
+- `data/creators-source.csv` is the editable creator list (columns `slug, display_name, bio, youtube, instagram, photo, code, notes`; 27 creators, no personal data) and the new `npm run creators:build` (`tools/build-creators.mjs`, Node built-ins only) turns it into `data/creators.json` with `slug, name, bio, youtube, instagram, photo, code`. The CSV is parsed properly (quotes, commas, emojis, line breaks inside quoted cells), names and bios are only trimmed, and the script prints a warnings table: missing photo, missing bio, bio over 160 characters, no social link, missing code, duplicate slug, duplicate code, and photo files in `assets/creators/` that no row uses. A `package.json` holds the script and has no dependencies.
+- Photos: 20 of the 27 creators have a 320×320 WebP at `assets/creators/<slug>.webp`, prepared outside the repo and used as they are — nothing is resized, cropped, converted, re-encoded or downloaded. The other 7 show a gold initials avatar. Every creator image carries width/height 320, `object-fit: cover` in the square medal frame, `loading="lazy"` below the first two rows and the alt text "<name> profile picture".
+- The creator card now shows name and bio (clamped to 3 lines) instead of handle and pitch, and the confirm sheet shows the full bio. Social buttons still appear only for the platforms the creator actually has, opening a new tab with `rel="noopener noreferrer"`. The list stays vertical, shuffled on every reload and searchable by name.
+- Real mode and the built `dist/` list only creators that have a code, and the build prints how many rows were left out (all 27 for now, so the section shows "Creators are joining soon."). Mock mode gives the rest a `MOCK-<slug>` placeholder code so the full list and pick flow can be tested; the mock standings now use the real slugs with those codes, plus a deliberately unknown `UNKNOWN-CODE` row. `GET /standings` rows whose `creator_code` is not in `data/creators.json` are skipped quietly instead of showing the raw code.
+- Removed the nine SAMPLE_A–SAMPLE_I sample creators (there were no sample images in the repo), and `data/creators-source.csv` is no longer copied into `dist/`.
+- Docs: `README.md` (new Creators section, mock codes, folder structure) and `PROJECT_BRIEF.md` (Files section, assets note, unknown-code rule) now cover editing the CSV and running `creators:build`.
+
 ## Store badges, social links and new key art (0.9.6)
 
 - Added the official store badges, unmodified: `assets/badge-google-play.png` ("Get it on Google Play", 646×250 with Google's built-in padding) and `assets/badge-app-store.svg` ("Download on the App Store", black, English, from Apple's marketing tools). The invite card's Google Play / App Store text buttons are now badge image links, side by side with a 12px gap, the Google image scaled by 250/168 so both badge shapes have the same visible height (they wrap to two lines only at 360px). A smaller badge row was added to the footer.

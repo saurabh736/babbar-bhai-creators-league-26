@@ -17,6 +17,7 @@ let lockButton = null;
 let backButton = null;
 let messageEl = null;
 let nameEl = null;
+let bioEl = null;
 let medalEl = null;
 let warningEl = null;
 
@@ -97,11 +98,13 @@ function buildMedal(code) {
   const inner = document.createElement('div');
   inner.className = 'confirm__medal-inner';
 
-  if (creator && creator.image) {
+  if (creator && creator.photo) {
     const img = document.createElement('img');
     img.className = 'confirm__medal-img';
-    img.src = `assets/creators/${creator.image}`;
-    img.alt = '';
+    img.src = creator.photo;
+    img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
+    img.width = 320;
+    img.height = 320;
     img.loading = 'lazy';
     img.addEventListener('error', () => {
       img.remove();
@@ -155,6 +158,11 @@ function ensureDialog() {
   nameEl = document.createElement('div');
   nameEl.className = 'gold-text confirm__name';
 
+  // Full bio, never clamped here; the list card clamps it to three lines.
+  bioEl = document.createElement('p');
+  bioEl.className = 'confirm__bio';
+  bioEl.hidden = true;
+
   warningEl = document.createElement('div');
   warningEl.className = 'confirm__warning';
 
@@ -175,7 +183,7 @@ function ensureDialog() {
     if (!inFlight) dialog.close();
   });
 
-  sheet.append(handle, crownWrap, label, nameEl, warningEl, messageEl, lockButton, backButton);
+  sheet.append(handle, crownWrap, label, nameEl, bioEl, warningEl, messageEl, lockButton, backButton);
   dialog.append(sheet);
   document.body.append(dialog);
 
@@ -402,6 +410,11 @@ function open(creator) {
   medalEl.append(buildMedal(creator.code));
 
   nameEl.textContent = creator.name || creator.code;
+
+  const fullCreator = findCreator(creator.code);
+  const bio = (fullCreator && fullCreator.bio) || creator.bio || '';
+  bioEl.textContent = bio;
+  bioEl.hidden = bio === '';
 
   warningEl.textContent = '';
   const bold = document.createElement('b');

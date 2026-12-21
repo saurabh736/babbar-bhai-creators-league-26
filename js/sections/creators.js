@@ -117,13 +117,13 @@ function makeMedallion(creator, index) {
   const inner = document.createElement('div');
   inner.className = 'creator-row__medal-inner';
 
-  if (creator.image) {
+  if (creator.photo) {
     const img = document.createElement('img');
     img.className = 'creator-row__medal-img';
-    img.src = `assets/creators/${creator.image}`;
-    img.alt = '';
-    img.width = 64;
-    img.height = 64;
+    img.src = creator.photo;
+    img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
+    img.width = 320;
+    img.height = 320;
     img.loading = index >= 2 ? 'lazy' : 'eager';
     img.addEventListener('error', () => {
       img.remove();
@@ -178,15 +178,15 @@ function makeRow(creator, state, index) {
   name.className = 'gold-text creator-row__name';
   name.textContent = creator.name;
 
-  const handle = document.createElement('div');
-  handle.className = 'creator-row__handle';
-  handle.textContent = creator.handle;
+  body.append(name);
 
-  const pitch = document.createElement('p');
-  pitch.className = 'creator-row__pitch';
-  pitch.textContent = creator.pitch;
-
-  body.append(name, handle, pitch);
+  // The bio is clamped to three lines here; the confirm sheet shows it in full.
+  if (creator.bio) {
+    const bio = document.createElement('p');
+    bio.className = 'creator-row__pitch';
+    bio.textContent = creator.bio;
+    body.append(bio);
+  }
 
   if (state.view === 'supporter' && state.player?.creator_code === creator.code) {
     const tag = document.createElement('span');
@@ -240,7 +240,7 @@ export function render(state) {
     section.className = 'creators';
     const message = document.createElement('p');
     message.className = 'creators__empty';
-    message.textContent = strings.creatorsAnnouncedSoon;
+    message.textContent = strings.creatorsJoiningSoon;
     section.append(message);
     return;
   }
@@ -296,7 +296,7 @@ export function render(state) {
   const rows = creators.map((creator, index) => makeRow(creator, state, index));
   for (const row of rows) list.append(row);
 
-  const needles = creators.map((creator) => normalize(`${creator.name} ${creator.handle}`));
+  const needles = creators.map((creator) => normalize(creator.name));
 
   const none = document.createElement('div');
   none.className = 'creators__none';

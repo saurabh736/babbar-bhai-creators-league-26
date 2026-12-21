@@ -65,6 +65,11 @@ function findCreator(state, code) {
   return (state.creators || []).find((creator) => creator.code === code) || null;
 }
 
+// A standings row whose creator_code is not in data/creators.json is skipped quietly.
+function knownRows(state) {
+  return (state.standings || []).filter((row) => findCreator(state, row.creator_code));
+}
+
 function viewFromPlayerBody(body) {
   if (!body || body.success !== true || !body.from_game) return 'public';
   return body.creator_code ? 'supporter' : 'nocreator';
@@ -95,11 +100,13 @@ function makeMedal(creator, code, sizeClass) {
 
   const initials = creator ? initialsOf(creator.name) : initialsOfCode(code);
 
-  if (creator && creator.image) {
+  if (creator && creator.photo) {
     const img = document.createElement('img');
     img.className = 'podium__medal-img';
-    img.src = `assets/creators/${creator.image}`;
-    img.alt = '';
+    img.src = creator.photo;
+    img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
+    img.width = 320;
+    img.height = 320;
     img.loading = 'lazy';
     img.addEventListener('error', () => {
       img.remove();
@@ -115,7 +122,7 @@ function makeMedal(creator, code, sizeClass) {
 }
 
 function buildPodium(state) {
-  const rows = state.standings || [];
+  const rows = knownRows(state);
   const byRank = {};
   for (const row of rows) {
     if (row.rank === 1 || row.rank === 2 || row.rank === 3) byRank[row.rank] = row;
@@ -217,11 +224,13 @@ function makeRowMedal(creator, code) {
 
   const initials = creator ? initialsOf(creator.name) : initialsOfCode(code);
 
-  if (creator && creator.image) {
+  if (creator && creator.photo) {
     const img = document.createElement('img');
     img.className = 'standings__row-medal-img';
-    img.src = `assets/creators/${creator.image}`;
-    img.alt = '';
+    img.src = creator.photo;
+    img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
+    img.width = 320;
+    img.height = 320;
     img.loading = 'lazy';
     img.addEventListener('error', () => {
       img.remove();
@@ -237,7 +246,7 @@ function makeRowMedal(creator, code) {
 }
 
 function buildList(state) {
-  const rows = (state.standings || []).filter(
+  const rows = knownRows(state).filter(
     (row) => row.rank !== 1 && row.rank !== 2 && row.rank !== 3,
   );
   const playerCode = state.player?.creator_code;
@@ -495,7 +504,7 @@ export function render(state) {
   head.append(trophy, eyebrow, title, sub);
   section.append(head);
 
-  const rows = state.standings || [];
+  const rows = knownRows(state);
   if (!rows.length) {
     const empty = document.createElement('p');
     empty.className = 'standings__empty';
