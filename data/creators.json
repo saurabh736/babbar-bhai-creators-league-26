@@ -241,5 +241,23 @@
     "instagram": "https://www.instagram.com/hitwicket_tigers/",
     "photo": "assets/creators/hitwicket-tigers.webp",
     "code": null
+  },
+  {
+    "slug": "akatsuki-gamer",
+    "name": "Akatsuki Gamer",
+    "bio": "Welcome to Akatsuki Gamer",
+    "youtube": "https://www.youtube.com/@akatsuki1583-l7o",
+    "instagram": "",
+    "photo": "assets/creators/akatsuki-gamer.webp",
+    "code": null
+  },
+  {
+    "slug": "logic-lens-3d",
+    "name": "Logic Lens 3D",
+    "bio": "I bring stories to life with AI. Now it's time to rule the cricket field. Join my team!",
+    "youtube": "",
+    "instagram": "https://www.instagram.com/logic_lens_3d/",
+    "photo": "assets/creators/logic-lens-3d.webp",
+    "code": null
   }
 ]

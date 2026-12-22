@@ -1,5 +1,10 @@
 # Changelog
 
+## Two more creators: Akatsuki Gamer and Logic Lens 3D (0.9.14)
+
+- Added `akatsuki-gamer` (Akatsuki Gamer — YouTube only) and `logic-lens-3d` (Logic Lens 3D — Instagram only) at the end of `data/creators-source.csv`, with their 320×320 photos `assets/creators/akatsuki-gamer.webp` and `assets/creators/logic-lens-3d.webp` used as delivered (nothing resized or re-encoded). `npm run creators:build` now writes 29 creators — 25 with a photo and 4 with an initials avatar (`veteran-krrish-gaming`, `sarpanch-style`, `hitwicket-dynamic`, `game-cricket-category`), no duplicate slugs, and still no code on any creator (all 29 stay hidden in real mode until codes are added).
+- `data/creators.json` regenerated and `dist/` rebuilt. No code changes.
+
 ## Plain English copy, creator code in the confirm sheet, standings above creators (0.9.13)
 
 - Instructions, warnings and status messages are now plain English. Confirm sheet warning: "This choice is final for the event. You can't change it later. Your stars will count for {creator name}." (the Hinglish line "Baad mein change nahi hoga." is gone). How it works step I: "Your choice is locked for the whole event. Choose carefully." Rank 1 reward line: "Hold 1st: 2 Super Chests + Royal Vanguard." (dropped "Bas aise hi, boss!"). Rank 2: "Finish 2nd: 1 Super Chest + Tropic Wave. Earn more stars and go for #1!" Rank 3: "Finish 3rd: Santa Suit. The top 2 are within reach!" Missing-out card title: "You're missing out" (was "Arre! You're missing out"). Invite step 3: "Pick your creator here. You're all set." (was "Done, boss."). The error and status messages were already English. The hero tagline and the hero Hinglish hook are unchanged.
