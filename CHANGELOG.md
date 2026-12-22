@@ -1,5 +1,12 @@
 # Changelog
 
+## Plain English copy, creator code in the confirm sheet, standings above creators (0.9.13)
+
+- Instructions, warnings and status messages are now plain English. Confirm sheet warning: "This choice is final for the event. You can't change it later. Your stars will count for {creator name}." (the Hinglish line "Baad mein change nahi hoga." is gone). How it works step I: "Your choice is locked for the whole event. Choose carefully." Rank 1 reward line: "Hold 1st: 2 Super Chests + Royal Vanguard." (dropped "Bas aise hi, boss!"). Rank 2: "Finish 2nd: 1 Super Chest + Tropic Wave. Earn more stars and go for #1!" Rank 3: "Finish 3rd: Santa Suit. The top 2 are within reach!" Missing-out card title: "You're missing out" (was "Arre! You're missing out"). Invite step 3: "Pick your creator here. You're all set." (was "Done, boss."). The error and status messages were already English. The hero tagline and the hero Hinglish hook are unchanged.
+- Confirm sheet: under the creator name it now shows `Creator code: <code>` (set with `textContent`, hidden when the creator has no code).
+- Supporter view only: the Standings section now sits above the creator cards. Public and no-creator views keep the old order (creators, then standings).
+- Daily drops line: "New Babbar Bhai drops during the event. Follow Hitwicket so you don't miss one."
+
 ## Video player fills its frame (0.9.12)
 
 - The tapped YouTube player no longer gets fixed pixel `width`/`height` attributes measured with `getBoundingClientRect()` at tap time — those attributes could capture a layout that was still settling and pin the player small in the top-left with black bars on the right and bottom. The iframe now relies only on `.videos__iframe` (`position: absolute; inset: 0; width: 100%; height: 100%; border: 0`) inside the `aspect-ratio: 9/16` wrapper, so it fills the whole frame at every width from 360 to 480 px. The poster, "Tap to play" behaviour, the privacy-friendly `youtube-nocookie` embed, `playsinline=1` and the CSP are unchanged.

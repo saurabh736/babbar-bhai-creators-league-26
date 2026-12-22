@@ -40,14 +40,13 @@ const strings = {
 
   // Confirm pick
   confirmTitle: "You're pledging your stars to",
-  finalWarning: 'This choice is final for the event.',
-  finalWarningHinglish: 'Baad mein change nahi hoga.',
+  finalWarning: "This choice is final for the event. You can't change it later.",
   lockIn: 'Lock in',
   locking: 'Locking in…',
   goBack: 'Go back',
 
   // Missing-out card
-  missingOutTitle: "Arre! You're missing out",
+  missingOutTitle: "You're missing out",
   // TODO Growth
   missingOutBody:
     "No creator yet? Pick one now and your {n} stars count for them. Top 3 creators' supporters win royal rewards.",
@@ -89,9 +88,9 @@ const strings = {
   yourStars: 'Your stars',
   creatorStars: 'Creator stars',
   supporters: 'Supporters',
-  rewardRank1: 'Hold 1st: 2 Super Chests + Royal Vanguard. Bas aise hi, boss!',
-  rewardRank2: 'Finish 2nd: 1 Super Chest + Tropic Wave. Aur stars lao, #1 pakdo!',
-  rewardRank3: 'Finish 3rd: Santa Suit. Top 2 bas thoda door!',
+  rewardRank1: 'Hold 1st: 2 Super Chests + Royal Vanguard.',
+  rewardRank2: 'Finish 2nd: 1 Super Chest + Tropic Wave. Earn more stars and go for #1!',
+  rewardRank3: 'Finish 3rd: Santa Suit. The top 2 are within reach!',
   rewardLower: 'Push your creator into the top 3 to win rewards.',
   rewardNotRanked: 'Earn stars to put your creator on the board.',
   endedTopQualified: 'Your creator finished {ordinal}. Your reward arrives by in-game mail.',
@@ -136,7 +135,7 @@ const strings = {
   inviteIntro: 'Supporting a creator only works when you open this page from Hitwicket.',
   inviteStep1: 'Install Hitwicket and play until the event unlocks.',
   inviteStep2: "Open Babbar Bhai's Revenge and tap Creator's League.",
-  inviteStep3: 'Pick your creator here. Done, boss.',
+  inviteStep3: "Pick your creator here. You're all set.",
   googlePlayBadgeAlt: 'Get it on Google Play',
   appStoreBadgeAlt: 'Download on the App Store',
 
@@ -154,7 +153,7 @@ const strings = {
   howTitle: 'How it works',
   romanNumerals: ['I', 'II', 'III', 'IV'],
   howStep1Title: 'Pick one creator',
-  howStep1Body: 'Your choice is locked for the whole event. Soch samajh ke!',
+  howStep1Body: 'Your choice is locked for the whole event. Choose carefully.',
   howStep2Title: 'Play 10 story matches',
   howStep2Body: 'Babbar Bhai joins your team. Easy, Medium or Hard, 3 challenges a match.',
   howStep3Title: 'Your stars count for your creator',
@@ -213,7 +212,7 @@ const strings = {
   dropsEyebrow: '◆ Daily drops ◆',
   // TODO Growth
   dropsLine:
-    "New Babbar Bhai drops every day of the event. Follow Hitwicket so you don't miss one.",
+    "New Babbar Bhai drops during the event. Follow Hitwicket so you don't miss one.",
   // TODO Growth
   dropsInstagram: 'Instagram',
   // TODO Growth
@@ -237,6 +236,7 @@ const strings = {
   networkError: "Couldn't connect. Please try again.",
 
   // Confirm sheet
+  confirmCode: 'Creator code: {code}',
   confirmStarsFor: 'Your stars will count for {name}.',
   youreInArmy: "You're in {name}'s army!",
   tryAgainIn: 'Try again in {n}s',

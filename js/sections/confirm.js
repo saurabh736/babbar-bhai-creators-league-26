@@ -17,6 +17,7 @@ let lockButton = null;
 let backButton = null;
 let messageEl = null;
 let nameEl = null;
+let codeEl = null;
 let bioEl = null;
 let medalEl = null;
 let warningEl = null;
@@ -158,6 +159,11 @@ function ensureDialog() {
   nameEl = document.createElement('div');
   nameEl.className = 'gold-text confirm__name';
 
+  // The creator's code, under the name, so the player can match it with the game.
+  codeEl = document.createElement('p');
+  codeEl.className = 'confirm__code';
+  codeEl.hidden = true;
+
   // Full bio, never clamped here; the list card clamps it to three lines.
   bioEl = document.createElement('p');
   bioEl.className = 'confirm__bio';
@@ -183,7 +189,7 @@ function ensureDialog() {
     if (!inFlight) dialog.close();
   });
 
-  sheet.append(handle, crownWrap, label, nameEl, bioEl, warningEl, messageEl, lockButton, backButton);
+  sheet.append(handle, crownWrap, label, nameEl, codeEl, bioEl, warningEl, messageEl, lockButton, backButton);
   dialog.append(sheet);
   document.body.append(dialog);
 
@@ -411,6 +417,10 @@ function open(creator) {
 
   nameEl.textContent = creator.name || creator.code;
 
+  const creatorCode = creator.code || '';
+  codeEl.textContent = creatorCode ? strings.confirmCode.replace('{code}', creatorCode) : '';
+  codeEl.hidden = creatorCode === '';
+
   const fullCreator = findCreator(creator.code);
   const bio = (fullCreator && fullCreator.bio) || creator.bio || '';
   bioEl.textContent = bio;
@@ -421,9 +431,7 @@ function open(creator) {
   bold.textContent = strings.finalWarning;
   warningEl.append(
     bold,
-    document.createTextNode(
-      ` ${strings.finalWarningHinglish} ${strings.confirmStarsFor.replace('{name}', creator.name)}`,
-    ),
+    document.createTextNode(` ${strings.confirmStarsFor.replace('{name}', creator.name)}`),
   );
 
   setLockEnabled(true, lockLabel());

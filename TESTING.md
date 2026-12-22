@@ -48,6 +48,7 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] `?mock=public` — invite, bonus, how, legend, FAQs and footer all render; the header button reveals `#invite` fully below the sticky header.
 - [ ] `?mock=nocreator` — invite is hidden; bonus, how, legend, FAQs and footer render.
 - [ ] `?mock=supporter` — invite and bonus are hidden; how, legend, FAQs and footer render.
+- [ ] Invite step 3 reads "Pick your creator here. You're all set." and How it works step I reads "Your choice is locked for the whole event. Choose carefully." — no Hinglish in any instruction or warning on the page (the hero Hinglish hook is unchanged).
 - [ ] FAQ chevron rotates when a `<details>` opens and does not animate under `prefers-reduced-motion`.
 - [ ] Tabbing through the page shows a visible focus ring on every link, button and FAQ summary.
 - [ ] No horizontal scroll at 360px.
@@ -57,7 +58,7 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] `?mock=public` — the invite card ends with the official Google Play and App Store badges (no text buttons): `assets/badge-google-play.png` (alt "Get it on Google Play") and `assets/badge-app-store.svg` (alt "Download on the App Store"), both links from `STORE_LINKS` with `target="_blank"` and `rel="noopener noreferrer"`.
 - [ ] Both badges have the same visible height (Google's PNG has built-in padding, so its image is taller), neither is stretched, they sit side by side with a 12px gap at 390 and 430px and wrap to two lines at 360px.
 - [ ] The footer (all views) has a smaller badge row, the Instagram and YouTube icon links (aria-label "Hitwicket on Instagram" / "Hitwicket on YouTube") and a `hitwicket.com` link.
-- [ ] The "Daily drops" strip sits just above the footer in all views: eyebrow "◆ Daily drops ◆", the follow line and two outline buttons with icons, "Instagram" and "YouTube".
+- [ ] The "Daily drops" strip sits just above the footer in all views: eyebrow "◆ Daily drops ◆", the follow line "New Babbar Bhai drops during the event. Follow Hitwicket so you don't miss one." and two outline buttons with icons, "Instagram" and "YouTube".
 - [ ] Every external link is `https`, opens in a new tab (`target="_blank"`) with `rel="noopener noreferrer"`: Instagram → https://www.instagram.com/hitwicketsuperstars/, YouTube → https://www.youtube.com/@HitwicketGame, website → https://hitwicket.com/.
 - [ ] Discord and X are gone from the config and the page.
 - [ ] The share image `assets/og-image.jpg` is 1200×630 and under 150 KB, and `og:image`, `og:image:width/height` and `twitter:image` point to it.
@@ -106,8 +107,9 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 ## Player panel
 
 - [ ] `?mock=public` — the panel section is hidden.
-- [ ] `?mock=nocreator` — team card (team, ID, stars progress bar) and the gold "Arre! You're missing out" card with "Choose your creator" button.
-- [ ] `?mock=supporter&creator=MOCK-desi-ai-multiverse` — rank 1 panel: "#1", stats, and the rank-1 reward line with chest + Royal Vanguard images.
+- [ ] `?mock=nocreator` — team card (team, ID, stars progress bar) and the gold "You're missing out" card with "Choose your creator" button.
+- [ ] `?mock=supporter&creator=MOCK-desi-ai-multiverse` — rank 1 panel: "#1", stats, and the rank-1 reward line "Hold 1st: 2 Super Chests + Royal Vanguard." with chest + Royal Vanguard images.
+- [ ] Rank 2 line reads "Finish 2nd: 1 Super Chest + Tropic Wave. Earn more stars and go for #1!" and rank 3 reads "Finish 3rd: Santa Suit. The top 2 are within reach!" — no Hinglish in any rank line.
 - [ ] `?mock=supporter&creator=MOCK-murli-plays` — rank 2 panel: "#2" and the rank-2 reward line with chest + Tropic Wave images.
 - [ ] Rank 3 creator (`MOCK-hitblasters`) — "#3" and the rank-3 Santa Suit reward line.
 - [ ] Rank 5 creator (`MOCK-hitwicket-csk`) — no images, "Push your creator into the top 3 to win rewards."
@@ -121,6 +123,7 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] `?mock=supporter&creator=MOCK-murli-plays` — podium shows 2nd/1st/3rd in that order with the player's creator tagged "YOU" on the 2nd spot.
 - [ ] `?mock=supporter&creator=MOCK-hitwicket-csk` — the player's creator appears in "The chasers" list with a gold border and "YOU".
 - [ ] `?mock=supporter&creator=MOCK-imeaurbabai` — the player's creator shows "Not ranked yet" in the list.
+- [ ] Supporter view only: the Standings section sits above the creator cards ("The Throne", then "The Contenders"); public and no-creator keep the creators first, then standings.
 - [ ] `?mock=ended&creator=MOCK-murli-plays` — eyebrow "◆ The Winners ◆" and title "Final standings".
 - [ ] Ranks 4 and 5 keep the server's order despite the tied `total_stars`.
 - [ ] The mock's deliberately unknown `UNKNOWN-CODE` row is skipped quietly: no row in "The chasers", no podium column, no console error.
@@ -130,6 +133,8 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 
 ## Confirm sheet and pick flow
 
+- [ ] The sheet shows "Creator code: <code>" under the creator name (for example "Creator code: MOCK-murli-plays"), rendered as text; the line is hidden when a creator has no code.
+- [ ] The warning reads "This choice is final for the event. You can't change it later. Your stars will count for <name>." — plain English, no Hinglish anywhere in the sheet.
 - [ ] `?post=ok` — sheet closes, view switches to supporter, panel shows "You're in <name>'s army!", standings/picked data refreshes.
 - [ ] `?post=already` — sheet closes, supporter view for `MOCK-desi-ai-multiverse`, banner "You're already supporting <name>.".
 - [ ] `?post=invalid_code` and `?post=code_not_found` — `codeNotFound` error in the sheet, stays, Lock in re-enabled, focus moves to Go back.

@@ -70,6 +70,21 @@ function knownRows(state) {
   return (state.standings || []).filter((row) => findCreator(state, row.creator_code));
 }
 
+// Supporter view: standings above the creator cards. Every other view keeps the
+// default page order (creators first, then standings).
+function placeStandings(state) {
+  const standings = document.getElementById('standings');
+  const creators = document.getElementById('creators');
+  const main = standings ? standings.parentElement : null;
+  if (!standings || !creators || !main || creators.parentElement !== main) return;
+
+  if (state.view === 'supporter') {
+    if (standings.nextElementSibling !== creators) main.insertBefore(standings, creators);
+    return;
+  }
+  if (creators.nextElementSibling !== standings) main.insertBefore(creators, standings);
+}
+
 function viewFromPlayerBody(body) {
   if (!body || body.success !== true || !body.from_game) return 'public';
   return body.creator_code ? 'supporter' : 'nocreator';
@@ -463,6 +478,7 @@ export function render(state) {
   const section = document.getElementById('standings');
   if (!section) return;
 
+  placeStandings(state);
   currentState = state;
   cleanup();
   section.textContent = '';
