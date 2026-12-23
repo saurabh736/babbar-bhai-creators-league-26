@@ -1,5 +1,12 @@
 # Changelog
 
+## Creators list visible on phones (0.9.17)
+
+- Fixed the creators list being invisible on phones: the `.creators__list` container was picking up the scroll `reveal` class, and with 36 creators (~7000 px tall) a phone screen could never reach the 15% threshold, so the whole list stayed at `opacity: 0`. The list container is now never given `reveal` (its rows still reveal one by one).
+- Shared reveal code (`js/motion.js`) now observes with `threshold: 0` and `rootMargin: '0px 0px -10% 0px'`, so any container reveals as soon as its top edge enters the viewport, whatever its height (standings list, FAQs, rewards). A light scroll sweep (one `requestAnimationFrame` per burst) also marks visible every block whose top edge has already reached the viewport, which covers a fast scroll that jumps over a row and the last block of the page, which can stop inside the bottom margin.
+- Safety net: when `IntersectionObserver` is missing, `setupMotion()` returns before adding `js-motion`, so no block is ever hidden and the page stays fully visible.
+- Rebuilt `dist/`.
+
 ## Creator photos from the CDN (0.9.16)
 
 - `data/creators-source.csv` now has a creator code for all 36 creators and CDN photo URLs (`https://cdn.octathorpeweb.com/v1/creators/<slug>.webp`) for 35 of them; `animated-hindi-toon` has no photo and shows the gold initials avatar.
