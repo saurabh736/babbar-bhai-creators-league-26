@@ -1,5 +1,14 @@
 # Changelog
 
+## Creator photos from the CDN (0.9.16)
+
+- `data/creators-source.csv` now has a creator code for all 36 creators and CDN photo URLs (`https://cdn.octathorpeweb.com/v1/creators/<slug>.webp`) for 35 of them; `animated-hindi-toon` has no photo and shows the gold initials avatar.
+- CSP: `img-src` now allows `https://cdn.octathorpeweb.com` (no wildcards) in the `index.html` meta tag, the header example in `DEPLOY.md` and the rule in `PROJECT_BRIEF.md`. Nothing else in the CSP changed.
+- New `js/creator-photo.js` picks the photo source for the creator list, confirm sheet, player panel and standings: a URL on the CDN host is used exactly as it is, a relative path such as `assets/creators/<slug>.webp` still works, and anything else (no photo, another host) or an image that fails to load falls back to the gold initials avatar.
+- `tools/build-creators.mjs` keeps a CDN URL from the photo column unchanged and does not look for a local file; plain file names behave as before (map to `assets/creators/<file>`, warn when missing or unused).
+- Mock data now speaks the real codes: the mock standings rows and the default `?creator=` use the codes from `data/creators.json` (`MURLI`, `DESIAI`, `MEMON`, `MASS`, `BHASKAR`, `TARANG`, `BAPPA`, `RAHIL`), with `UNKNOWN-CODE` still there to test the quiet skip. Without this the mock supporter view lost every standings row once creators had real codes. `README.md` and `TESTING.md` updated to match.
+- Regenerated `data/creators.json` and rebuilt `dist/`. All 36 creators now have codes, so real mode and the built `dist/` list all 36 creators.
+
 ## Four late photos and nine more creators (0.9.15)
 
 - Four late photos wired into existing rows of `data/creators-source.csv`: `veteran-krrish-gaming`, `game-cricket-category`, `sarpanch-style` and `hitwicket-dynamic` (photo column filled, notes cleared; nothing else in those rows changed). The photos are used as delivered — nothing resized or re-encoded.

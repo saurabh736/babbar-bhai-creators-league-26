@@ -7,6 +7,8 @@ const CSV_PATH = path.join(ROOT, 'data', 'creators-source.csv');
 const JSON_PATH = path.join(ROOT, 'data', 'creators.json');
 const PHOTO_DIR = path.join(ROOT, 'assets', 'creators');
 const PHOTO_URL_PREFIX = 'assets/creators/';
+// Photos hosted on our CDN are kept exactly as written in the CSV; no local file is looked up.
+const CDN_PHOTO_PREFIX = 'https://cdn.octathorpeweb.com/';
 const BIO_LIMIT = 160;
 const COLUMNS = ['slug', 'display_name', 'bio', 'youtube', 'instagram', 'photo', 'code'];
 const WARNING_ORDER = [
@@ -150,7 +152,9 @@ for (let i = 1; i < rows.length; i += 1) {
   }
 
   let photo = null;
-  if (photoCell !== '' && photoFiles.includes(photoCell)) {
+  if (photoCell.startsWith(CDN_PHOTO_PREFIX)) {
+    photo = photoCell;
+  } else if (photoCell !== '' && photoFiles.includes(photoCell)) {
     photo = `${PHOTO_URL_PREFIX}${photoCell}`;
     usedPhotos.add(photoCell);
   }

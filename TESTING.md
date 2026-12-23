@@ -16,7 +16,7 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 ## POST results (`?post=`)
 
 - [ ] `?post=ok` — `POST /support` returns 200 `{success:true, status:"supported", creator_code}`.
-- [ ] `?post=already` — `POST /support` returns 409 `{success:false, status:"already_supporting", creator_code:"MOCK-desi-ai-multiverse"}`.
+- [ ] `?post=already` — `POST /support` returns 409 `{success:false, status:"already_supporting", creator_code:"MEMON"}`.
 - [ ] `?post=invalid_code` — `POST /support` returns 400 `{success:false, status:"invalid_code"}`.
 - [ ] `?post=code_not_found` — `POST /support` returns 400 `{success:false, status:"code_not_found"}`.
 - [ ] `?post=not_in_league` — `POST /support` returns 400 `{success:false, status:"not_in_league"}`.
@@ -77,17 +77,17 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 
 ## Creators
 
-- [ ] `?mock=public` — "Meet the creators" vertical list of gold-framed rows (64px square medal + crown, name, bio clamped to 3 lines, social icons), no Support buttons. Mock mode lists all 27 creators (codes `MOCK-<slug>`) and the count reads "Showing 27 of 27 creators".
+- [ ] `?mock=public` — "Meet the creators" vertical list of gold-framed rows (64px square medal + crown, name, bio clamped to 3 lines, social icons), no Support buttons. Mock mode lists all 36 creators (each keeps the real code from `data/creators.json`; a creator with no code gets `MOCK-<slug>`) and the count reads "Showing 36 of 36 creators".
 - [ ] `?mock=nocreator` — "Pick your creator" list with an enabled full-width Support button on every row.
 - [ ] `?mock=supporter` — "Meet the creators" list with no Support buttons and a gold "Your creator" tag on the player's creator row.
 - [ ] Before the event starts, Support buttons show the disabled "Opens on <date>" label (requires a mock/real event where `from_game` is true and the event is upcoming).
-- [ ] Typing in "Find your creator" filters live by name (case/accent-insensitive); the live count reads "Showing X of 27 creators"; no match shows "No creator found…" with a Clear button.
+- [ ] Typing in "Find your creator" filters live by name (case/accent-insensitive); the live count reads "Showing X of 36 creators"; no match shows "No creator found…" with a Clear button.
 - [ ] Reloading reshuffles the order between loads; searching (and clearing) never changes the order.
 - [ ] Clicking Support dispatches `creator:pick` with the correct `code` and `name`, and the confirm sheet shows the name, the medal and the full bio (long bios are not clamped there).
-- [ ] Photos: 20 creators show `assets/creators/<slug>.webp` with `width`/`height` 320, `object-fit: cover` in the square medal, `loading="lazy"` below the first two rows and alt "<name> profile picture"; the 7 without a photo show gold initials. Pointing a `photo` at a missing file falls back to initials.
+- [ ] Photos: 35 creators show their `https://cdn.octathorpeweb.com/v1/creators/<file>.webp` URL exactly as written in `data/creators.json` (no path added before it), with `width`/`height` 320, `object-fit: cover` in the square medal, `loading="lazy"` below the first two rows and alt "<name> profile picture"; the 1 without a photo (Animated Hindi Toon) shows gold initials. A relative `assets/creators/<slug>.webp` path still works, and a photo that fails to load, or that points at any other host, falls back to gold initials with no broken image icon.
 - [ ] Social buttons appear only for the platforms the creator has (YouTube, Instagram or both), each opening a new tab with `rel="noopener noreferrer"`.
 - [ ] Rows rise in as they scroll into view; nothing moves under `prefers-reduced-motion`.
-- [ ] Real mode (`?mode=real`) with the current CSV: no creator has a code yet, so the section shows "Creators are joining soon." and the page does not crash.
+- [ ] Real mode (`?mode=real`) with the current CSV: all 36 creators have a code, so the list shows all 36 and the page does not crash.
 - [ ] After editing `data/creators-source.csv` and running `npm run creators:build`: `data/creators.json` has one object per row with `slug, name, bio, youtube, instagram, photo, code`, and the warnings table lists missing photos, bios over 160 characters, missing codes and any unused photo file in `assets/creators/`.
 - [ ] At 360px there is no horizontal scroll and the list rows, header button, hero tagline and countdown labels do not wrap badly.
 
@@ -108,23 +108,23 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 
 - [ ] `?mock=public` — the panel section is hidden.
 - [ ] `?mock=nocreator` — team card (team, ID, stars progress bar) and the gold "You're missing out" card with "Choose your creator" button.
-- [ ] `?mock=supporter&creator=MOCK-desi-ai-multiverse` — rank 1 panel: "#1", stats, and the rank-1 reward line "Hold 1st: 2 Super Chests + Royal Vanguard." with chest + Royal Vanguard images.
+- [ ] `?mock=supporter&creator=DESIAI` — rank 1 panel: "#1", stats, and the rank-1 reward line "Hold 1st: 2 Super Chests + Royal Vanguard." with chest + Royal Vanguard images.
 - [ ] Rank 2 line reads "Finish 2nd: 1 Super Chest + Tropic Wave. Earn more stars and go for #1!" and rank 3 reads "Finish 3rd: Santa Suit. The top 2 are within reach!" — no Hinglish in any rank line.
-- [ ] `?mock=supporter&creator=MOCK-murli-plays` — rank 2 panel: "#2" and the rank-2 reward line with chest + Tropic Wave images.
-- [ ] Rank 3 creator (`MOCK-hitblasters`) — "#3" and the rank-3 Santa Suit reward line.
-- [ ] Rank 5 creator (`MOCK-hitwicket-csk`) — no images, "Push your creator into the top 3 to win rewards."
-- [ ] Unranked creator (`MOCK-imeaurbabai`) — "Not ranked yet" and "Earn stars to put your creator on the board."
+- [ ] `?mock=supporter&creator=MURLI` — rank 2 panel: "#2" and the rank-2 reward line with chest + Tropic Wave images.
+- [ ] Rank 3 creator (`MEMON`) — "#3" and the rank-3 Santa Suit reward line.
+- [ ] Rank 5 creator (`BHASKAR`) — no images, "Push your creator into the top 3 to win rewards."
+- [ ] Unranked creator (`BAPPA`) — "Not ranked yet" and "Earn stars to put your creator on the board."
 - [ ] `?creator=UNKNOWN-CODE` — unknown code shows the code as the name with initials from the code.
 - [ ] The progress bar exposes `role="progressbar"` with `aria-valuemin/max/now` and a label.
 - [ ] No horizontal scroll at 360px; no console or CSP errors; no inline styles.
 
 ## Standings
 
-- [ ] `?mock=supporter&creator=MOCK-murli-plays` — podium shows 2nd/1st/3rd in that order with the player's creator tagged "YOU" on the 2nd spot.
-- [ ] `?mock=supporter&creator=MOCK-hitwicket-csk` — the player's creator appears in "The chasers" list with a gold border and "YOU".
-- [ ] `?mock=supporter&creator=MOCK-imeaurbabai` — the player's creator shows "Not ranked yet" in the list.
+- [ ] `?mock=supporter&creator=MURLI` — podium shows 2nd/1st/3rd in that order with the player's creator tagged "YOU" on the 2nd spot.
+- [ ] `?mock=supporter&creator=BHASKAR` — the player's creator appears in "The chasers" list with a gold border and "YOU".
+- [ ] `?mock=supporter&creator=BAPPA` — the player's creator shows "Not ranked yet" in the list.
 - [ ] Supporter view only: the Standings section sits above the creator cards ("The Throne", then "The Contenders"); public and no-creator keep the creators first, then standings.
-- [ ] `?mock=ended&creator=MOCK-murli-plays` — eyebrow "◆ The Winners ◆" and title "Final standings".
+- [ ] `?mock=ended&creator=MURLI` — eyebrow "◆ The Winners ◆" and title "Final standings".
 - [ ] Ranks 4 and 5 keep the server's order despite the tied `total_stars`.
 - [ ] The mock's deliberately unknown `UNKNOWN-CODE` row is skipped quietly: no row in "The chasers", no podium column, no console error.
 - [ ] Refresh shows "Updated just now", blocks double taps with a "Wait 7s" countdown, and keeps old data on failure.
@@ -133,10 +133,10 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 
 ## Confirm sheet and pick flow
 
-- [ ] The sheet shows "Creator code: <code>" under the creator name (for example "Creator code: MOCK-murli-plays"), rendered as text; the line is hidden when a creator has no code.
+- [ ] The sheet shows "Creator code: <code>" under the creator name (for example "Creator code: MURLI"), rendered as text; the line is hidden when a creator has no code.
 - [ ] The warning reads "This choice is final for the event. You can't change it later. Your stars will count for <name>." — plain English, no Hinglish anywhere in the sheet.
 - [ ] `?post=ok` — sheet closes, view switches to supporter, panel shows "You're in <name>'s army!", standings/picked data refreshes.
-- [ ] `?post=already` — sheet closes, supporter view for `MOCK-desi-ai-multiverse`, banner "You're already supporting <name>.".
+- [ ] `?post=already` — sheet closes, supporter view for `MEMON`, banner "You're already supporting <name>."
 - [ ] `?post=invalid_code` and `?post=code_not_found` — `codeNotFound` error in the sheet, stays, Lock in re-enabled, focus moves to Go back.
 - [ ] `?post=not_in_league` — `notInLeague` error in the sheet, stays, Lock in re-enabled.
 - [ ] `?post=code_inactive`, `?post=code_not_started`, `?post=code_expired` — `codeNotValidNow` error in the sheet, stays, Lock in re-enabled.
@@ -151,10 +151,10 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 ## Rewards and motion
 
 - [ ] The Treasury renders in all views: rank-1 gold card with rays, Rank 2 silver, Rank 3 bronze, and the note.
-- [ ] `?mock=supporter&creator=MOCK-desi-ai-multiverse` — "Your creator is here" ribbon on the Rank 1 card.
-- [ ] `?mock=supporter&creator=MOCK-murli-plays` — ribbon on the Rank 2 card.
-- [ ] `?mock=supporter&creator=MOCK-hitblasters` — ribbon on the Rank 3 card.
-- [ ] `?mock=supporter&creator=MOCK-hitwicket-csk` — no ribbon.
+- [ ] `?mock=supporter&creator=DESIAI` — "Your creator is here" ribbon on the Rank 1 card.
+- [ ] `?mock=supporter&creator=MURLI` — ribbon on the Rank 2 card.
+- [ ] `?mock=supporter&creator=MEMON` — ribbon on the Rank 3 card.
+- [ ] `?mock=supporter&creator=BHASKAR` — no ribbon.
 - [ ] The ribbon updates after a refresh or a pick.
 - [ ] Sections fade/rise in on scroll; nothing is hidden with JS disabled or reduced motion.
 - [ ] Off-screen animated sections get `.is-offscreen` and their animations pause.
@@ -166,14 +166,14 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] `index.html?get=slow` — the three skeletons stay visible while the mock waits 4 seconds.
 - [ ] `index.html?get=network` — public view with a gold "We're having trouble connecting." notice and a Retry button.
 - [ ] `index.html?get=player_fail&token=abc123` — public view, invite hidden, "We couldn't load your details…" notice with Retry.
-- [ ] `index.html?get=standings_fail&mock=supporter&creator=MOCK-murli-plays` — supporter view with the standings replaced by "Couldn't connect…" and a Retry button.
+- [ ] `index.html?get=standings_fail&mock=supporter&creator=MURLI` — supporter view with the standings replaced by "Couldn't connect…" and a Retry button.
 - [ ] `index.html?get=event_fail&mock=nocreator` — nocreator view still renders, Support buttons stay enabled, countdown hidden.
 - [ ] `index.html?mock=expired` — public view with the "Your game link has expired…" notice, no player panel, and `sessionStorage.cl_token` is cleared after load (the mock stores a token, `GET /player` returns `{success:true, from_game:false}`).
 - [ ] `index.html` (no token, `from_game:false`) — normal public page with the invite and no notice.
 - [ ] `index.html?token=abc&mock=public` — token present at load and `GET /player` returns `from_game:false`, so the "Your game link has expired…" notice shows, the token is cleared from `sessionStorage`, and the address bar no longer has `token`.
 - [ ] `index.html?token=abc&mock=supporter` — valid token (`from_game:true`), supporter view, no expired notice, token kept in `sessionStorage`.
 - [ ] `index.html?mock=prestart` — Support buttons are disabled "Opens on <date>" and the panel shows "Picking opens on <date>.".
-- [ ] `index.html?mock=ended&creator=MOCK-murli-plays` — header CTA and standings title read "Final standings".
+- [ ] `index.html?mock=ended&creator=MURLI` — header CTA and standings title read "Final standings".
 - [ ] Going offline (DevTools) shows the red "You're offline" banner; the standings Refresh and the confirm-sheet Lock in are disabled until back online.
 - [ ] Clicking a Retry button re-runs the failing request and updates the page (no console errors).
 - [ ] No horizontal scroll at 360px; no console or CSP errors; no inline styles.
@@ -182,7 +182,7 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 
 ### Images and weight
 
-- [ ] Every `img` on the page loads a `.webp` file from `assets/`; the Network tab shows no `.png` requests (the masters in `assets/src/` are never requested).
+- [ ] Every `img` on the page loads a `.webp` file from `assets/` or a creator photo from `https://cdn.octathorpeweb.com/`; the Network tab shows no `.png` requests (the masters in `assets/src/` are never requested).
 - [ ] `babbar.webp` is 600×600, `trophy.webp` 96×96, the four reward images 300×300; every `img` has `width` and `height` attributes matching its box, and below-the-fold images have `loading="lazy"`.
 - [ ] Total first load (HTML + CSS + JS + fonts + images) is under 1.5 MB (about 350 KB on the mock).
 - [ ] Creative images keep their aspect ratio (the hero image is square at 360, 390 and 430 px; no stretching).

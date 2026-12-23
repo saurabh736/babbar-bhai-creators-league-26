@@ -1,4 +1,5 @@
 import strings from '../strings.js';
+import { creatorPhotoSrc } from '../creator-photo.js';
 import { postSupport, getPlayer, getStandings } from '../api.js';
 import { getLastSupportButton } from './creators.js';
 import { render as renderHeader } from './header.js';
@@ -99,10 +100,12 @@ function buildMedal(code) {
   const inner = document.createElement('div');
   inner.className = 'confirm__medal-inner';
 
-  if (creator && creator.photo) {
+  const photoSrc = creator ? creatorPhotoSrc(creator) : null;
+
+  if (photoSrc) {
     const img = document.createElement('img');
     img.className = 'confirm__medal-img';
-    img.src = creator.photo;
+    img.src = photoSrc;
     img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
     img.width = 320;
     img.height = 320;

@@ -1,4 +1,5 @@
 import strings from '../strings.js';
+import { creatorPhotoSrc } from '../creator-photo.js';
 
 const numberFormat = new Intl.NumberFormat('en-IN');
 
@@ -181,10 +182,12 @@ function makeMedal(creator, code) {
 
   const initials = creator ? initialsOf(creator.name) : initialsOfCode(code);
 
-  if (creator && creator.photo) {
+  const photoSrc = creator ? creatorPhotoSrc(creator) : null;
+
+  if (photoSrc) {
     const img = document.createElement('img');
     img.className = 'panel__medal-img';
-    img.src = creator.photo;
+    img.src = photoSrc;
     img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
     img.width = 320;
     img.height = 320;

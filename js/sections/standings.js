@@ -1,4 +1,5 @@
 import strings from '../strings.js';
+import { creatorPhotoSrc } from '../creator-photo.js';
 import { getStandings, getPlayer } from '../api.js';
 import { render as renderPanel } from './panel.js';
 import { render as renderRewards } from './rewards.js';
@@ -115,10 +116,12 @@ function makeMedal(creator, code, sizeClass) {
 
   const initials = creator ? initialsOf(creator.name) : initialsOfCode(code);
 
-  if (creator && creator.photo) {
+  const photoSrc = creator ? creatorPhotoSrc(creator) : null;
+
+  if (photoSrc) {
     const img = document.createElement('img');
     img.className = 'podium__medal-img';
-    img.src = creator.photo;
+    img.src = photoSrc;
     img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
     img.width = 320;
     img.height = 320;
@@ -239,10 +242,12 @@ function makeRowMedal(creator, code) {
 
   const initials = creator ? initialsOf(creator.name) : initialsOfCode(code);
 
-  if (creator && creator.photo) {
+  const photoSrc = creator ? creatorPhotoSrc(creator) : null;
+
+  if (photoSrc) {
     const img = document.createElement('img');
     img.className = 'standings__row-medal-img';
-    img.src = creator.photo;
+    img.src = photoSrc;
     img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
     img.width = 320;
     img.height = 320;

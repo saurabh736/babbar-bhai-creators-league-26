@@ -1,4 +1,5 @@
 import strings from '../strings.js';
+import { creatorPhotoSrc } from '../creator-photo.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -117,10 +118,12 @@ function makeMedallion(creator, index) {
   const inner = document.createElement('div');
   inner.className = 'creator-row__medal-inner';
 
-  if (creator.photo) {
+  const photoSrc = creatorPhotoSrc(creator);
+
+  if (photoSrc) {
     const img = document.createElement('img');
     img.className = 'creator-row__medal-img';
-    img.src = creator.photo;
+    img.src = photoSrc;
     img.alt = strings.creatorPhotoAlt.replace('{name}', creator.name);
     img.width = 320;
     img.height = 320;

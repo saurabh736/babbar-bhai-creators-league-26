@@ -8,7 +8,7 @@
        TODO Tech: when the site runs on its real domain and calls the API cross-origin, add
        the API origin here, e.g. staging: https://staging.hitwicketsuperstars.com and the
        production API origin. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.octathorpeweb.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Creator's League</title>
   <meta name="description" content="Pick your creator, play with Babbar Bhai, and help them climb the league.">
   <meta name="theme-color" content="#0E0A12">
@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/babbar.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/logo-520.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=0.9.15">
+  <link rel="stylesheet" href="css/style.css?v=0.9.16">
 </head>
 <body>
   <noscript><p>Please turn on JavaScript to see the Creator's League.</p></noscript>
@@ -52,6 +52,6 @@
     <section id="drops"></section>
     <section id="footer"></section>
   </main>
-  <script type="module" src="js/app.js?v=0.9.15"></script>
+  <script type="module" src="js/app.js?v=0.9.16"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@ Every mock call waits 600 ms.
 |---|---|
 | `public` (default) | Public visitor: `GET /player` returns `{success:true, from_game:false}`, standings are empty, event is live (`during`). Clears any mock token left over from another scenario. |
 | `nocreator` | Player from the game with no creator: stores a mock token in `sessionStorage`, `from_game:true`, `stars_contributed:12`, `creator_code:null`; standings empty; event live (`during`). |
-| `supporter` | Supporter of `?creator=` (default `MOCK-murli-plays`): stores a mock token in `sessionStorage`, `from_game:true`, `stars_contributed:18`, `creator_code` from `?creator`; standings in server order — ranks 1–6, then three unranked rows (two more creators plus an unknown `UNKNOWN-CODE` row that must be skipped quietly); ranks 4 and 5 tie on `total_stars` with different `supporter_count`; event live (`during`). |
+| `supporter` | Supporter of `?creator=` (default `MURLI`, the code of Murli Plays): stores a mock token in `sessionStorage`, `from_game:true`, `stars_contributed:18`, `creator_code` from `?creator`; standings in server order — ranks 1–6, then three unranked rows (two more creators plus an unknown `UNKNOWN-CODE` row that must be skipped quietly); ranks 4 and 5 tie on `total_stars` with different `supporter_count`; event live (`during`). |
 | `prestart` | Player from the game with no creator (mock token stored); event starts in 2 days (`before`): Support buttons are disabled "Opens on `<date>`" and the panel shows "Picking opens on `<date>`.". |
 | `ended` | Event ended yesterday (`after`). Without `?creator=` the page shows the public view; with `?creator=` it shows the supporter view with "Final standings". |
 | `expired` | Stale game link: a token is stored in `sessionStorage`, and `GET /player` returns the contract body `{success:true, from_game:false}` (same as no token) while `GET /standings` returns `{success:true, from_game:false, supporting:false, standings:[]}`. The page shows the public view with the "Your game link has expired…" notice and clears the token. |
@@ -41,7 +41,7 @@ Every mock call waits 600 ms.
 
 ### Other mock parameters
 
-- `?creator=MOCK-murli-plays` — which creator the `supporter` scenario supports (default `MOCK-murli-plays`). Use any code from `data/creators.json` (in mock mode creators without a code get `MOCK-<slug>`), or an unknown code such as `UNKNOWN-CODE` to test the unknown-creator fallback.
+- `?creator=MURLI` — which creator the `supporter` scenario supports (default `MURLI`). Use any code from `data/creators.json` (in mock mode creators without a code get `MOCK-<slug>`), or an unknown code such as `UNKNOWN-CODE` to test the unknown-creator fallback.
 - `?get=network` — makes every mock `GET` call fail like a network error.
 - `?get=event_fail` / `?get=player_fail` / `?get=standings_fail` — makes only that one `GET` call fail.
 - `?get=slow` — makes every mock call wait 4 seconds instead of 600 ms (to see the loading skeletons).
@@ -63,7 +63,7 @@ Used by `POST /support` (default `ok`).
 | Value | Response |
 |---|---|
 | `ok` | 200 `{success:true, status:"supported", creator_code}` |
-| `already` | 409 `{success:false, status:"already_supporting", creator_code:"MOCK-hitblasters"}` |
+| `already` | 409 `{success:false, status:"already_supporting", creator_code:"MEMON"}` |
 | `invalid_code` | 400 `{success:false, status:"invalid_code"}` |
 | `code_not_found` | 400 `{success:false, status:"code_not_found"}` |
 | `not_in_league` | 400 `{success:false, status:"not_in_league"}` |
