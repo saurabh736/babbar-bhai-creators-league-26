@@ -1,7 +1,7 @@
 const params = new URLSearchParams(window.location.search);
 
 // Bump VERSION and the ?v= query params on css/style.css and js/app.js in index.html together.
-export const VERSION = '0.9.21';
+export const VERSION = '0.9.22';
 
 // Follower counts below this are shown as icons only, without a number.
 export const MIN_FOLLOWERS_SHOWN = 1000;

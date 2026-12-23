@@ -88,7 +88,6 @@ const strings = {
   rank: 'Rank',
   yourStars: 'Your stars',
   creatorStars: 'Creator stars',
-  supporters: 'Supporters',
   rewardRank1: 'Hold 1st: 2 Super Chests + Royal Vanguard.',
   rewardRank2: 'Finish 2nd: 1 Super Chest + Tropic Wave. Earn more stars and go for #1!',
   rewardRank3: 'Finish 3rd: Santa Suit. The top 2 are within reach!',

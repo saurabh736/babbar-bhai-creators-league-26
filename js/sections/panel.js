@@ -280,7 +280,6 @@ function renderSupporter(section, state) {
   const creator = findCreator(state, code);
   const rank = row ? row.rank : null;
   const totalStars = row ? row.total_stars : 0;
-  const supporters = row ? row.supporter_count : 0;
   const phase = eventPhase(state.event);
   const displayName = creator ? creator.name : code;
 
@@ -334,7 +333,6 @@ function renderSupporter(section, state) {
   stats.append(
     makeStat(`${stars}/30`, strings.yourStars, true),
     makeStat(numberFormat.format(totalStars), strings.creatorStars, false),
-    makeStat(numberFormat.format(supporters), strings.supporters, false),
   );
   inner.append(stats);
 

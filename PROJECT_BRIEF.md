@@ -26,7 +26,7 @@ Players arrive from the game on a phone, with a token in the URL. Anyone else is
 | When | from_game false | from_game true, creator_code null | from_game true, creator_code set |
 | Header button | "Get the game" (scrolls to invite) | "Pick your creator" (scrolls to creators) | "Standings" (scrolls to standings) |
 | Hero | full | compact | compact |
-| Your panel | hidden (invite section shown instead) | team, ID, stars bar, missing-out card | team, ID, creator, rank, stats, reward line |
+| Your panel | hidden (invite section shown instead) | team, ID, stars bar, missing-out card | team, ID, creator, rank, your stars, creator stars, reward line |
 | Creators | photo grid; tiles open a sheet with "Get the game" | photo grid; tiles open a sheet with "Support <name>" | vertical list (unchanged) |
 | Standings | hidden | hidden | podium + list |
 
@@ -39,7 +39,7 @@ Players arrive from the game on a phone, with a token in the URL. Anyone else is
 6. Your panel (nocreator or supporter).
 7. Joining bonus: "Reliable Lion of Ranchi + 10,000 training points, for eligible new players who pick a creator." Never say the bonus was granted.
 8. The Contenders (public and no-creator views): a searchable grid of compact tiles — 3 columns from 360 to 480 px, then about 120 px columns as the page widens. Each tile is one button labelled "View <name>": round photo (~84 px) with the gold ring, the name in Teko (max 2 lines, centred), and one small social line. The social line shows the icon of the platform with more followers plus its compact count when that count is at least MIN_FOLLOWERS_SHOWN (1000), otherwise the icons of the creator's platforms with no number. No bio on the tile; a missing or failed photo shows the gold initials avatar. Random order on each reload, never sorted by followers, with the search box and "Showing X of Y creators". Tapping a tile opens a bottom sheet (reusing the confirm-sheet look): large photo, name and full bio, one button per platform (icon, platform name and count when at/above the limit, else icon and name only; opens in a new tab with rel="noopener noreferrer"), then a main button — "Support <name>" (no-creator, continues to the existing lock-in sheet, keeping the POST /support logic and the locked-for-the-event warning) or "Get the game" (public). The sheet closes with the X, a tap outside, Escape or the phone back button, and focus returns to the tile.
-9. Standings (supporter only): "The Throne", top-3 podium (2nd, 1st, 3rd), then the rest as a list. Own creator marked "YOU". rank null shows "Not ranked yet" and a dash. Stars only — never show a creator's exact supporter count. Refresh button.
+9. Standings (supporter only): "The Throne", top-3 podium (2nd, 1st, 3rd), then the rest as a list. Own creator marked "YOU". rank null shows "Not ranked yet" and a dash. Stars only — never show a creator's exact supporter count, in the standings or in the supporter panel (which shows your stars and creator stars only). Refresh button.
 10. How it works: 4 steps with Roman numerals.
 11. The Treasury: Rank 1 large glowing card (2 Super Chests + Royal Vanguard), Rank 2 silver (1 Super Chest + Tropic Wave), Rank 3 bronze (Santa Suit). "Earn at least 1 star to qualify. Sent by in-game mail after the event."
 12. The Legend: broad story only. Never list the 10 matches.

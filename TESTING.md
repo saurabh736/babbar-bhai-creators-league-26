@@ -120,6 +120,7 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] Unranked creator (`BAPPA`) — "Not ranked yet" and "Earn stars to put your creator on the board."
 - [ ] `?creator=UNKNOWN-CODE` — unknown code shows the code as the name with initials from the code.
 - [ ] The progress bar exposes `role="progressbar"` with `aria-valuemin/max/now` and a label.
+- [ ] `?mock=supporter&creator=MURLI` — the stats row has two tiles only, "18/30 Your stars" and "1,240 Creator stars"; there is no "Supporters" tile and no supporter count anywhere in the panel.
 - [ ] No horizontal scroll at 360px; no console or CSP errors; no inline styles.
 
 ## Standings

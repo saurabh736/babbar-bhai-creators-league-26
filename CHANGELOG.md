@@ -1,5 +1,11 @@
 # Changelog
 
+## Supporter panel drops the Supporters stat (0.9.22)
+
+- The supporter panel's stats row no longer shows the "Supporters" count: it now has two tiles, "Your stars" and "Creator stars". The `.panel__stats` grid is two columns and `strings.supporters` is gone.
+- With this, no exact supporter count is shown anywhere on the page (the standings lost theirs in 0.9.21). The server still sends `supporter_count` and the ranking still uses it; it is just not displayed.
+- `PROJECT_BRIEF.md` and `TESTING.md` updated. Rebuilt `dist/`.
+
 ## Standings show stars only (0.9.21)
 
 - Removed the exact supporter counts from the standings: the podium columns no longer show "N fans" and ranked rows in The chasers no longer show "N supporters" (visible text or the row's `aria-label`). Unranked rows keep "Not ranked yet", and every row still shows rank, name and stars.
