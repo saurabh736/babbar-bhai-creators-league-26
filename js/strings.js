@@ -71,8 +71,6 @@ const strings = {
   wait: 'Wait',
   youTag: 'YOU',
   podiumYouSuffix: ' (you)',
-  fansWord: 'fans',
-  supportersWord: 'supporters',
   starsWord: 'stars',
   updatedJustNow: 'Updated just now',
   updatedAt: 'Updated at {time}',
@@ -80,7 +78,6 @@ const strings = {
   rankDash: '–',
   podiumSummaryItem: '{ordinal} {name}{you}, {stars} stars.',
   podiumStars: '{stars} ★',
-  podiumFans: '{fans} fans',
 
   // Player panel
   yourTeam: 'Your team',

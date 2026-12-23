@@ -216,14 +216,7 @@ function buildPodium(state) {
         numberFormat.format(row.total_stars || 0),
       );
 
-      const fansEl = document.createElement('div');
-      fansEl.className = 'podium__fans';
-      fansEl.textContent = strings.podiumFans.replace(
-        '{fans}',
-        numberFormat.format(row.supporter_count || 0),
-      );
-
-      pedestal.append(rankEl, starsEl, fansEl);
+      pedestal.append(rankEl, starsEl);
       col.append(pedestal);
     }
 
@@ -300,15 +293,15 @@ function buildList(state) {
       nameWrap.append(you);
     }
 
-    const metaText =
-      row.rank != null
-        ? `${numberFormat.format(row.supporter_count || 0)} ${strings.supportersWord}`
-        : strings.notRanked;
-    const meta = document.createElement('div');
-    meta.className = 'standings__row-meta';
-    meta.textContent = metaText;
-
-    info.append(nameWrap, meta);
+    const metaText = row.rank != null ? null : strings.notRanked;
+    if (metaText) {
+      const meta = document.createElement('div');
+      meta.className = 'standings__row-meta';
+      meta.textContent = metaText;
+      info.append(nameWrap, meta);
+    } else {
+      info.append(nameWrap);
+    }
 
     const stars = document.createElement('span');
     stars.className = 'gold-text standings__row-stars';
@@ -317,13 +310,9 @@ function buildList(state) {
     item.append(rank, makeRowMedal(creator, row.creator_code), info, stars);
 
     const rankText = row.rank != null ? `${strings.rank} ${row.rank}` : strings.notRanked;
-    const ariaMeta =
-      row.rank != null
-        ? `${numberFormat.format(row.supporter_count || 0)} ${strings.supportersWord}`
-        : strings.notRanked;
     item.setAttribute(
       'aria-label',
-      `${rankText}, ${name}, ${ariaMeta}, ${numberFormat.format(row.total_stars || 0)} ${strings.starsWord}.`,
+      `${rankText}, ${name}, ${numberFormat.format(row.total_stars || 0)} ${strings.starsWord}.`,
     );
 
     list.append(item);

@@ -127,6 +127,7 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] `?mock=supporter&creator=MURLI` — podium shows 2nd/1st/3rd in that order with the player's creator tagged "YOU" on the 2nd spot.
 - [ ] `?mock=supporter&creator=BHASKAR` — the player's creator appears in "The chasers" list with a gold border and "YOU".
 - [ ] `?mock=supporter&creator=BAPPA` — the player's creator shows "Not ranked yet" in the list.
+- [ ] No creator anywhere in the standings shows a supporter/fan count: podium columns show rank and stars only, and ranked chaser rows show name and stars only (no "96 supporters" / "112 fans" text, visible or in the row's aria-label).
 - [ ] Supporter view only: the Standings section sits above the creator cards ("The Throne", then "The Contenders"); public and no-creator keep the creators first, then standings.
 - [ ] `?mock=ended&creator=MURLI` — eyebrow "◆ The Winners ◆" and title "Final standings".
 - [ ] Ranks 4 and 5 keep the server's order despite the tied `total_stars`.

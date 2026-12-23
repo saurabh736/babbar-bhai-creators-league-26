@@ -1,5 +1,11 @@
 # Changelog
 
+## Standings show stars only (0.9.21)
+
+- Removed the exact supporter counts from the standings: the podium columns no longer show "N fans" and ranked rows in The chasers no longer show "N supporters" (visible text or the row's `aria-label`). Unranked rows keep "Not ranked yet", and every row still shows rank, name and stars.
+- `strings.podiumFans`, `strings.supportersWord`, `strings.fansWord` and the `.podium__fans` rule are gone. The supporter panel's own "Supporters" stat (the player's creator) is unchanged.
+- `PROJECT_BRIEF.md` notes the rule (stars only, never the supporter count) and `TESTING.md` has a check for it. Rebuilt `dist/`.
+
 ## Creator grid photos no longer stretched (0.9.20)
 
 - Fixed the stretched creator photos in the grid: the tile `<img>` was created without the `creator-tile__medal-img` class, so the CSS sizing and `object-fit: cover` never applied and the 320×320 photo rendered as an 80×320 fill inside the 80 px circle. The class is now set, so every tile photo is an 80×80 crop at its natural aspect ratio.
