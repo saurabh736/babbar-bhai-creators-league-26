@@ -1,5 +1,11 @@
 # Changelog
 
+## Four late photos and nine more creators (0.9.15)
+
+- Four late photos wired into existing rows of `data/creators-source.csv`: `veteran-krrish-gaming`, `game-cricket-category`, `sarpanch-style` and `hitwicket-dynamic` (photo column filled, notes cleared; nothing else in those rows changed). The photos are used as delivered — nothing resized or re-encoded.
+- Nine creator rows added: `akatsuki-gamer`, `logic-lens-3d`, `ai-verse-ki-kahaniya`, `frost-gaming`, `animated-hindi-toon` (photo on hold — it shows a gold initials avatar), `digital-sheru-ig`, `digital-sheru`, `the-sheru-bhai` and `next-gen-toons`. Every existing `code` value is untouched — no creator has a code yet.
+- `npm run creators:build` now writes 36 creators: 35 with a photo, 1 with an initials avatar (`animated-hindi-toon`), no duplicate slugs and no unused photo files. `data/creators.json` regenerated and `dist/` rebuilt. No code changes.
+
 ## Two more creators: Akatsuki Gamer and Logic Lens 3D (0.9.14)
 
 - Added `akatsuki-gamer` (Akatsuki Gamer — YouTube only) and `logic-lens-3d` (Logic Lens 3D — Instagram only) at the end of `data/creators-source.csv`, with their 320×320 photos `assets/creators/akatsuki-gamer.webp` and `assets/creators/logic-lens-3d.webp` used as delivered (nothing resized or re-encoded). `npm run creators:build` now writes 29 creators — 25 with a photo and 4 with an initials avatar (`veteran-krrish-gaming`, `sarpanch-style`, `hitwicket-dynamic`, `game-cricket-category`), no duplicate slugs, and still no code on any creator (all 29 stay hidden in real mode until codes are added).

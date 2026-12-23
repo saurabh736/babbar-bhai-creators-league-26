@@ -32,7 +32,7 @@
     "bio": "Join my army, enter my Creator Code, earn stars, and let's conquer the Babbar Bhai Creator League together! 🦁🔥🏆",
     "youtube": "https://www.youtube.com/@divyanshukrrish1618",
     "instagram": "https://www.instagram.com/divyanshukrrish16/",
-    "photo": null,
+    "photo": "assets/creators/veteran-krrish-gaming.webp",
     "code": null
   },
   {
@@ -113,7 +113,7 @@
     "bio": "Game mera style aap ka ❤️",
     "youtube": "https://www.youtube.com/@sarpanch_style",
     "instagram": "https://www.instagram.com/sarpanch_style/",
-    "photo": null,
+    "photo": "assets/creators/sarpanch-style.webp",
     "code": null
   },
   {
@@ -185,7 +185,7 @@
     "bio": "🏏 Sharing epic Hitwicket gameplay, thrilling matches, crazy sixes and unbelievable wickets! Join Team Dynamic and support my journey to becoming a Hitwicket GOAT! 🔥🐐",
     "youtube": "https://www.youtube.com/@hitwicket_dynamic",
     "instagram": "https://www.instagram.com/hitwicket_dynamic/",
-    "photo": null,
+    "photo": "assets/creators/hitwicket-dynamic.webp",
     "code": null
   },
   {
@@ -194,7 +194,7 @@
     "bio": "I'm Subrata, a passionate gaming and cricket content creator from India, creating engaging gaming videos, live streams and entertaining reels on Game Cricket Category. Your support motivates me to create more amazing content!",
     "youtube": "https://www.youtube.com/@game_cricket_category",
     "instagram": "https://www.instagram.com/game_cricket_category/",
-    "photo": null,
+    "photo": "assets/creators/game-cricket-category.webp",
     "code": null
   },
   {
@@ -258,6 +258,69 @@
     "youtube": "",
     "instagram": "https://www.instagram.com/logic_lens_3d/",
     "photo": "assets/creators/logic-lens-3d.webp",
+    "code": null
+  },
+  {
+    "slug": "ai-verse-ki-kahaniya",
+    "name": "AI Verse Ki Kahaniya",
+    "bio": "Those who love cricket and AI story content.",
+    "youtube": "",
+    "instagram": "https://www.instagram.com/aiversekikahaniya/",
+    "photo": "assets/creators/ai-verse-ki-kahaniya.webp",
+    "code": null
+  },
+  {
+    "slug": "frost-gaming",
+    "name": "Frost Gaming",
+    "bio": "Thanks to all my lovely supporters",
+    "youtube": "https://www.youtube.com/@frost.gaming78",
+    "instagram": "https://www.instagram.com/frost_hits/",
+    "photo": "assets/creators/frost-gaming.webp",
+    "code": null
+  },
+  {
+    "slug": "animated-hindi-toon",
+    "name": "Animated Hindi Toon",
+    "bio": "Bringing animated Hindi stories to life. Join my team!",
+    "youtube": "",
+    "instagram": "https://www.instagram.com/animatedhinditoon/",
+    "photo": null,
+    "code": null
+  },
+  {
+    "slug": "digital-sheru-ig",
+    "name": "Digital Sheru IG",
+    "bio": "Known for cinematic AI animal stories, engaging storytelling and entertaining content. Join the army and support our journey!",
+    "youtube": "",
+    "instagram": "https://www.instagram.com/digital_sheru_ig/",
+    "photo": "assets/creators/digital-sheru-ig.webp",
+    "code": null
+  },
+  {
+    "slug": "digital-sheru",
+    "name": "Digital Sheru",
+    "bio": "Big stories, bigger attitude. Join my army and let's win this league together!",
+    "youtube": "",
+    "instagram": "https://www.instagram.com/digitalsheru/",
+    "photo": "assets/creators/digital-sheru.webp",
+    "code": null
+  },
+  {
+    "slug": "the-sheru-bhai",
+    "name": "The Sheru Bhai",
+    "bio": "Style, swagger and cricket. Pick my side and let's collect every star!",
+    "youtube": "",
+    "instagram": "https://www.instagram.com/the__sheru_bhai/",
+    "photo": "assets/creators/the-sheru-bhai.webp",
+    "code": null
+  },
+  {
+    "slug": "next-gen-toons",
+    "name": "Next Gen Toons",
+    "bio": "Next-level animated stories, now on the cricket field. Join my team!",
+    "youtube": "",
+    "instagram": "https://www.instagram.com/next_gen_toons1/",
+    "photo": "assets/creators/next-gen-toons.webp",
     "code": null
   }
 ]
