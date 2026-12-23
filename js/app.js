@@ -6,6 +6,7 @@ import { state } from './state.js';
 import { render as renderHeader } from './sections/header.js';
 import { render as renderHero } from './sections/hero.js';
 import { render as renderCountdown } from './sections/countdown.js';
+import { render as renderFaces } from './sections/faces.js';
 import { render as renderTicker } from './sections/ticker.js';
 import { render as renderInvite } from './sections/invite.js';
 import { render as renderBonus } from './sections/bonus.js';
@@ -155,6 +156,7 @@ const sectionRenders = [
   renderHeader,
   renderHero,
   renderCountdown,
+  renderFaces,
   renderTicker,
   renderInvite,
   renderPanel,

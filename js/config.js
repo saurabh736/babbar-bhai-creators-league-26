@@ -1,7 +1,10 @@
 const params = new URLSearchParams(window.location.search);
 
 // Bump VERSION and the ?v= query params on css/style.css and js/app.js in index.html together.
-export const VERSION = '0.9.17';
+export const VERSION = '0.9.18';
+
+// Follower counts below this are shown as icons only, without a number.
+export const MIN_FOLLOWERS_SHOWN = 1000;
 
 // tools/build.mjs flips this to true in dist/js/config.js, so a built site always
 // runs in real mode even on localhost (js/mock.js is not shipped in dist/).

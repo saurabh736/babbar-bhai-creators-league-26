@@ -34,9 +34,13 @@ const strings = {
   noCreatorFound: 'No creator found. Check the spelling or clear the search.',
   clearSearch: 'Clear',
   yourCreatorTag: 'Your creator',
-  opensOn: 'Opens on',
   onYouTube: 'on YouTube',
   onInstagram: 'on Instagram',
+  platformYouTube: 'YouTube',
+  platformInstagram: 'Instagram',
+  viewCreator: 'View {name}',
+  closeSheet: 'Close',
+  facesLabel: '{count} creators. Pick your side.',
 
   // Confirm pick
   confirmTitle: "You're pledging your stars to",

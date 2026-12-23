@@ -10,7 +10,17 @@ const PHOTO_URL_PREFIX = 'assets/creators/';
 // Photos hosted on our CDN are kept exactly as written in the CSV; no local file is looked up.
 const CDN_PHOTO_PREFIX = 'https://cdn.octathorpeweb.com/';
 const BIO_LIMIT = 160;
-const COLUMNS = ['slug', 'display_name', 'bio', 'youtube', 'instagram', 'photo', 'code'];
+const COLUMNS = [
+  'slug',
+  'display_name',
+  'bio',
+  'youtube',
+  'youtube_followers',
+  'instagram',
+  'instagram_followers',
+  'photo',
+  'code',
+];
 const WARNING_ORDER = [
   'MISSING NAME',
   'MISSING PHOTO',
@@ -133,6 +143,17 @@ function warn(type, subject, detail) {
   warnings.push({ type, subject, detail });
 }
 
+/**
+ * Parses a follower-count cell into a whole number, or null when empty or invalid.
+ * @param {string} raw Raw CSV cell.
+ * @returns {number | null}
+ */
+function parseFollowers(raw) {
+  if (raw === '') return null;
+  const value = Number(raw);
+  return Number.isFinite(value) ? value : null;
+}
+
 for (let i = 1; i < rows.length; i += 1) {
   const row = rows[i];
   const cell = (name) => String(row[index[name]] ?? '').trim();
@@ -140,8 +161,12 @@ for (let i = 1; i < rows.length; i += 1) {
   const slug = cell('slug');
   const name = cell('display_name');
   const bio = cell('bio');
-  const youtube = cell('youtube');
-  const instagram = cell('instagram');
+  const youtubeCell = cell('youtube');
+  const instagramCell = cell('instagram');
+  const youtube = youtubeCell === '' ? null : youtubeCell;
+  const instagram = instagramCell === '' ? null : instagramCell;
+  const youtubeFollowers = parseFollowers(cell('youtube_followers'));
+  const instagramFollowers = parseFollowers(cell('instagram_followers'));
   const photoCell = cell('photo');
   const codeCell = cell('code');
   const code = codeCell === '' ? null : codeCell;
@@ -159,7 +184,17 @@ for (let i = 1; i < rows.length; i += 1) {
     usedPhotos.add(photoCell);
   }
 
-  creators.push({ slug, name, bio, youtube, instagram, photo, code });
+  creators.push({
+    slug,
+    name,
+    bio,
+    youtube,
+    youtube_followers: youtubeFollowers,
+    instagram,
+    instagram_followers: instagramFollowers,
+    photo,
+    code,
+  });
 
   slugCount.set(slug, (slugCount.get(slug) || 0) + 1);
   if (code) codeCount.set(code, (codeCount.get(code) || 0) + 1);
@@ -176,7 +211,7 @@ for (let i = 1; i < rows.length; i += 1) {
   if (bio.length > BIO_LIMIT) {
     warn('LONG BIO', slug, `${bio.length} chars (limit ${BIO_LIMIT}), clamped to 3 lines in the list`);
   }
-  if (youtube === '' && instagram === '') warn('NO SOCIAL LINK', slug, 'no YouTube or Instagram link');
+  if (!youtube && !instagram) warn('NO SOCIAL LINK', slug, 'no YouTube or Instagram link');
   if (code === null) warn('CODE MISSING', slug, 'hidden on the real site and in the built dist');
 }
 

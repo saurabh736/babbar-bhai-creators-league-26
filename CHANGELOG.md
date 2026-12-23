@@ -1,5 +1,14 @@
 # Changelog
 
+## Compact creator grid with follower counts (0.9.18)
+
+- The Contenders is now a 3-column photo grid (public and no-creator views) instead of the tall cards: each tile is one button ("View <name>") with a round 84 px gold-ringed photo, the name in Teko on two lines and a one-line social summary. Search and "Showing X of Y creators" stay; order stays random.
+- New follower data: `data/creators-source.csv` and `data/creators.json` now carry `youtube_followers` and `instagram_followers`; `tools/build-creators.mjs` reads them as whole numbers or null (and writes empty social URLs as null).
+- `js/creator-social.js` picks the platform with more followers and formats compact counts (1574 → 1.6K, 14600 → 14.6K, 90000 → 90K, 762000 → 762K, 1200000 → 1.2M). A number is shown only at/above `MIN_FOLLOWERS_SHOWN` (1000, in `js/config.js`); below that or missing, the tile and sheet show the platform icons with no number. The site works the same if the backend omits the two fields.
+- Tapping a tile opens a new bottom sheet (`js/sections/creator-sheet.js`): large photo, name, full bio, one button per platform (opens in a new tab, `rel="noopener noreferrer"`), then "Support <name>" (no-creator, continues to the existing lock-in sheet) or "Get the game" (public). Closes with the X, a tap outside, Escape or the phone back button; focus returns to the tile.
+- New faces strip (`js/sections/faces.js`) just below the hero in the public and no-creator views: 48 px round photos scrolling sideways with "<count> creators. Pick your side.", tappable to scroll to the grid, static under reduced motion, paused off-screen, and screen-reader-hidden except for one link.
+- Rebuilt `dist/`.
+
 ## Creators list visible on phones (0.9.17)
 
 - Fixed the creators list being invisible on phones: the `.creators__list` container was picking up the scroll `reveal` class, and with 36 creators (~7000 px tall) a phone screen could never reach the 15% threshold, so the whole list stayed at `opacity: 0`. The list container is now never given `reveal` (its rows still reveal one by one).

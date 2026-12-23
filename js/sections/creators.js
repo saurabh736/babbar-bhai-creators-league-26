@@ -1,9 +1,10 @@
 import strings from '../strings.js';
 import { creatorPhotoSrc } from '../creator-photo.js';
+import { MIN_FOLLOWERS_SHOWN } from '../config.js';
+import { makeSocialIcon, formatCount, primaryPlatform, socialEntries } from '../creator-social.js';
+import { openCreatorSheet } from './creator-sheet.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-
-let lastSupportButton = null;
 
 function initialsOf(name) {
   return name
@@ -13,26 +14,6 @@ function initialsOf(name) {
     .map((word) => word[0])
     .join('')
     .toUpperCase();
-}
-
-function eventStatus(event) {
-  if (!event || !event.start || !event.end) return 'unknown';
-  const start = Date.parse(event.start);
-  const end = Date.parse(event.end);
-  if (!Number.isFinite(start) || !Number.isFinite(end)) return 'unknown';
-
-  const now = Date.now();
-  if (now < start) return 'before';
-  if (now > end) return 'after';
-  return 'during';
-}
-
-function formatStartDate(event) {
-  return new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    timeZone: 'Asia/Kolkata',
-  }).format(new Date(event.start));
 }
 
 function normalize(query) {
@@ -57,40 +38,6 @@ function makeCrown(className) {
   path.setAttribute('stroke-width', '1');
 
   svg.append(path);
-  return svg;
-}
-
-function makeSocialIcon(platform) {
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '2');
-  svg.setAttribute('aria-hidden', 'true');
-
-  if (platform === 'youtube') {
-    const rect = document.createElementNS(SVG_NS, 'rect');
-    rect.setAttribute('x', '2');
-    rect.setAttribute('y', '5');
-    rect.setAttribute('width', '20');
-    rect.setAttribute('height', '14');
-    rect.setAttribute('rx', '4');
-    const play = document.createElementNS(SVG_NS, 'path');
-    play.setAttribute('d', 'M10 9l5 3-5 3z');
-    svg.append(rect, play);
-  } else {
-    const rect = document.createElementNS(SVG_NS, 'rect');
-    rect.setAttribute('x', '3');
-    rect.setAttribute('y', '3');
-    rect.setAttribute('width', '18');
-    rect.setAttribute('height', '18');
-    rect.setAttribute('rx', '5');
-    const circle = document.createElementNS(SVG_NS, 'circle');
-    circle.setAttribute('cx', '12');
-    circle.setAttribute('cy', '12');
-    circle.setAttribute('r', '4');
-    svg.append(rect, circle);
-  }
   return svg;
 }
 
@@ -141,27 +88,6 @@ function makeMedallion(creator, index) {
   return medal;
 }
 
-function makeSupportButton(creator, status, event) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'gold-btn creator-row__support';
-
-  if (status === 'before') {
-    button.disabled = true;
-    button.textContent = `${strings.opensOn} ${formatStartDate(event)}`;
-    return button;
-  }
-
-  button.textContent = `${strings.support} ${creator.name}`;
-  button.addEventListener('click', () => {
-    lastSupportButton = button;
-    document.dispatchEvent(
-      new CustomEvent('creator:pick', { detail: { code: creator.code, name: creator.name } }),
-    );
-  });
-  return button;
-}
-
 function makeRow(creator, state, index) {
   const item = document.createElement('li');
   item.className = 'creator-row reveal';
@@ -208,31 +134,29 @@ function makeRow(creator, state, index) {
   if (instagram) socials.append(instagram);
   inner.append(socials);
 
-  if (state.view === 'nocreator') {
-    const status = eventStatus(state.event);
-    if (status === 'before' || status === 'during' || status === 'unknown') {
-      inner.append(makeSupportButton(creator, status, state.event));
-    }
-  }
-
   frame.append(inner);
   item.append(frame);
   return item;
 }
 
 /**
- * Returns the last Support button that was clicked (for focus return later).
- * @returns {HTMLButtonElement | null}
- */
-export function getLastSupportButton() {
-  return lastSupportButton;
-}
-
-/**
- * Renders the searchable vertical creator list.
+ * Renders the creators section: a compact photo grid for the public and no-creator
+ * views, and the existing vertical list for the supporter view.
  * @param {object} state Shared app state.
  */
 export function render(state) {
+  if (state.view === 'supporter') {
+    renderList(state);
+    return;
+  }
+  renderGrid(state);
+}
+
+/**
+ * Renders the searchable vertical creator list (supporter view only).
+ * @param {object} state Shared app state.
+ */
+function renderList(state) {
   const section = document.getElementById('creators');
   if (!section) return;
 
@@ -336,5 +260,180 @@ export function render(state) {
   input.addEventListener('input', applyFilter);
 
   section.append(head, search, count, list, none);
+  applyFilter();
+}
+
+function tileSocial(creator) {
+  const line = document.createElement('span');
+  line.className = 'creator-tile__social';
+
+  const primary = primaryPlatform(creator);
+  if (primary && primary.count !== null && primary.count >= MIN_FOLLOWERS_SHOWN) {
+    line.append(makeSocialIcon(primary.platform));
+    const count = document.createElement('span');
+    count.className = 'creator-tile__count';
+    count.textContent = formatCount(primary.count);
+    line.append(count);
+  } else {
+    for (const entry of socialEntries(creator)) line.append(makeSocialIcon(entry.platform));
+  }
+  return line;
+}
+
+function makeTile(creator, index, view) {
+  const item = document.createElement('li');
+  item.className = 'creator-tile reveal';
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'creator-tile__button';
+  button.setAttribute('aria-label', strings.viewCreator.replace('{name}', creator.name));
+
+  const medal = document.createElement('span');
+  medal.className = 'gold-frame creator-tile__medal';
+
+  const inner = document.createElement('span');
+  inner.className = 'creator-tile__medal-inner';
+
+  const photoSrc = creatorPhotoSrc(creator);
+
+  if (photoSrc) {
+    const img = document.createElement('img');
+    img.src = photoSrc;
+    img.alt = '';
+    img.width = 320;
+    img.height = 320;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      img.remove();
+      inner.textContent = initialsOf(creator.name);
+    });
+    inner.append(img);
+  } else {
+    inner.textContent = initialsOf(creator.name);
+  }
+
+  medal.append(inner);
+
+  const name = document.createElement('span');
+  name.className = 'creator-tile__name';
+  name.textContent = creator.name;
+
+  button.append(medal, name, tileSocial(creator));
+  button.addEventListener('click', () => {
+    openCreatorSheet(creator, { view, returnFocusTo: button });
+  });
+
+  item.append(button);
+  return item;
+}
+
+/**
+ * Renders the compact photo grid used in the public and no-creator views.
+ * @param {object} state Shared app state.
+ */
+function renderGrid(state) {
+  const section = document.getElementById('creators');
+  if (!section) return;
+
+  section.textContent = '';
+  section.className = 'creators';
+
+  const creators = state.creators || [];
+  if (!creators.length) {
+    const message = document.createElement('p');
+    message.className = 'creators__empty';
+    message.textContent = strings.creatorsJoiningSoon;
+    section.append(message);
+    return;
+  }
+
+  const head = document.createElement('div');
+  head.className = 'creators__head';
+
+  const eyebrow = document.createElement('p');
+  eyebrow.className = 'eyebrow creators__eyebrow';
+  eyebrow.textContent = strings.creatorsEyebrow;
+
+  const title = document.createElement('h2');
+  title.className = 'section-title creators__title';
+  title.textContent =
+    state.view === 'nocreator' ? strings.creatorsTitleNocreator : strings.creatorsTitlePublic;
+
+  const sub = document.createElement('p');
+  sub.className = 'creators__sub';
+  sub.textContent =
+    state.view === 'nocreator' ? strings.creatorsSubNocreator : strings.creatorsSubPublic;
+
+  head.append(eyebrow, title, sub);
+
+  const search = document.createElement('div');
+  search.className = 'creators__search';
+
+  const label = document.createElement('label');
+  label.className = 'creators__search-label';
+  label.htmlFor = 'creators-search';
+  label.textContent = strings.findYourCreator;
+
+  const input = document.createElement('input');
+  input.className = 'creators__search-input';
+  input.id = 'creators-search';
+  input.type = 'search';
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.setAttribute('aria-controls', 'creators-grid');
+
+  search.append(label, input);
+
+  const count = document.createElement('p');
+  count.className = 'creators__count';
+  count.setAttribute('aria-live', 'polite');
+
+  const grid = document.createElement('ol');
+  grid.className = 'creators__grid';
+  grid.id = 'creators-grid';
+  grid.setAttribute('aria-label', strings.creatorsListLabel);
+
+  const tiles = creators.map((creator, index) => makeTile(creator, index, state.view));
+  for (const tile of tiles) grid.append(tile);
+
+  const needles = creators.map((creator) => normalize(creator.name));
+
+  const none = document.createElement('div');
+  none.className = 'creators__none';
+  none.hidden = true;
+  const noneText = document.createElement('p');
+  noneText.textContent = strings.noCreatorFound;
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'btn-outline';
+  clear.textContent = strings.clearSearch;
+  clear.addEventListener('click', () => {
+    input.value = '';
+    applyFilter();
+    input.focus();
+  });
+  none.append(noneText, clear);
+
+  function applyFilter() {
+    const query = normalize(input.value);
+    let shown = 0;
+    tiles.forEach((tile, index) => {
+      const match = !query || needles[index].includes(query);
+      tile.hidden = !match;
+      if (match) shown += 1;
+    });
+    count.textContent = strings.showingCount
+      .replace('{shown}', String(shown))
+      .replace('{total}', String(creators.length));
+    const noMatches = shown === 0;
+    none.hidden = !noMatches;
+    grid.hidden = noMatches;
+  }
+
+  input.addEventListener('input', applyFilter);
+
+  section.append(head, search, count, grid, none);
   applyFilter();
 }

@@ -27,23 +27,24 @@ Players arrive from the game on a phone, with a token in the URL. Anyone else is
 | Header button | "Get the game" (scrolls to invite) | "Pick your creator" (scrolls to creators) | "Standings" (scrolls to standings) |
 | Hero | full | compact | compact |
 | Your panel | hidden (invite section shown instead) | team, ID, stars bar, missing-out card | team, ID, creator, rank, stats, reward line |
-| Creators | cards without buttons | cards with Support buttons | cards without buttons |
+| Creators | photo grid; tiles open a sheet with "Get the game" | photo grid; tiles open a sheet with "Support <name>" | vertical list (unchanged) |
 | Standings | hidden | hidden | podium + list |
 
 ## Page sections, top to bottom
 1. Header (sticky): trophy logo, "CREATOR'S LEAGUE", one gold button per view.
 2. Hero: "HITWICKET PRESENTS", "BABBAR BHAI'S" + "REVENGE" (gold foil), "Creator vs Creator · One lion · One revenge", Babbar Bhai art on turning gold rays with sparkles, a 2 line story hook, countdown (Starts in / Ends in / Event over).
-3. Gold ticker: "CREATOR VS CREATOR ◆ ONE LION ◆ ONE REVENGE ◆ PICK YOUR SIDE ◆" scrolling.
-4. Invite (public only): "Your royal invitation", 3 steps to open the page from the game, Google Play and App Store buttons.
-5. Your panel (nocreator or supporter).
-6. Joining bonus: "Reliable Lion of Ranchi + 10,000 training points, for eligible new players who pick a creator." Never say the bonus was granted.
-7. The Contenders: swipeable row of tall gold-framed creator cards (number, crown, photo or initials, name, handle, pitch, YouTube and Instagram links, Support button in nocreator view), with dots.
-8. Standings (supporter only): "The Throne", top-3 podium (2nd, 1st, 3rd), then the rest as a list. Own creator marked "YOU". rank null shows "Not ranked yet" and a dash. Refresh button.
-9. How it works: 4 steps with Roman numerals.
-10. The Treasury: Rank 1 large glowing card (2 Super Chests + Royal Vanguard), Rank 2 silver (1 Super Chest + Tropic Wave), Rank 3 bronze (Santa Suit). "Earn at least 1 star to qualify. Sent by in-game mail after the event."
-11. The Legend: broad story only. Never list the 10 matches.
-12. FAQs: accordion.
-13. Footer: logo, socials, Terms, Privacy, Support.
+3. Faces strip (public and no-creator views): one row of 48 px round creator photos moving slowly sideways with the text "<count> creators. Pick your side." (count from the data). Tapping it scrolls smoothly to the grid. Static under prefers-reduced-motion, paused when off-screen, and hidden from screen readers except for one link to the grid.
+4. Gold ticker: "CREATOR VS CREATOR ◆ ONE LION ◆ ONE REVENGE ◆ PICK YOUR SIDE ◆" scrolling.
+5. Invite (public only): "Your royal invitation", 3 steps to open the page from the game, Google Play and App Store buttons.
+6. Your panel (nocreator or supporter).
+7. Joining bonus: "Reliable Lion of Ranchi + 10,000 training points, for eligible new players who pick a creator." Never say the bonus was granted.
+8. The Contenders (public and no-creator views): a searchable grid of compact tiles — 3 columns from 360 to 480 px, then about 120 px columns as the page widens. Each tile is one button labelled "View <name>": round photo (~84 px) with the gold ring, the name in Teko (max 2 lines, centred), and one small social line. The social line shows the icon of the platform with more followers plus its compact count when that count is at least MIN_FOLLOWERS_SHOWN (1000), otherwise the icons of the creator's platforms with no number. No bio on the tile; a missing or failed photo shows the gold initials avatar. Random order on each reload, never sorted by followers, with the search box and "Showing X of Y creators". Tapping a tile opens a bottom sheet (reusing the confirm-sheet look): large photo, name and full bio, one button per platform (icon, platform name and count when at/above the limit, else icon and name only; opens in a new tab with rel="noopener noreferrer"), then a main button — "Support <name>" (no-creator, continues to the existing lock-in sheet, keeping the POST /support logic and the locked-for-the-event warning) or "Get the game" (public). The sheet closes with the X, a tap outside, Escape or the phone back button, and focus returns to the tile.
+9. Standings (supporter only): "The Throne", top-3 podium (2nd, 1st, 3rd), then the rest as a list. Own creator marked "YOU". rank null shows "Not ranked yet" and a dash. Refresh button.
+10. How it works: 4 steps with Roman numerals.
+11. The Treasury: Rank 1 large glowing card (2 Super Chests + Royal Vanguard), Rank 2 silver (1 Super Chest + Tropic Wave), Rank 3 bronze (Santa Suit). "Earn at least 1 star to qualify. Sent by in-game mail after the event."
+12. The Legend: broad story only. Never list the 10 matches.
+13. FAQs: accordion.
+14. Footer: logo, socials, Terms, Privacy, Support.
 
 ## Look
 - Colours: --page #0E0A12; --section #1B1424; --card #2A2036; --line #3A2E4A; --gold #FFC21A; --gold-dark #B8860B; --gold-light #FFE7A3; --tan #F3C98B; --text #FFF4DC; --muted #C2B6D3; --silver #E2E6EC; --bronze #E8A36A; --error-bg #3A1820; --error #E5676F.
@@ -94,9 +95,9 @@ Base: API_BASE + "/events/babbar". Header `x-auth-token: <token>` on every call 
 - Mostly English with a few Hinglish lines.
 
 ## Files
-index.html, css/style.css, js/config.js, js/token.js, js/api.js, js/mock.js, js/strings.js, js/app.js, plus one js file per feature as tasks add them; data/creators-source.csv (the creator list to edit), data/creators.json (built from the CSV by `npm run creators:build`, i.e. `node tools/build-creators.mjs`; nothing calls it by hand); assets/ (creator photos in assets/creators/); tools/; package.json (npm scripts only, no dependencies); design-reference/; README.md; CHANGELOG.md; TESTING.md; .gitignore; .editorconfig.
+index.html, css/style.css, js/config.js, js/token.js, js/api.js, js/mock.js, js/strings.js, js/app.js, js/creator-photo.js, js/creator-social.js, js/sections/faces.js, js/sections/creator-sheet.js, plus one js file per feature as tasks add them; data/creators-source.csv (the creator list to edit), data/creators.json (built from the CSV by `npm run creators:build`, i.e. `node tools/build-creators.mjs`; nothing calls it by hand); assets/ (creator photos in assets/creators/); tools/; package.json (npm scripts only, no dependencies); design-reference/; README.md; CHANGELOG.md; TESTING.md; .gitignore; .editorconfig.
 
-Creator list rules: names, bios, links and codes are edited only in data/creators-source.csv (never add emails, phone numbers or real names), then `npm run creators:build` regenerates data/creators.json and prints a warnings table (missing photo, missing bio, bio over 160 characters, no social link, missing code, duplicate slug, duplicate code, unused photo file). Photos are 320×320 WebP prepared outside the repo and hosted on our CDN at `https://cdn.octathorpeweb.com/v1/creators/<slug>.webp`; the photo column holds that URL and `npm run creators:build` keeps it unchanged without looking for a local file. A plain file name still maps to `assets/creators/<file>`, and the build warns when that file is missing or unused. No resize, crop, conversion, re-encode or download anywhere. At runtime a photo is used only when it is on the CDN host or is a relative path; anything else, or a failed load, shows the gold initials avatar. Real mode and the built dist list only creators with a code; mock mode gives the rest a placeholder `MOCK-<slug>` code.
+Creator list rules: names, bios, links and codes are edited only in data/creators-source.csv (never add emails, phone numbers or real names), then `npm run creators:build` regenerates data/creators.json and prints a warnings table (missing photo, missing bio, bio over 160 characters, no social link, missing code, duplicate slug, duplicate code, unused photo file). Photos are 320×320 WebP prepared outside the repo and hosted on our CDN at `https://cdn.octathorpeweb.com/v1/creators/<slug>.webp`; the photo column holds that URL and `npm run creators:build` keeps it unchanged without looking for a local file. A plain file name still maps to `assets/creators/<file>`, and the build warns when that file is missing or unused. No resize, crop, conversion, re-encode or download anywhere. At runtime a photo is used only when it is on the CDN host or is a relative path; anything else, or a failed load, shows the gold initials avatar. Real mode and the built dist list only creators with a code; mock mode gives the rest a placeholder `MOCK-<slug>` code. The CSV also carries `youtube_followers` and `instagram_followers` (whole numbers or empty); `npm run creators:build` writes them as whole numbers or null. The site shows a follower number only when the larger count is at least `MIN_FOLLOWERS_SHOWN` (1000), otherwise icons only — and it works the same when the backend omits the two fields.
 
 ## Engineering rules (apply to every task)
 

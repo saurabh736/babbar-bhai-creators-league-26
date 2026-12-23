@@ -7,6 +7,7 @@ const blockedRevealClasses = [
   'visually-hidden',
   'podium',
   'creators__list',
+  'creators__grid',
 ];
 
 let revealObserver = null;

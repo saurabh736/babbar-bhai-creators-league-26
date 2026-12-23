@@ -1,7 +1,6 @@
 import strings from '../strings.js';
 import { creatorPhotoSrc } from '../creator-photo.js';
 import { postSupport, getPlayer, getStandings } from '../api.js';
-import { getLastSupportButton } from './creators.js';
 import { render as renderHeader } from './header.js';
 import { render as renderPanel } from './panel.js';
 import { render as renderBonus } from './bonus.js';
@@ -24,7 +23,6 @@ let medalEl = null;
 let warningEl = null;
 
 let currentCreator = null;
-let openedFrom = null;
 let returnFocusTo = null;
 let skipCloseFocus = false;
 let inFlight = false;
@@ -403,12 +401,11 @@ async function handleLockIn() {
   }
 }
 
-function open(creator) {
+function open(creator, returnEl) {
   ensureDialog();
 
   currentCreator = creator;
-  openedFrom = getLastSupportButton();
-  returnFocusTo = openedFrom;
+  returnFocusTo = returnEl || null;
   lockBlocked = false;
 
   clearInterval(retryTimer);
@@ -447,7 +444,7 @@ function open(creator) {
 document.addEventListener('creator:pick', (event) => {
   const detail = event.detail || {};
   if (!detail.code) return;
-  open({ code: detail.code, name: detail.name || detail.code });
+  open({ code: detail.code, name: detail.name || detail.code }, detail.returnFocusTo || null);
 });
 
 window.addEventListener('offline', () => {
