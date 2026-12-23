@@ -2,7 +2,7 @@
 
 ## About
 
-One-page, mobile-first site for **Babbar Bhai's Revenge**, a 10-day event in Hitwicket. Players support one creator in the Creator's League and their stars add to that creator's total. Supporters of the top 3 creators win in-game rewards. See `PROJECT_BRIEF.md` for the full brief.
+One-page, mobile-first site for **Babbar Bhai's Revenge**, a 9-day event in Hitwicket. Players support one creator in the Creator's League and their stars add to that creator's total. Supporters of the top 3 creators win in-game rewards. See `PROJECT_BRIEF.md` for the full brief.
 
 ## Run locally
 
@@ -29,7 +29,7 @@ Every mock call waits 600 ms.
 
 | Value | What it does |
 |---|---|
-| `public` (default) | Public visitor: `GET /player` returns `{success:true, from_game:false}`, standings are empty, event is live (`during`). Clears any mock token left over from another scenario. |
+| `public` (default) | Public visitor: `GET /player` returns `{success:true, from_game:false}`, standings are empty, event is live (`during`, the mock reports the real window: 23 to 31 December 2026, IST). Clears any mock token left over from another scenario. |
 | `nocreator` | Player from the game with no creator: stores a mock token in `sessionStorage`, `from_game:true`, `stars_contributed:12`, `creator_code:null`; standings empty; event live (`during`). |
 | `supporter` | Supporter of `?creator=` (default `MURLI`, the code of Murli Plays): stores a mock token in `sessionStorage`, `from_game:true`, `stars_contributed:18`, `creator_code` from `?creator`; standings in server order — ranks 1–6, then three unranked rows (two more creators plus an unknown `UNKNOWN-CODE` row that must be skipped quietly); ranks 4 and 5 tie on `total_stars` with different `supporter_count`; event live (`during`). |
 | `prestart` | Player from the game with no creator (mock token stored); event starts in 2 days (`before`): Support buttons are disabled "Opens on `<date>`" and the panel shows "Picking opens on `<date>`.". |
@@ -107,9 +107,9 @@ The race test (W13) and rate-limit test (W14) need fresh, untouched accounts bec
 - `assets/src/` keeps the original PNG masters (including `event-logo.png`). The page never loads them.
 - The event logo is used in the hero title (`logo-520.webp` 520×520, shown at 260 px in the public hero; `logo-160.webp` at up to 140 px in the compact hero), the header (40 px) and the footer (64 px). `babbar.webp` (600×600) is Babbar Bhai, `trophy.webp` (96×96) is the lion trophy in the standings heading, and `chest.webp` / `royal-vanguard.webp` / `tropic-wave.webp` / `santa-suit.webp` (300×300) are the rewards. Creator photos are prepared outside the repo (320×320 WebP, named `<slug>.webp`) and placed in `assets/creators/`; see [Creators](#creators).
 - Icons: `assets/favicon-32.png` and `assets/apple-touch-icon.png` (180×180) are generated from the event logo (centred on `#0E0A12`).
-- Share image: `assets/og-image.jpg` (1200×630, JPEG quality 82, about 83 KB) is generated from `assets/src/og-image-1200x630.jpg`; `og:image`, `og:image:width/height` and `twitter:image` point to it. **// TODO Growth:** switch `og:image` / `twitter:image` to absolute URLs once the production domain is live.
+- Share image: `assets/og-image.jpg` (1200×630, JPEG quality 82, about 139 KB, art with "23 – 31 December") is generated from `assets/src/og-image-1200x630.jpg`; `og:image` and `twitter:image` point to it with `?v=2` (bump that number when the image is replaced). **// TODO Growth:** switch `og:image` / `twitter:image` to absolute URLs once the production domain is live.
 - Store badges: `assets/badge-google-play.png` (the official "Get it on Google Play" PNG, 646×250 with Google's built-in padding) and `assets/badge-app-store.svg` (the official "Download on the App Store" SVG from Apple's marketing tools) are used unmodified as image links in the invite card and the footer. The Google image is rendered 250/168 taller so both badge shapes have the same visible height.
-- Video posters: `assets/video-<id>.webp` is the poster for each entry in `VIDEOS` (540×960 for a short, 960×540 for a wide video). The teaser `kCQ6VknWVZo` uses the event poster `assets/src/poster-1080x1920.jpg`; another video can use a YouTube thumbnail. The page never loads images from YouTube.
+- Video posters: `assets/video-<id>.webp` is the poster for each entry in `VIDEOS` (540×960 for a short, 960×540 for a wide video). The launch `8Sp-2Ln5-0k` and the teaser `kCQ6VknWVZo` each use their own 540×960 poster in `assets/`. The page never loads images from YouTube.
 - Joining bonus: `lion-of-ranchi.webp` (360×464, trimmed to the card) and `training-points.webp` (160×118, trimmed) are generated from `assets/src/lion-of-ranchi.png` and `assets/src/training-points.png`.
 - The exported mockup in `design-reference/` still shows the old text hero title; the live site uses the event logo instead.
 

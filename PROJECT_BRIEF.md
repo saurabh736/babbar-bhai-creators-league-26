@@ -3,7 +3,7 @@
 Read this file before every task. If a task conflicts with this file, follow the task and tell me.
 
 ## What this is
-A one-page, mobile-first website for **Babbar Bhai's Revenge**, a 10-day event in the mobile cricket game Hitwicket (22 to 31 December 2026). Players support one creator in the **Creator's League** (always written with the apostrophe on this site). A player's stars (max 30) add to their creator's total. Supporters of the top 3 creators win in-game rewards.
+A one-page, mobile-first website for **Babbar Bhai's Revenge**, a 9-day event in the mobile cricket game Hitwicket (23 to 31 December 2026). Players support one creator in the **Creator's League** (always written with the apostrophe on this site). A player's stars (max 30) add to their creator's total. Supporters of the top 3 creators win in-game rewards.
 
 Players arrive from the game on a phone, with a token in the URL. Anyone else is a public visitor.
 
@@ -45,6 +45,8 @@ Players arrive from the game on a phone, with a token in the URL. Anyone else is
 12. The Legend: broad story only. Never list the 10 matches.
 13. FAQs: accordion.
 14. Footer: logo, socials, Terms, Privacy, Support.
+
+Event videos (heading "The story"): two tap-to-play 9:16 cards. The launch video comes first at full card width; the teaser sits below it at about 70% width, centred (never side by side). In the in-game views the same cards sit inside the Legend card. The poster is a local image; nothing loads from YouTube until a poster is tapped, and starting one video stops the other. Each player fills its whole 9:16 frame.
 
 ## Look
 - Colours: --page #0E0A12; --section #1B1424; --card #2A2036; --line #3A2E4A; --gold #FFC21A; --gold-dark #B8860B; --gold-light #FFE7A3; --tan #F3C98B; --text #FFF4DC; --muted #C2B6D3; --silver #E2E6EC; --bronze #E8A36A; --error-bg #3A1820; --error #E5676F.

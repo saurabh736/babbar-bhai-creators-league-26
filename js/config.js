@@ -1,7 +1,7 @@
 const params = new URLSearchParams(window.location.search);
 
 // Bump VERSION and the ?v= query params on css/style.css and js/app.js in index.html together.
-export const VERSION = '0.9.18';
+export const VERSION = '0.9.19';
 
 // Follower counts below this are shown as icons only, without a number.
 export const MIN_FOLLOWERS_SHOWN = 1000;
@@ -72,5 +72,6 @@ export const FOOTER_LINKS = {
 // (16:9). An empty list hides the video section entirely. Nothing loads from
 // YouTube until a poster is tapped.
 export const VIDEOS = [
+  { id: '8Sp-2Ln5-0k', title: "Babbar Bhai's Revenge: Launch", format: 'short' },
   { id: 'kCQ6VknWVZo', title: "Babbar Bhai's Revenge: Teaser", format: 'short' },
 ];

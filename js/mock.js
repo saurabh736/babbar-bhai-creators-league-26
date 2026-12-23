@@ -3,6 +3,10 @@ import { MODE } from './config.js';
 const waitMs = 600;
 const dayMs = 24 * 60 * 60 * 1000;
 const tokenKey = 'cl_token';
+// The real event window in IST. The active mock scenarios report these dates so mock mode
+// shows the same 23 to 31 December as production. prestart and ended stay relative.
+const EVENT_START = '2026-12-23T00:00:00+05:30';
+const EVENT_END = '2026-12-31T23:59:00+05:30';
 
 let postCount = 0;
 let supportedCreatorCode = null;
@@ -95,10 +99,7 @@ function eventDatesForScenario(scenario) {
   if (scenario === 'nostart') {
     return { start: null, end: null };
   }
-  return {
-    start: new Date(now - 1 * dayMs).toISOString(),
-    end: new Date(now + 9 * dayMs).toISOString(),
-  };
+  return { start: EVENT_START, end: EVENT_END };
 }
 
 // Mock standings use the real creator codes from data/creators.json so each row maps back to a

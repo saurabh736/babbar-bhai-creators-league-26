@@ -167,8 +167,7 @@ const strings = {
 
   // Videos
   videosEyebrow: '◆ Watch the revenge ◆',
-  videosTitleSingle: 'The teaser',
-  videosTitleMany: 'Watch the revenge',
+  videosTitle: 'The story',
   tapToPlay: 'Tap to play',
   playVideo: 'Play {title}',
 

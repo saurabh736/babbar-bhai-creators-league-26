@@ -970,8 +970,23 @@ section {
 }
 
 .videos__item--short {
-  max-width: 320px;
+  width: 100%;
   margin: 0 auto;
+}
+
+/* The launch video leads at full card width; a short video after it sits at about 70%. */
+.videos__item--short ~ .videos__item--short {
+  width: 70%;
+}
+
+@media (min-width: 481px) {
+  .videos__item--short {
+    max-width: 360px;
+  }
+
+  .videos__item--short ~ .videos__item--short {
+    max-width: 252px;
+  }
 }
 
 .videos__frame {

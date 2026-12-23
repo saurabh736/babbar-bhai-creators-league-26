@@ -114,7 +114,7 @@ function buildBlock(videos) {
 
   const title = document.createElement('h2');
   title.className = 'section-title videos__title';
-  title.textContent = videos.length === 1 ? strings.videosTitleSingle : strings.videosTitleMany;
+  title.textContent = strings.videosTitle;
 
   const list = document.createElement('div');
   list.className = 'videos__list';

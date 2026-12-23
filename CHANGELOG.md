@@ -1,5 +1,15 @@
 # Changelog
 
+## New event dates and the launch video (0.9.19)
+
+- Event dates are now 23 to 31 December 2026 (IST). Every hardcoded copy was updated: `PROJECT_BRIEF.md` (a 9-day event, 23 to 31 December 2026), `README.md` (a 9-day event) and the exported mockup in `design-reference/main.html` ("23 to 31 December · IST"). Old CHANGELOG entries were left alone.
+- The active mock scenarios (`public`, `nocreator`, `supporter`) now report the real window, 23 December 2026 00:00 IST to 31 December 2026 23:59 IST; `prestart` and `ended` keep their relative dates. Real mode still builds the date line and countdown from `event_start` / `event_end` (GET /event), always formatted in `Asia/Kolkata`, so 31 December 23:59 IST shows as 31 December whatever the device time zone.
+- `index.html`: `og:image` and `twitter:image` now point at `assets/og-image.jpg?v=2` (the replaced 1200×630 share image, used as delivered).
+- New launch video first in `VIDEOS`: `8Sp-2Ln5-0k`, "Babbar Bhai's Revenge: Launch" (vertical Short), poster `assets/video-8Sp-2Ln5-0k.webp` (540×960, used as delivered). The teaser `kCQ6VknWVZo` stays second.
+- The video section heading is now "The story" (`strings.videosTitle`, replacing the single/many pair).
+- Phone layout: the launch card is full card width and the teaser sits below it at about 70% width, centred (never side by side); above 480 px they cap at 360 px and 252 px. Tap-to-play, one player at a time and the full 9:16 iframe are unchanged.
+- Rebuilt `dist/`.
+
 ## Compact creator grid with follower counts (0.9.18)
 
 - The Contenders is now a 3-column photo grid (public and no-creator views) instead of the tall cards: each tile is one button ("View <name>") with a round 84 px gold-ringed photo, the name in Teko on two lines and a one-line social summary. Search and "Showing X of Y creators" stay; order stays random.

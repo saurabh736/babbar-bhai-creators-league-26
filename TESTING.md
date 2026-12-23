@@ -12,6 +12,7 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] `index.html?mock=noend` — public hero renders with no countdown and no broken text (`event_end` is null; no "Ends in", no NaN, no "Invalid Date").
 - [ ] `index.html?mock=nostart` — public hero renders with no countdown and no broken text (`event_start` is null, dates treated as unknown).
 - [ ] `index.html?mock=noevent` — hero renders without a countdown (countdown hidden, nothing broken).
+- [ ] `index.html?mock=public` — the date line under the countdown reads "23 to 31 December · IST" (the active mock window); it stays 23 to 31 December with the device set to another time zone.
 
 ## POST results (`?post=`)
 
@@ -61,8 +62,8 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 - [ ] The "Daily drops" strip sits just above the footer in all views: eyebrow "◆ Daily drops ◆", the follow line "New Babbar Bhai drops during the event. Follow Hitwicket so you don't miss one." and two outline buttons with icons, "Instagram" and "YouTube".
 - [ ] Every external link is `https`, opens in a new tab (`target="_blank"`) with `rel="noopener noreferrer"`: Instagram → https://www.instagram.com/hitwicketsuperstars/, YouTube → https://www.youtube.com/@HitwicketGame, website → https://hitwicket.com/.
 - [ ] Discord and X are gone from the config and the page.
-- [ ] The share image `assets/og-image.jpg` is 1200×630 and under 150 KB, and `og:image`, `og:image:width/height` and `twitter:image` point to it.
-- [ ] The teaser poster `assets/video-kCQ6VknWVZo.webp` (540×960) shows the new event poster art.
+- [ ] The share image `assets/og-image.jpg` is 1200×630 and under 150 KB, and `og:image`, `og:image:width/height` and `twitter:image` point to it (both image links carry `?v=2`).
+- [ ] The launch poster `assets/video-8Sp-2Ln5-0k.webp` and the teaser poster `assets/video-kCQ6VknWVZo.webp` are both 540×960 and show their own art.
 - [ ] At 360, 390 and 430px there is no horizontal scroll; no console or CSP errors.
 
 ## Joining bonus
@@ -94,13 +95,15 @@ Open the site through VS Code Live Server. Every mock call waits 600 ms.
 
 ## Videos
 
-- [ ] `?mock=public` — a video section appears directly after the gold ticker: eyebrow "◆ Watch the revenge ◆", title "The teaser" for one video, and one gold-framed 9:16 card at most 320px wide, centred, with the poster, a round gold play button, the title "Babbar Bhai's Revenge: Teaser" and "Tap to play".
-- [ ] `?mock=nocreator` and `?mock=supporter` — the same videos render inside the Legend card, below its text, with the faded Babbar Bhai image behind; there is no separate video section after the ticker.
+- [ ] `?mock=public` — a video section appears directly after the gold ticker: eyebrow "◆ Watch the revenge ◆", title "The story", and two gold-framed 9:16 cards: the launch video first ("Babbar Bhai's Revenge: Launch", full card width) and the teaser below it ("Babbar Bhai's Revenge: Teaser", about 70% wide, centred). Each has its poster, a round gold play button and "Tap to play".
+- [ ] The two cards are stacked, never side by side, and there is no horizontal scroll at 360, 390 and 480 px.
+- [ ] `?mock=nocreator` and `?mock=supporter` — the same two videos render inside the Legend card, below its text, with the faded Babbar Bhai image behind; there is no separate video section after the ticker.
 - [ ] The videos never appear in both places at once (switch between `?mock=public` and an in-game mock).
-- [ ] On first load, DevTools Network shows no request to `youtube.com`, `youtube-nocookie.com` or `ytimg.com`; the poster loads from `assets/video-<id>.webp`.
-- [ ] Tapping the poster replaces it with the `youtube-nocookie.com/embed/<id>` iframe, focus moves to the iframe, and the video plays (if autoplay is blocked, the player still loads with no configuration error).
-- [ ] The iframe fills the media box and carries `title`, `allow="autoplay; encrypted-media; picture-in-picture; fullscreen"` and `referrerpolicy="strict-origin-when-cross-origin"` (no separate `allowfullscreen`, which the browser warns about; no `loading="lazy"`, so the player lays out at the card size).
-- [ ] With a second video temporarily added (`format: 'wide'`): the title becomes "Watch the revenge", the wide card is full width at 16:9, and starting one video turns the other back into its poster.
+- [ ] On first load, DevTools Network shows no request to `youtube.com`, `youtube-nocookie.com` or `ytimg.com`; each poster loads from `assets/video-<id>.webp`.
+- [ ] Tapping a poster replaces it with the `youtube-nocookie.com/embed/<id>` iframe, focus moves to the iframe, and the video plays (if autoplay is blocked, the player still loads with no configuration error).
+- [ ] Each iframe fills its whole 9:16 media box (no small player in the top-left corner) and carries `title`, `allow="autoplay; encrypted-media; picture-in-picture; fullscreen"` and `referrerpolicy="strict-origin-when-cross-origin"`.
+- [ ] Starting the launch video turns the teaser back into its poster, and the other way round: only one video plays at a time.
+- [ ] With a wide video temporarily added (`format: 'wide'`): the wide card is full width at 16:9 and the heading stays "The story".
 - [ ] With `VIDEOS` empty: no video heading, no cards and no empty section after the ticker, and nothing extra inside the Legend.
 - [ ] Under `prefers-reduced-motion` the play button does not pulse and the light sweep stops.
 - [ ] No horizontal scroll at 360px; no console or CSP errors; no inline styles.
