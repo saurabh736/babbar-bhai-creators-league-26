@@ -1,5 +1,11 @@
 # Changelog
 
+## Creator grid photos no longer stretched (0.9.20)
+
+- Fixed the stretched creator photos in the grid: the tile `<img>` was created without the `creator-tile__medal-img` class, so the CSS sizing and `object-fit: cover` never applied and the 320×320 photo rendered as an 80×320 fill inside the 80 px circle. The class is now set, so every tile photo is an 80×80 crop at its natural aspect ratio.
+- Checked the other creator-photo images (supporter list, confirm sheet, info sheet, panel, standings, faces strip): all keep their own class or matching selector and render square with `object-fit: cover`.
+- Rebuilt `dist/`.
+
 ## New event dates and the launch video (0.9.19)
 
 - Event dates are now 23 to 31 December 2026 (IST). Every hardcoded copy was updated: `PROJECT_BRIEF.md` (a 9-day event, 23 to 31 December 2026), `README.md` (a 9-day event) and the exported mockup in `design-reference/main.html` ("23 to 31 December · IST"). Old CHANGELOG entries were left alone.

@@ -299,6 +299,7 @@ function makeTile(creator, index, view) {
 
   if (photoSrc) {
     const img = document.createElement('img');
+    img.className = 'creator-tile__medal-img';
     img.src = photoSrc;
     img.alt = '';
     img.width = 320;
